@@ -1,0 +1,148 @@
+{
+  "schema_version": "0.1.0",
+  "visibility": "public",
+  "games": [
+    {
+      "game": "card-game",
+      "repository": "ricsclf/cronicas-da-arena",
+      "source_ref": "main@febf33d",
+      "note": "Referências não-invasivas preservando integralmente balanceamento, DEF consumível e sistemas do jogo em ricsclf/cronicas-da-arena.",
+      "entries": [
+        {
+          "game_entity_id": "meta:era-137",
+          "game_entity_name": "Ano 137 após a Queda",
+          "entity_type": "timeline",
+          "canon_id": "evt-queda-da-coroa",
+          "visibility": "public",
+          "status": "canonico",
+          "notes": "Marco zero de referência do jogo de cartas (Ano 0 → Ano 137 · DEC-005)."
+        },
+        {
+          "game_entity_id": "faction:human",
+          "game_entity_name": "Humanos (Legião da Coroa)",
+          "entity_type": "faction",
+          "canon_id": "civ-velaria-coroa-humana",
+          "visibility": "public",
+          "status": "canonico",
+          "notes": "Uma das 3 grandes potências. Heróis em jogo: Comandante Aldric e Inquisidora Helena."
+        },
+        {
+          "game_entity_id": "hero:aldric",
+          "game_entity_name": "Comandante Aldric",
+          "entity_type": "hero",
+          "canon_id": "char-aldric",
+          "visibility": "public",
+          "status": "canonico",
+          "notes": "Mesmo personagem que atua como mentor dos irmãos no RPG; cronologia exata em aberto."
+        },
+        {
+          "game_entity_id": "faction:elf",
+          "game_entity_name": "Elfos (Verdemora)",
+          "entity_type": "faction",
+          "canon_id": "civ-verdemora-elfos",
+          "visibility": "public",
+          "status": "canonico",
+          "notes": "Uma das 3 grandes potências. Heróis em jogo: Regente Sylvaris e Sentinela Kaelith."
+        },
+        {
+          "game_entity_id": "faction:dwarf",
+          "game_entity_name": "Anões (Ferrolume)",
+          "entity_type": "faction",
+          "canon_id": "civ-cidadelas-de-ferrolume",
+          "visibility": "public",
+          "status": "canonico",
+          "notes": "Uma das 3 grandes potências. Heróis em jogo: Thorgar e Brunhilda."
+        },
+        {
+          "game_entity_id": "mechanic:elixir-and-clock",
+          "game_entity_name": "Elixir e Relógio 24h",
+          "entity_type": "system",
+          "canon_id": "mag-energia-ancestral-e-barreiras",
+          "visibility": "public",
+          "status": "provisorio",
+          "notes": "Mapeamento puramente narrativo; valores e regras permanecem em index.html."
+        },
+        {
+          "game_entity_id": "mechanic:clock-24h",
+          "game_entity_name": "Ciclo Celeste do Relógio Compartilhado (06h–03h)",
+          "entity_type": "cosmology",
+          "canon_id": "mag-ressonancia-cosmica",
+          "visibility": "public",
+          "status": "provisorio",
+          "notes": "Proposta v0.5 Modelo C — fundamentação astrológica arcana das variações diurnas/noturnas sem alterar o balanceamento atual."
+        }
+      ]
+    },
+    {
+      "game": "rpg",
+      "repository": "rpg-camada-publica",
+      "source_ref": "camada-publica",
+      "note": "Referências narrativas para o RPG sem alterar atributos, classes ou balanceamento definidos pelo Ricardo.",
+      "entries": [
+        {
+          "game_entity_id": "rpg:calamidade",
+          "game_entity_name": "A Calamidade e a Falha da Barreira",
+          "entity_type": "event",
+          "canon_id": "evt-grande-calamidade",
+          "visibility": "public",
+          "status": "canonico",
+          "notes": "Evento de abertura na abertura da campanha conectado à deterioração contínua do continente."
+        },
+        {
+          "game_entity_id": "rpg:aldric",
+          "game_entity_name": "Comandante Aldric (Mentor)",
+          "entity_type": "character",
+          "canon_id": "char-aldric",
+          "visibility": "public",
+          "status": "canonico",
+          "notes": "Mesmo herói humano do Card Game que salva e cria os dois irmãos no RPG."
+        },
+        {
+          "game_entity_id": "rpg:os-esquecidos",
+          "game_entity_name": "Os Esquecidos",
+          "entity_type": "organization",
+          "canon_id": "org-os-esquecidos",
+          "visibility": "public",
+          "status": "canonico",
+          "notes": "Apenas a atuação visível do grupo rebelde é pública; spoilers de liderança permanecem protegidos."
+        },
+        {
+          "game_entity_id": "rpg:mp-e-barreiras",
+          "game_entity_name": "Barreiras, MP e Afinidade Mágica",
+          "entity_type": "magic-system",
+          "canon_id": "mag-energia-ancestral-e-barreiras",
+          "visibility": "public",
+          "status": "provisorio",
+          "notes": "Relação entre MP/afinidade inata (RPG) e Elixir (Card Game) segue em aberto para alinhamento."
+        },
+        {
+          "game_entity_id": "rpg:coroa-e-guarda-real",
+          "game_entity_name": "A Coroa e a Guarda Real (no RPG)",
+          "entity_type": "polity",
+          "canon_id": "civ-velaria-coroa-humana",
+          "visibility": "public",
+          "status": "canonico",
+          "notes": "Ambientação confirmada dentro do Reino Humano; data exata e relação institucional seguem pendentes em DEC-023."
+        },
+        {
+          "game_entity_id": "rpg:culto-solar",
+          "game_entity_name": "Tradição Solar no Reino Humano",
+          "entity_type": "religion",
+          "canon_id": "rel-culto-solar",
+          "visibility": "public",
+          "status": "canonico",
+          "notes": "Pilar cultural público da preservação no Reino Humano (aspectos ocultos permanecem restritos em camada privada)."
+        },
+        {
+          "game_entity_id": "rpg:ruinas-ancestrais",
+          "game_entity_name": "Ruínas Ancestrais e Regressão Pós-Imperial",
+          "entity_type": "setting",
+          "canon_id": "evt-regressao-tecnologica",
+          "visibility": "public",
+          "status": "canonico",
+          "notes": "Base para a missão inicial de resgate prevista na revisão gradual da v0.5 Seção 20 e estética pós-apocalíptica arcana."
+        }
+      ]
+    }
+  ]
+}

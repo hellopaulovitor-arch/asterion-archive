@@ -1,0 +1,383 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import EntryCard from "../components/EntryCard.astro";
+import PerspectiveTabs from "../components/PerspectiveTabs.astro";
+import { SITE_CONFIG } from "../config/site";
+import { withBase } from "../lib/paths";
+import {
+  ALL_ENTRIES,
+  getEntriesBySection,
+  getEntryById,
+  getTimelineNodes,
+} from "../lib/canon-loader";
+import { getSectionSvgPath } from "../lib/taxonomy";
+
+const calamity = getEntryById("evt-grande-calamidade");
+const timelineHighlights = getTimelineNodes().slice(0, 5);
+const featuredIds = [
+  "char-aldric",
+  "loc-ruinas-de-asterion",
+  "doc-tratado-primeiros-principios",
+  "civ-velaria-coroa-humana",
+  "fil-cosmognosia",
+  "mag-ressonancia-cosmica",
+];
+const featuredEntries = featuredIds
+  .map((id) => getEntryById(id))
+  .filter((e): e is NonNullable<typeof e> => Boolean(e));
+---
+
+<BaseLayout
+  title={SITE_CONFIG.brandName}
+  description={SITE_CONFIG.heroSubheadline}
+  canonicalPath="/"
+>
+  <section class="hero-band">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="hero-era">{SITE_CONFIG.eraLabel}</span>
+        <h1>{SITE_CONFIG.heroHeadline}</h1>
+        <p class="hero-lead">{SITE_CONFIG.heroSubheadline}</p>
+        <div class="hero-cta-row">
+          <a class="btn btn-primary" href={withBase("/historia")}>Explorar a História</a>
+          <a class="btn" href={withBase("/povos")}>Conhecer os Povos</a>
+          <a class="btn btn-ghost" href={withBase("/cronologia")}>Cronologia Interativa</a>
+        </div>
+      </div>
+
+      <div class="hero-astrolabe-card card" aria-label="Resumo do Acervo Público">
+        <span class="section-kicker">Estatuto do Arquivo</span>
+        <p class="astrolabe-stat-num">{ALL_ENTRIES.length}</p>
+        <p class="astrolabe-stat-label">verbetes públicos verificados e livres de spoilers</p>
+        <ul class="astrolabe-pillars">
+          <li><strong>Fato × Perspectiva × Hipótese:</strong> verdades objetivas separadas de leituras culturais.</li>
+          <li><strong>Rede Semântica:</strong> referências cruzadas e grafo público para leitores e jogos.</li>
+          <li><strong>Proteção Ativa:</strong> campanha do RPG e camadas em revisão isoladas.</li>
+        </ul>
+        <a class="hero-card-link" href={withBase("/sobre")}>Ler estatuto editorial →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Arquitetura do Conhecimento</span>
+          <h2>As seis áreas do Arquivo</h2>
+        </div>
+        <a href={withBase("/indice")}>Ver índice completo A–Z →</a>
+      </div>
+
+      <div class="grid-3">
+        {
+          SITE_CONFIG.sections.map((sec) => {
+            const count = getEntriesBySection(sec.id).length;
+            return (
+              <a class="portal-card card" href={withBase(`/${sec.id}`)}>
+                <div class="portal-top">
+                  <span class="portal-num">{sec.order}</span>
+                  <svg width="28" height="28" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                    <Fragment set:html={getSectionSvgPath(sec.id)} />
+                  </svg>
+                </div>
+                <h3>{sec.title}</h3>
+                <p class="portal-sub">{sec.subtitle}</p>
+                <p class="portal-desc">{sec.description}</p>
+                <span class="portal-count">{count} verbete(s) →</span>
+              </a>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  {
+    calamity && (
+      <section class="section-block section-tinted">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">Diferencial Editorial</span>
+              <h2>Verdades em Disputa: {calamity.title}</h2>
+            </div>
+            <a href={withBase(`/verbete/${calamity.id}`)}>Ler verbete completo →</a>
+          </div>
+
+          <PerspectiveTabs
+            entryId={`home-${calamity.id}`}
+            editorialSummary={calamity.summary}
+            perspectives={calamity.perspectives}
+            heading="Compare o registro objetivo com a leitura de cada civilização"
+          />
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section-block">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Eixo Temporal</span>
+          <h2>Da Era Imperial ao Ano 137</h2>
+        </div>
+        <a href={withBase("/cronologia")}>Abrir cronologia filtrável →</a>
+      </div>
+
+      <div class="timeline-strip">
+        {
+          timelineHighlights.map(({ entry, eraDisplay }) => (
+            <a class="strip-node card" href={withBase(`/verbete/${entry.id}`)}>
+              <span class="strip-era">{eraDisplay}</span>
+              <strong>{entry.title}</strong>
+              <span class="strip-summary">{entry.summary}</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Seleção Curatorial</span>
+          <h2>Portas de entrada recomendadas</h2>
+        </div>
+        <a href={withBase("/buscar")}>Buscar em todo o acervo →</a>
+      </div>
+
+      <div class="grid-3">
+        {featuredEntries.map((entry) => <EntryCard entry={entry} showSection={true} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Ecossistema Digital</span>
+          <h2>Uma única fonte narrativa, três experiências</h2>
+        </div>
+        <a href={withBase("/jogos")}>Como os jogos se conectam →</a>
+      </div>
+
+      <div class="grid-2">
+        {
+          SITE_CONFIG.ecosystem.map((prod) => (
+            <div class="card eco-card">
+              <span class="section-kicker">{prod.status}</span>
+              <h3>{prod.name}</h3>
+              <p class="eco-role">{prod.role}</p>
+              <p class="eco-desc">{prod.description}</p>
+              <div class="eco-meta">
+                <span>Endereço previsto: <code>{prod.provisionalHost}</code></span>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-band {
+    padding: 3.4rem 0 2.6rem;
+    border-bottom: 1px solid var(--border-hairline);
+    background:
+      radial-gradient(circle at 20% 15%, rgba(198, 163, 97, 0.12), transparent 48%),
+      radial-gradient(circle at 82% 28%, rgba(66, 103, 78, 0.14), transparent 50%);
+  }
+  .hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: center;
+  }
+  @media (max-width: 960px) {
+    .hero-inner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .hero-era {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    color: var(--gold-bright);
+    margin-bottom: 0.85rem;
+  }
+  .hero-copy h1 {
+    font-size: clamp(1.95rem, 4vw, 3.05rem);
+    line-height: 1.12;
+    margin-bottom: 1rem;
+    color: var(--ivory-ink);
+  }
+  .hero-lead {
+    font-family: var(--font-editorial);
+    font-size: 1.16rem;
+    line-height: 1.65;
+    color: var(--ivory-soft);
+    max-width: 58ch;
+    margin: 0 0 1.5rem;
+  }
+  .hero-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+  .hero-astrolabe-card {
+    border-color: var(--border-strong);
+  }
+  .astrolabe-stat-num {
+    font-family: var(--font-display);
+    font-size: 2.6rem;
+    line-height: 1;
+    color: var(--gold-bright);
+    margin: 0.25rem 0;
+  }
+  .astrolabe-stat-label {
+    margin: 0 0 1rem;
+    font-size: 0.92rem;
+    color: var(--ivory-soft);
+  }
+  .astrolabe-pillars {
+    margin: 0 0 1rem;
+    padding-left: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: 0.86rem;
+    color: var(--ivory-muted);
+  }
+  .astrolabe-pillars strong {
+    color: var(--ivory-ink);
+  }
+  .hero-card-link {
+    font-size: 0.86rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .portal-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    text-decoration: none;
+    color: var(--ivory-ink);
+  }
+  .portal-card:hover {
+    border-color: var(--gold-bright);
+    transform: translateY(-2px);
+  }
+  .portal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--gold-antique);
+    margin-bottom: 0.25rem;
+  }
+  .portal-num {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    letter-spacing: 0.14em;
+    color: var(--gold-bright);
+  }
+  .portal-card h3 {
+    font-size: 1.2rem;
+    color: var(--ivory-ink);
+  }
+  .portal-sub {
+    margin: 0;
+    font-size: 0.78rem;
+    color: var(--gold-antique);
+    letter-spacing: 0.03em;
+  }
+  .portal-desc {
+    margin: 0.2rem 0 0.6rem;
+    font-size: 0.9rem;
+    color: var(--ivory-soft);
+    flex: 1 1 auto;
+  }
+  .portal-count {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--gold-bright);
+  }
+
+  .section-tinted {
+    background: rgba(16, 25, 37, 0.55);
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .timeline-strip {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+  @media (max-width: 1080px) {
+    .timeline-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 600px) {
+    .timeline-strip {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .strip-node {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    text-decoration: none;
+  }
+  .strip-node:hover {
+    border-color: var(--gold-bright);
+  }
+  .strip-era {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--gold-antique);
+  }
+  .strip-node strong {
+    font-family: var(--font-display);
+    color: var(--ivory-ink);
+    font-size: 0.98rem;
+  }
+  .strip-summary {
+    font-size: 0.82rem;
+    color: var(--ivory-muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .eco-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.3rem;
+  }
+  .eco-role {
+    margin: 0 0 0.5rem;
+    font-weight: 600;
+    color: var(--gold-bright);
+    font-size: 0.95rem;
+  }
+  .eco-desc {
+    margin: 0 0 0.9rem;
+    color: var(--ivory-soft);
+    font-size: 0.92rem;
+  }
+  .eco-meta {
+    font-size: 0.82rem;
+    color: var(--ivory-muted);
+  }
+</style>

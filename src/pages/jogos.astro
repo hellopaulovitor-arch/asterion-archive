@@ -1,0 +1,165 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITE_CONFIG } from "../config/site";
+import { withBase } from "../lib/paths";
+import { GAMES_INDEX, getEntryById } from "../lib/canon-loader";
+---
+
+<BaseLayout
+  title="Ecossistema de Jogos"
+  description="Como a Enciclopédia se conecta ao Card Game e ao futuro Códice do Aventureiro do RPG."
+  canonicalPath="/jogos"
+>
+  <div class="container page-wrap">
+    <nav class="breadcrumb" aria-label="Localização">
+      <a href={withBase("/")}>Início</a>
+      <span aria-hidden="true">/</span>
+      <span>Ecossistema de Jogos</span>
+    </nav>
+
+    <header class="page-head">
+      <span class="section-kicker">Três Experiências · Uma Fonte Narrativa</span>
+      <h1>O Universo nos Jogos</h1>
+      <p>
+        O Card Game apresenta os conflitos pelo tempo e estratégia; o RPG apresenta as escolhas e consequências; o Arquivo preserva o mundo que torna ambos possíveis.
+      </p>
+    </header>
+
+    <div class="grid-2" style="margin-bottom: 2.25rem;">
+      {
+        SITE_CONFIG.ecosystem.map((prod) => (
+          <section class="card eco-detail">
+            <span class="section-kicker">{prod.status}</span>
+            <h2>{prod.name}</h2>
+            <p class="eco-lead">{prod.role}</p>
+            <p>{prod.description}</p>
+            <div class="eco-meta">
+              <div><strong>Subdomínio previsto:</strong> <code>{prod.provisionalHost}</code></div>
+              <div><strong>Integração:</strong> Rotas permanentes <code>/id/&lt;canon_id&gt;</code> e manifesto público JSON</div>
+            </div>
+          </section>
+        ))
+      }
+    </div>
+
+    <section class="card">
+      <span class="section-kicker">Contrato Técnico de Integração (Rotas Permanentes)</span>
+      <h2 style="margin-bottom: 0.75rem;">Mapeamentos públicos ativos</h2>
+      <p style="color: var(--ivory-soft); margin-bottom: 1.1rem;">
+        Cada elemento de jogo referencia um <code>canon_id</code> imutável via rota permanente <code>/id/&lt;canon_id&gt;</code>, além do manifesto público para o futuro <strong>Códice do Aventureiro</strong> em <code>/api/codex-manifest.public.json</code>.
+      </p>
+
+      <div class="mappings-grid">
+        {
+          GAMES_INDEX.games.map((g) => (
+            <div class="map-block">
+              <h3>{g.game === "card-game" ? "Card Game" : "RPG"} ({g.entries.length} vínculos públicos)</h3>
+              <ul>
+                {g.entries.map((item) => {
+                  const target = getEntryById(item.canon_id);
+                  return (
+                    <li>
+                      <div>
+                        <strong>{item.game_entity_name}</strong>
+                        <span class="map-type"> · {item.entity_type}</span>
+                      </div>
+                      <a href={withBase(`/id/${item.canon_id}`)}>
+                        {target ? target.title : item.canon_id} (/id/{item.canon_id}) →
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap {
+    padding: 2rem 0 3.5rem;
+  }
+  .breadcrumb {
+    display: flex;
+    gap: 0.45rem;
+    font-size: 0.84rem;
+    color: var(--ivory-muted);
+    margin-bottom: 1rem;
+  }
+  .page-head {
+    margin-bottom: 1.75rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+  .page-head h1 {
+    font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+    color: var(--gold-bright);
+    margin-bottom: 0.45rem;
+  }
+  .page-head p {
+    margin: 0;
+    font-family: var(--font-editorial);
+    font-size: 1.08rem;
+    color: var(--ivory-soft);
+    max-width: 68ch;
+  }
+  .eco-detail h2 {
+    font-size: 1.35rem;
+    margin-bottom: 0.35rem;
+  }
+  .eco-lead {
+    color: var(--gold-bright);
+    font-weight: 600;
+    margin: 0 0 0.65rem;
+  }
+  .eco-meta {
+    margin-top: 1rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 0.85rem;
+    color: var(--ivory-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .mappings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  @media (max-width: 780px) {
+    .mappings-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .map-block h3 {
+    font-size: 1.08rem;
+    color: var(--gold-bright);
+    margin-bottom: 0.65rem;
+  }
+  .map-block ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .map-block li {
+    padding: 0.7rem 0.85rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-canvas);
+    font-size: 0.88rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .map-type {
+    color: var(--ivory-muted);
+    font-size: 0.78rem;
+  }
+</style>

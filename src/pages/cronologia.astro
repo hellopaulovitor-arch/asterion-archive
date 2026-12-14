@@ -1,0 +1,63 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import TimelineView from "../components/TimelineView.astro";
+import { withBase } from "../lib/paths";
+import { getTimelineNodes } from "../lib/canon-loader";
+
+const nodes = getTimelineNodes();
+---
+
+<BaseLayout
+  title="Cronologia Interativa"
+  description="Marcos históricos da Era Imperial até o Ano 137 após a Queda, filtráveis por natureza e contexto."
+  canonicalPath="/cronologia"
+>
+  <div class="container page-wrap">
+    <nav class="breadcrumb" aria-label="Localização">
+      <a href={withBase("/")}>Início</a>
+      <span aria-hidden="true">/</span>
+      <span>Cronologia Interativa</span>
+    </nav>
+
+    <header class="page-head">
+      <span class="section-kicker">Eixo Temporal do Universo</span>
+      <h1>Cronologia Interativa</h1>
+      <p>
+        Do esplendor da Era Imperial à ruptura do Ano 0 e o mundo fragmentado do Ano 137.
+        Filtre entre fatos observados, perspectivas culturais e hipóteses em estudo.
+      </p>
+    </header>
+
+    <TimelineView nodes={nodes} />
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap {
+    padding: 2rem 0 3.5rem;
+  }
+  .breadcrumb {
+    display: flex;
+    gap: 0.45rem;
+    font-size: 0.84rem;
+    color: var(--ivory-muted);
+    margin-bottom: 1rem;
+  }
+  .page-head {
+    margin-bottom: 1.75rem;
+    padding-bottom: 1.1rem;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+  .page-head h1 {
+    font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+    color: var(--gold-bright);
+    margin-bottom: 0.5rem;
+  }
+  .page-head p {
+    margin: 0;
+    font-family: var(--font-editorial);
+    font-size: 1.1rem;
+    color: var(--ivory-soft);
+    max-width: 66ch;
+  }
+</style>

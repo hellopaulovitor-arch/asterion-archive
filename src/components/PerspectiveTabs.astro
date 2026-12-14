@@ -1,0 +1,192 @@
+---
+import type { PerspectiveItem } from "../lib/schema";
+import { withBase } from "../lib/paths";
+import { getEntryById } from "../lib/canon-loader";
+
+interface Props {
+  editorialSummary: string;
+  perspectives: PerspectiveItem[];
+  heading?: string;
+  entryId: string;
+}
+
+const {
+  editorialSummary,
+  perspectives,
+  heading = "Perspectivas Culturais e Interpretações",
+  entryId,
+} = Astro.props;
+
+const tabsId = `ptabs-${entryId}`;
+---
+
+{
+  perspectives.length > 0 && (
+    <section class="perspective-box card" data-perspective-tabs={tabsId} aria-label={heading}>
+      <div class="ptabs-head">
+        <span class="section-kicker">Verdades em Disputa</span>
+        <h3>{heading}</h3>
+      </div>
+
+      <div class="ptabs-list" role="tablist" aria-label={heading}>
+        <button
+          type="button"
+          class="ptab-btn active"
+          role="tab"
+          aria-selected="true"
+          aria-controls={`${tabsId}-panel-editorial`}
+          id={`${tabsId}-tab-editorial`}
+          data-tab-target={`${tabsId}-panel-editorial`}
+        >
+          Editorial (Registro Objetivo)
+        </button>
+        {perspectives.map((p, idx) => (
+          <button
+            type="button"
+            class="ptab-btn"
+            role="tab"
+            aria-selected="false"
+            aria-controls={`${tabsId}-panel-${idx}`}
+            id={`${tabsId}-tab-${idx}`}
+            data-tab-target={`${tabsId}-panel-${idx}`}
+          >
+            {p.holder}
+          </button>
+        ))}
+      </div>
+
+      <div class="ptabs-panels">
+        <div
+          class="ptab-panel active"
+          role="tabpanel"
+          id={`${tabsId}-panel-editorial`}
+          aria-labelledby={`${tabsId}-tab-editorial`}
+        >
+          <p>{editorialSummary}</p>
+        </div>
+
+        {perspectives.map((p, idx) => {
+          const sourceEntry = p.source_id ? getEntryById(p.source_id) : undefined;
+          return (
+            <div
+              class="ptab-panel"
+              role="tabpanel"
+              id={`${tabsId}-panel-${idx}`}
+              aria-labelledby={`${tabsId}-tab-${idx}`}
+              hidden
+            >
+              <p>{p.claim}</p>
+              {sourceEntry && (
+                <a class="ptab-source-link" href={withBase(`/verbete/${sourceEntry.id}`)}>
+                  Consultar fonte: {sourceEntry.title} →
+                </a>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .perspective-box {
+    margin-top: 2rem;
+    border-color: var(--border-strong);
+    min-width: 0;
+    max-width: 100%;
+  }
+  .ptabs-head h3 {
+    font-size: 1.15rem;
+    color: var(--ivory-ink);
+    margin-bottom: 0.85rem;
+  }
+  .ptabs-list {
+    display: flex;
+    gap: 0.45rem;
+    overflow-x: auto;
+    max-width: 100%;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+  .ptab-btn {
+    flex: 0 0 auto;
+    min-height: 40px;
+    padding: 0.45rem 0.85rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-hairline);
+    background: var(--bg-surface);
+    color: var(--ivory-soft);
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .ptab-btn:hover {
+    border-color: var(--gold-antique);
+    color: var(--ivory-ink);
+  }
+  .ptab-btn.active {
+    background: rgba(198, 163, 97, 0.18);
+    border-color: var(--gold-bright);
+    color: var(--gold-bright);
+    font-weight: 600;
+  }
+  .ptabs-panels {
+    padding-top: 1rem;
+  }
+  .ptab-panel p {
+    margin: 0;
+    font-family: var(--font-editorial);
+    font-size: 1.04rem;
+    line-height: 1.7;
+    color: var(--ivory-ink);
+  }
+  .ptab-source-link {
+    display: inline-block;
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll("[data-perspective-tabs]").forEach((root) => {
+      if (root.getAttribute("data-tabs-bound") === "true") return;
+      root.setAttribute("data-tabs-bound", "true");
+      const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(root.querySelectorAll('[role="tabpanel"]'));
+
+      function activate(tab) {
+        const targetId = tab.getAttribute("data-tab-target");
+        tabs.forEach((t) => {
+          const isCurrent = t === tab;
+          t.classList.toggle("active", isCurrent);
+          t.setAttribute("aria-selected", isCurrent ? "true" : "false");
+        });
+        panels.forEach((p) => {
+          const show = p.id === targetId;
+          p.classList.toggle("active", show);
+          p.hidden = !show;
+        });
+      }
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => activate(tab));
+        tab.addEventListener("keydown", (ev) => {
+          if (ev.key === "ArrowRight") {
+            const next = tabs[(index + 1) % tabs.length];
+            next.focus();
+            activate(next);
+          } else if (ev.key === "ArrowLeft") {
+            const prev = tabs[(index - 1 + tabs.length) % tabs.length];
+            prev.focus();
+            activate(prev);
+          }
+        });
+      });
+    });
+  })();
+</script>

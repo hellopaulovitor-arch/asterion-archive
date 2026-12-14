@@ -1,0 +1,175 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { withBase } from "../lib/paths";
+
+interface GlossaryTerm {
+  term: string;
+  tag: string;
+  definition: string;
+  href?: string;
+}
+
+const terms: GlossaryTerm[] = [
+  {
+    term: "Astra te varen",
+    tag: "Astérico (Provisório)",
+    definition:
+      "Saudação antiga proposta na v0.6 em Astérico: \"Que os astros te guiem\". Expressa confiança na ordem inteligível do cosmos.",
+    href: "/verbete/fil-cosmognosia",
+  },
+  {
+    term: "Asterion",
+    tag: "Era Imperial (Provisório)",
+    definition:
+      "Nome provisório do antigo império unificado anterior ao Ano 0, erguido sobre observatórios, barreiras e engenharia arcana avançada.",
+    href: "/verbete/evt-imperio-asterion",
+  },
+  {
+    term: "Cosmognosia",
+    tag: "Tradição de Saber",
+    definition:
+      "Sistema unificado de filosofia, metafísica, lógica, astrologia arcana, alquimia e engenharia que estuda as proporções do mundo.",
+    href: "/verbete/fil-cosmognosia",
+  },
+  {
+    term: "Energia Ancestral",
+    tag: "Cosmologia",
+    definition:
+      "Força primordial que permeia a matéria e os ciclos celestes. Sua exploração excessiva precipitou a Grande Calamidade.",
+    href: "/verbete/mag-energia-ancestral-e-barreiras",
+  },
+  {
+    term: "Ressonância Cósmica",
+    tag: "Modelo C (Provisório)",
+    definition:
+      "Hipótese e modelo operacional segundo o qual astros, relógio do mundo e manifestações mágicas variam em função de ciclos celestes.",
+    href: "/verbete/mag-ressonancia-cosmica",
+  },
+  {
+    term: "Elixir",
+    tag: "Alquimia / Recurso",
+    definition:
+      "Substância alquímica refinada sobretudo em Verdemora, usada em pactos, reservas vitais e conjurações no Card Game.",
+    href: "/verbete/civ-verdemora-elfos",
+  },
+  {
+    term: "Ano 0 (Queda da Coroa)",
+    tag: "Marco Cronológico",
+    definition:
+      "Morte do último soberano imperial sem sucessor reconhecido, marcando o início da fragmentação política e da regressão técnica.",
+    href: "/verbete/evt-queda-da-coroa",
+  },
+  {
+    term: "Ano 137",
+    tag: "Presente Editorial",
+    definition:
+      "Época de referência das batalhas do Card Game, 137 anos após a Queda da Coroa Primordial.",
+    href: "/cronologia",
+  },
+  {
+    term: "Logos & Harmonia das Esferas",
+    tag: "Ontologia",
+    definition:
+      "Princípio de ordem inteligível proposto pelo Tratado dos Primeiros Princípios que torna a astrologia arcana e a técnica possíveis.",
+    href: "/verbete/doc-tratado-primeiros-principios",
+  },
+];
+
+const baseSite = Astro.site?.toString().replace(/\/$/, "") || "https://hellopaulovitor-arch.github.io";
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "DefinedTermSet",
+  name: "Glossário do Arquivo das Cinco Coroas",
+  hasDefinedTerm: terms.map((t) => ({
+    "@type": "DefinedTerm",
+    name: t.term,
+    description: t.definition,
+    url: t.href ? `${baseSite}${withBase(t.href)}` : `${baseSite}${withBase("/glossario")}`,
+  })),
+};
+---
+
+<BaseLayout
+  title="Glossário"
+  description="Termos-chave, conceitos cosmológicos e expressões propostas em Astérico."
+  canonicalPath="/glossario"
+  jsonLd={jsonLd}
+>
+  <div class="container page-wrap">
+    <nav class="breadcrumb" aria-label="Localização">
+      <a href={withBase("/")}>Início</a>
+      <span aria-hidden="true">/</span>
+      <span>Glossário</span>
+    </nav>
+
+    <header class="page-head">
+      <span class="section-kicker">Léxico &amp; Astérico</span>
+      <h1>Glossário do Universo</h1>
+      <p>
+        Conceitos estruturais e termos recorrentes para orientar novos leitores e manter consistência entre o Arquivo, o Card Game e o RPG.
+      </p>
+    </header>
+
+    <div class="grid-2">
+      {
+        terms.map((item) => (
+          <article class="card glossary-card">
+            <span class="section-kicker">{item.tag}</span>
+            <h2>{item.term}</h2>
+            <p>{item.definition}</p>
+            {item.href && (
+              <a class="g-link" href={withBase(item.href)}>
+                Ver verbete relacionado →
+              </a>
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap {
+    padding: 2rem 0 3.5rem;
+  }
+  .breadcrumb {
+    display: flex;
+    gap: 0.45rem;
+    font-size: 0.84rem;
+    color: var(--ivory-muted);
+    margin-bottom: 1rem;
+  }
+  .page-head {
+    margin-bottom: 1.75rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+  .page-head h1 {
+    font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+    color: var(--gold-bright);
+    margin-bottom: 0.45rem;
+  }
+  .page-head p {
+    margin: 0;
+    font-family: var(--font-editorial);
+    font-size: 1.08rem;
+    color: var(--ivory-soft);
+    max-width: 66ch;
+  }
+  .glossary-card h2 {
+    font-size: 1.2rem;
+    margin-bottom: 0.45rem;
+    color: var(--ivory-ink);
+  }
+  .glossary-card p {
+    margin: 0 0 0.75rem;
+    color: var(--ivory-soft);
+    font-size: 0.94rem;
+  }
+  .g-link {
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+</style>

@@ -1,0 +1,110 @@
+---
+import type { ArchiveEntry } from "../lib/schema";
+import { withBase } from "../lib/paths";
+import { getCategoryLabel, getSectionForCategory, NATURE_LABELS } from "../lib/taxonomy";
+
+interface Props {
+  entry: ArchiveEntry;
+  showSection?: boolean;
+}
+
+const { entry, showSection = false } = Astro.props;
+const section = getSectionForCategory(entry.category);
+const nature = NATURE_LABELS[entry.nature] || NATURE_LABELS.fact;
+---
+
+<article
+  class="entry-card card"
+  data-entry-card="true"
+  data-category={entry.category}
+  data-nature={entry.nature}
+  data-tier={entry.editorial_tier || "nucleo-ativo"}
+>
+  <div class="entry-card-top">
+    <span class="entry-card-cat">
+      {showSection ? `${section.title} · ` : ""}{getCategoryLabel(entry.category)}
+    </span>
+    <span class={`badge ${nature.className}`}>{nature.label}</span>
+  </div>
+
+  <h3 class="entry-card-title">
+    <a href={withBase(`/verbete/${entry.id}`)}>{entry.title}</a>
+  </h3>
+
+  <p class="entry-card-summary">{entry.summary}</p>
+
+  <div class="entry-card-foot">
+    <div class="badge-row">
+      {entry.pilot_draft && <span class="badge badge-pilot">Rascunho piloto</span>}
+      {entry.content_mode === "historical_document" && (
+        <span class="badge badge-perspective">Documento Histórico</span>
+      )}
+      {entry.editorial_tier === "horizonte-expansao" && (
+        <span class="badge badge-provisional">Expansão</span>
+      )}
+    </div>
+    <a class="entry-card-read" href={withBase(`/verbete/${entry.id}`)} aria-label={`Ler ${entry.title}`}>
+      Ler verbete →
+    </a>
+  </div>
+</article>
+
+<style>
+  .entry-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    height: 100%;
+    transition: border-color 0.18s ease, transform 0.18s ease;
+  }
+  .entry-card:hover {
+    border-color: var(--gold-antique);
+    transform: translateY(-2px);
+  }
+  .entry-card-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem;
+  }
+  .entry-card-cat {
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ivory-muted);
+  }
+  .entry-card-title {
+    font-size: 1.15rem;
+    line-height: 1.25;
+  }
+  .entry-card-title a {
+    color: var(--ivory-ink);
+    text-decoration: none;
+  }
+  .entry-card-title a:hover {
+    color: var(--gold-bright);
+  }
+  .entry-card-summary {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--ivory-soft);
+    line-height: 1.55;
+    flex: 1 1 auto;
+  }
+  .entry-card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .entry-card-read {
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+</style>

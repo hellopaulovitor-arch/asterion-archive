@@ -1,0 +1,95 @@
+---
+import type { RelatedLink } from "../lib/canon-loader";
+import { withBase } from "../lib/paths";
+import { getCategoryLabel } from "../lib/taxonomy";
+
+interface Props {
+  links: RelatedLink[];
+}
+
+const { links } = Astro.props;
+---
+
+{
+  links.length > 0 && (
+    <section class="knowledge-graph" aria-label="Rede de conhecimento e verbetes relacionados">
+      <div class="kg-head">
+        <span class="section-kicker">Rede Semântica</span>
+        <h2>Verbetes relacionados ({links.length})</h2>
+      </div>
+
+      <div class="kg-grid">
+        {links.map(({ entry, direction, relationLabel }) => (
+          <a class="kg-item" href={withBase(`/verbete/${entry.id}`)}>
+            <span class="kg-meta">
+              {getCategoryLabel(entry.category)}
+              {direction === "incoming" && " · Referenciado por"}
+              {direction === "both" && " · Conexão mútua"}
+              {relationLabel && ` · ${relationLabel}`}
+            </span>
+            <strong class="kg-title">{entry.title}</strong>
+            <span class="kg-summary">{entry.summary}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .knowledge-graph {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-hairline);
+  }
+  .kg-head {
+    margin-bottom: 1rem;
+  }
+  .kg-head h2 {
+    font-size: 1.35rem;
+    color: var(--gold-bright);
+  }
+  .kg-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+  @media (max-width: 720px) {
+    .kg-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .kg-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.9rem 1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-hairline);
+    background: var(--bg-elevated);
+    text-decoration: none;
+  }
+  .kg-item:hover {
+    border-color: var(--gold-bright);
+    background: var(--bg-subtle);
+  }
+  .kg-meta {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ivory-muted);
+  }
+  .kg-title {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    color: var(--ivory-ink);
+  }
+  .kg-summary {
+    font-size: 0.84rem;
+    color: var(--ivory-soft);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>

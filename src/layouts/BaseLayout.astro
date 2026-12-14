@@ -1,0 +1,226 @@
+---
+import "../styles/tokens.css";
+import "../styles/global.css";
+import { SITE_CONFIG } from "../config/site";
+import { BASE_PATH, withBase } from "../lib/paths";
+import SearchModal from "../components/SearchModal.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+  canonicalPath?: string;
+  ogType?: "website" | "article";
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+}
+
+const {
+  title,
+  description = SITE_CONFIG.heroSubheadline,
+  canonicalPath = Astro.url.pathname,
+  ogType = "website",
+  jsonLd,
+} = Astro.props;
+
+const fullTitle = title === SITE_CONFIG.brandName ? title : `${title} · ${SITE_CONFIG.brandName}`;
+const canonicalUrl = new URL(withBase(canonicalPath), Astro.site || "https://hellopaulovitor-arch.github.io").toString();
+const rawPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+const currentPath = (BASE_PATH && rawPath.startsWith(BASE_PATH) ? rawPath.slice(BASE_PATH.length) : rawPath) || "/";
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
+
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap"
+      rel="stylesheet"
+    />
+
+    {
+      jsonLd && (
+        <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+      )
+    }
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-bar">
+        <a class="brand-link" href={withBase("/")} aria-label={SITE_CONFIG.brandName}>
+          <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <circle cx="24" cy="24" r="19" stroke="currentColor" stroke-width="1.8" />
+            <circle cx="24" cy="24" r="11" stroke="currentColor" stroke-width="1" stroke-opacity="0.6" />
+            <path d="M24 4L27 21L44 24L27 27L24 44L21 27L4 24L21 21L24 4Z" fill="currentColor" fill-opacity="0.88" />
+          </svg>
+          <span class="brand-text">
+            <span class="brand-title">{SITE_CONFIG.shortBrand}</span>
+            <span class="brand-sub">{SITE_CONFIG.motto}</span>
+          </span>
+        </a>
+
+        <nav aria-label="Navegação principal do Arquivo">
+          <ul class="nav-links">
+            <li>
+              <a href={withBase("/")} aria-current={currentPath === "/" ? "page" : undefined}>
+                Início
+              </a>
+            </li>
+            {
+              SITE_CONFIG.sections.map((sec) => {
+                const href = `/${sec.id}`;
+                return (
+                  <li>
+                    <a
+                      href={withBase(href)}
+                      aria-current={currentPath === href ? "page" : undefined}
+                    >
+                      {sec.navLabel}
+                    </a>
+                  </li>
+                );
+              })
+            }
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <button
+            type="button"
+            class="btn"
+            data-open-search="true"
+            aria-label="Abrir busca global"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20L16.5 16.5" />
+            </svg>
+            <span>Buscar</span>
+            <span class="kbd-hint">⌘K</span>
+          </button>
+          <a class="btn nav-games-desktop" href={withBase("/jogos")}>Jogos</a>
+          <button
+            type="button"
+            class="btn mobile-menu-btn"
+            id="mobileMenuOpen"
+            aria-label="Abrir menu"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <div class="mobile-drawer-panel" role="dialog" aria-label="Menu do Arquivo">
+        <div class="mobile-drawer-head">
+          <span class="brand-title">{SITE_CONFIG.shortBrand}</span>
+          <button type="button" class="btn" id="mobileMenuClose">Fechar</button>
+        </div>
+        <nav class="mobile-drawer-nav" aria-label="Menu móvel">
+          <a href={withBase("/")} aria-current={currentPath === "/" ? "page" : undefined}>Início</a>
+          {
+            SITE_CONFIG.sections.map((sec) => (
+              <a
+                href={withBase(`/${sec.id}`)}
+                aria-current={currentPath === `/${sec.id}` ? "page" : undefined}
+              >
+                {sec.title}
+              </a>
+            ))
+          }
+          <a href={withBase("/cronologia")} aria-current={currentPath === "/cronologia" ? "page" : undefined}>
+            Cronologia Interativa
+          </a>
+          <a href={withBase("/buscar")} aria-current={currentPath === "/buscar" ? "page" : undefined}>
+            Busca Completa
+          </a>
+          <a href={withBase("/glossario")} aria-current={currentPath === "/glossario" ? "page" : undefined}>
+            Glossário
+          </a>
+          <a href={withBase("/indice")} aria-current={currentPath === "/indice" ? "page" : undefined}>
+            Índice A–Z
+          </a>
+          <a href={withBase("/jogos")} aria-current={currentPath === "/jogos" ? "page" : undefined}>
+            Ecossistema de Jogos
+          </a>
+          <a href={withBase("/sobre")} aria-current={currentPath === "/sobre" ? "page" : undefined}>
+            Estatuto Editorial
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-greeting">{SITE_CONFIG.greetingAst}.</div>
+            <p style="margin: 0.25rem 0 0; color: var(--ivory-muted); font-size: 0.9rem;">
+              {SITE_CONFIG.greetingPt}. · {SITE_CONFIG.brandName}
+            </p>
+          </div>
+          <div class="footer-links">
+            <a href={withBase("/cronologia")}>Cronologia</a>
+            <a href={withBase("/buscar")}>Buscar</a>
+            <a href={withBase("/glossario")}>Glossário</a>
+            <a href={withBase("/indice")}>Índice A–Z</a>
+            <a href={withBase("/jogos")}>Jogos</a>
+            <a href={withBase("/sobre")}>Sobre &amp; Política sem Spoilers</a>
+          </div>
+        </div>
+        <div class="footer-note">
+          {SITE_CONFIG.editorialNotice}
+        </div>
+      </div>
+    </footer>
+
+    <SearchModal />
+
+    <script is:inline>
+      (function () {
+        const drawer = document.getElementById("mobileDrawer");
+        const openBtn = document.getElementById("mobileMenuOpen");
+        const closeBtn = document.getElementById("mobileMenuClose");
+        if (!drawer || !openBtn || !closeBtn) return;
+
+        function setDrawer(open) {
+          drawer.classList.toggle("open", open);
+          drawer.setAttribute("aria-hidden", open ? "false" : "true");
+          openBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          if (open) closeBtn.focus();
+        }
+
+        openBtn.addEventListener("click", () => setDrawer(true));
+        closeBtn.addEventListener("click", () => setDrawer(false));
+        drawer.addEventListener("click", (ev) => {
+          if (ev.target === drawer) setDrawer(false);
+        });
+        document.addEventListener("keydown", (ev) => {
+          if (ev.key === "Escape" && drawer.classList.contains("open")) {
+            setDrawer(false);
+            openBtn.focus();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

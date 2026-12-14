@@ -1,0 +1,236 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import EntryInfobox from "../../components/EntryInfobox.astro";
+import PerspectiveTabs from "../../components/PerspectiveTabs.astro";
+import KnowledgeGraphList from "../../components/KnowledgeGraphList.astro";
+import { withBase } from "../../lib/paths";
+import {
+  ALL_ENTRIES,
+  getRelatedEntries,
+  renderEntryBody,
+} from "../../lib/canon-loader";
+import {
+  getCategoryLabel,
+  getSectionForCategory,
+  NATURE_LABELS,
+  STATUS_LABELS,
+} from "../../lib/taxonomy";
+
+export function getStaticPaths() {
+  return ALL_ENTRIES.map((entry) => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const section = getSectionForCategory(entry.category);
+const nature = NATURE_LABELS[entry.nature] || NATURE_LABELS.fact;
+const { html, headings } = renderEntryBody(entry.body);
+const related = getRelatedEntries(entry.id);
+
+const baseSite = Astro.site?.toString().replace(/\/$/, "") || "https://hellopaulovitor-arch.github.io";
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: entry.title,
+    description: entry.summary,
+    dateModified: entry.updated_at,
+    inLanguage: "pt-BR",
+    mainEntityOfPage: `${baseSite}${withBase(`/verbete/${entry.id}`)}`,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Início", item: `${baseSite}${withBase("/")}` },
+      { "@type": "ListItem", position: 2, name: section.title, item: `${baseSite}${withBase(`/${section.id}`)}` },
+      { "@type": "ListItem", position: 3, name: entry.title, item: `${baseSite}${withBase(`/verbete/${entry.id}`)}` },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={entry.title}
+  description={entry.summary}
+  canonicalPath={`/verbete/${entry.id}`}
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <div class="container entry-shell">
+    <nav class="breadcrumb" aria-label="Localização">
+      <a href={withBase("/")}>Início</a>
+      <span aria-hidden="true">/</span>
+      <a href={withBase(`/${section.id}`)}>{section.title}</a>
+      <span aria-hidden="true">/</span>
+      <span>{entry.title}</span>
+    </nav>
+
+    <div class="entry-layout">
+      <article
+        class="entry-main"
+        data-pagefind-body
+        data-pagefind-filter={`area:${section.title}`}
+      >
+        <header class="entry-header" data-pagefind-filter={`natureza:${nature.label}`}>
+          <div class="badge-row" style="margin-bottom: 0.75rem;">
+            <span class={`badge ${nature.className}`}>{nature.label}</span>
+            <span class="badge badge-provisional">
+              {STATUS_LABELS[entry.status] || entry.status}
+            </span>
+            {entry.content_mode === "historical_document" && (
+              <span class="badge badge-perspective">Documento Histórico</span>
+            )}
+            {entry.pilot_draft && (
+              <span class="badge badge-pilot">Rascunho piloto (MVP)</span>
+            )}
+          </div>
+
+          <span class="section-kicker">{getCategoryLabel(entry.category)}</span>
+          <h1 data-pagefind-meta="title">{entry.title}</h1>
+          <p class="entry-lead">{entry.summary}</p>
+        </header>
+
+        <div class="mobile-infobox-slot">
+          <EntryInfobox entry={entry} />
+        </div>
+
+        {
+          headings.length > 1 && (
+            <nav class="toc-box card" aria-label="Sumário do verbete">
+              <span class="toc-title">Neste verbete</span>
+              <ol>
+                {headings.map((h) => (
+                  <li class={h.level === 3 ? "toc-sub" : ""}>
+                    <a href={`#${h.id}`}>{h.text}</a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )
+        }
+
+        <div class="prose" set:html={html} />
+
+        <PerspectiveTabs
+          entryId={entry.id}
+          editorialSummary={entry.summary}
+          perspectives={entry.perspectives}
+        />
+
+        <KnowledgeGraphList links={related} />
+
+        <footer class="entry-editorial-foot">
+          <div>
+            <strong>Fontes registradas:</strong>{" "}
+            <span>{entry.sources.join(" · ")}</span>
+          </div>
+          <div>
+            <strong>Última revisão:</strong> {entry.updated_at} ·{" "}
+            <a href={withBase(`/id/${entry.id}`)}>Permalink estável (/id/{entry.id})</a>
+          </div>
+        </footer>
+      </article>
+
+      <div class="desktop-infobox-slot">
+        <EntryInfobox entry={entry} />
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .entry-shell {
+    padding: 2rem 0 3.2rem;
+  }
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.84rem;
+    color: var(--ivory-muted);
+    margin-bottom: 1.25rem;
+  }
+  .entry-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    gap: 2.25rem;
+    align-items: start;
+  }
+  .entry-main {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .mobile-infobox-slot {
+    display: none;
+    margin-bottom: 1.5rem;
+  }
+  @media (max-width: 960px) {
+    .entry-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .desktop-infobox-slot {
+      display: none;
+    }
+    .mobile-infobox-slot {
+      display: block;
+    }
+  }
+  .entry-header {
+    padding-bottom: 1.35rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+  .entry-header h1 {
+    font-size: clamp(1.85rem, 3.4vw, 2.65rem);
+    color: var(--ivory-ink);
+    margin-bottom: 0.8rem;
+  }
+  .entry-lead {
+    margin: 0;
+    font-family: var(--font-editorial);
+    font-size: 1.18rem;
+    line-height: 1.6;
+    color: var(--ivory-soft);
+    max-width: var(--measure-reading);
+  }
+  .toc-box {
+    margin-bottom: 1.75rem;
+    padding: 0.9rem 1.1rem;
+    max-width: var(--measure-reading);
+  }
+  .toc-title {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-bright);
+    margin-bottom: 0.45rem;
+  }
+  .toc-box ol {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.9rem;
+  }
+  .toc-box .toc-sub {
+    margin-left: 1rem;
+    font-size: 0.84rem;
+  }
+  .entry-editorial-foot {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 0.82rem;
+    color: var(--ivory-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+</style>

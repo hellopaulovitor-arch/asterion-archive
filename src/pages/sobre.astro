@@ -1,0 +1,60 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { withBase } from "../lib/paths";
+---
+
+<BaseLayout
+  title="Estatuto Editorial e Política sem Spoilers"
+  description="Como o Arquivo separa fatos, perspectivas culturais e hipóteses, mantendo sigilo absoluto sobre spoilers do RPG."
+  canonicalPath="/sobre"
+>
+  <div class="container page-wrap">
+    <nav class="breadcrumb" aria-label="Localização">
+      <a href={withBase("/")}>Início</a>
+      <span aria-hidden="true">/</span>
+      <span>Estatuto Editorial</span>
+    </nav>
+
+    <article class="prose">
+      <span class="section-kicker">Governança do Conhecimento</span>
+      <h1>Estatuto Editorial &amp; Política sem Spoilers</h1>
+
+      <p>
+        O <strong>Arquivo das Cinco Coroas</strong> foi concebido como o terceiro produto do universo compartilhado: um acervo público onde leitores, jogadores e criadores exploram o mundo sem depender de uma wiki genérica e sem comprometer surpresas da campanha narrativa.
+      </p>
+
+      <h2>Três estatutos da verdade</h2>
+      <ul>
+        <li><strong>Fato Editorial:</strong> acontecimentos e características objetivamente observáveis no mundo (como a Queda da Coroa no Ano 0 ou a regressão tecnológica).</li>
+        <li><strong>Perspectiva Cultural:</strong> leituras defendidas por uma civilização, ordem religiosa ou autor dentro do universo — frequentemente em conflito entre si.</li>
+        <li><strong>Hipótese em Estudo:</strong> modelos cosmológicos ou expansões em análise conjunta pelos criadores (Paulo Vitor e Ricardo).</li>
+      </ul>
+
+      <h2>Proteção de spoilers e quarentena editorial</h2>
+      <p>
+        A compilação pública do Arquivo aplica um filtro automático em múltiplas camadas: documentos marcados como privados, blocos secretos de campanha do RPG e camadas descontinuadas ou em revisão são bloqueados na ingestão e auditados novamente após o build estático.
+      </p>
+
+      <h2>Interfaces públicas para ferramentas e jogos</h2>
+      <ul>
+        <li><code>/id/&lt;canon_id&gt;</code> — redirecionamento estável para links vindos do Card Game e do RPG.</li>
+        <li><code>/api/entities.public.json</code> — catálogo público estruturado.</li>
+        <li><code>/api/graph.public.json</code> — grafo de relações semânticas para navegação e ferramentas internas.</li>
+        <li><code>/api/codex-manifest.public.json</code> — manifesto de desbloqueio progressivo para o Códice do Aventureiro do RPG.</li>
+      </ul>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap {
+    padding: 2rem 0 3.5rem;
+  }
+  .breadcrumb {
+    display: flex;
+    gap: 0.45rem;
+    font-size: 0.84rem;
+    color: var(--ivory-muted);
+    margin-bottom: 1.25rem;
+  }
+</style>

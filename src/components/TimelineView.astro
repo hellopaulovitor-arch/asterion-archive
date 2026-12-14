@@ -1,0 +1,230 @@
+---
+import type { TimelineNode } from "../lib/canon-loader";
+import { withBase } from "../lib/paths";
+import { getCategoryLabel, NATURE_LABELS } from "../lib/taxonomy";
+
+interface Props {
+  nodes: TimelineNode[];
+}
+
+const { nodes } = Astro.props;
+---
+
+<div class="timeline-wrap" data-timeline-root="true">
+  <div class="timeline-controls card">
+    <div class="tl-filter-group" role="group" aria-label="Filtrar linha do tempo por natureza">
+      <button type="button" class="tl-btn active" data-tl-nature="all">Todos ({nodes.length})</button>
+      <button type="button" class="tl-btn" data-tl-nature="fact">Fatos</button>
+      <button type="button" class="tl-btn" data-tl-nature="perspective">Perspectivas</button>
+      <button type="button" class="tl-btn" data-tl-nature="hypothesis">Hipóteses</button>
+    </div>
+    <div class="tl-search-wrap">
+      <label class="sr-only" for="tlSearchInput">Filtrar marcos históricos</label>
+      <input
+        id="tlSearchInput"
+        class="tl-input"
+        type="search"
+        placeholder="Filtrar por era, povo ou evento..."
+      />
+    </div>
+  </div>
+
+  <p id="tlCountStatus" class="tl-status">Exibindo {nodes.length} marcos e referências históricas.</p>
+
+  <ol class="timeline-axis">
+    {nodes.map(({ entry, eraDisplay }) => {
+      const nat = NATURE_LABELS[entry.nature] || NATURE_LABELS.fact;
+      return (
+        <li
+          class="timeline-node"
+          data-tl-node="true"
+          data-nature={entry.nature}
+          data-search={`${entry.title} ${eraDisplay} ${entry.summary} ${entry.tags.join(" ")}`.toLowerCase()}
+        >
+          <div class="tl-marker" aria-hidden="true" />
+          <div class="tl-card card">
+            <div class="tl-card-head">
+              <span class="tl-era">{eraDisplay}</span>
+              <span class={`badge ${nat.className}`}>{nat.label}</span>
+            </div>
+            <h3>
+              <a href={withBase(`/verbete/${entry.id}`)}>{entry.title}</a>
+            </h3>
+            <p class="tl-summary">{entry.summary}</p>
+            <div class="tl-card-foot">
+              <span class="tl-cat">{getCategoryLabel(entry.category)}</span>
+              <a href={withBase(`/verbete/${entry.id}`)}>Abrir verbete →</a>
+            </div>
+          </div>
+        </li>
+      );
+    })}
+  </ol>
+</div>
+
+<style>
+  .timeline-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    margin-bottom: 1rem;
+  }
+  .tl-filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .tl-btn {
+    min-height: 40px;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-hairline);
+    background: var(--bg-surface);
+    color: var(--ivory-soft);
+    font-size: 0.84rem;
+    cursor: pointer;
+  }
+  .tl-btn.active {
+    background: rgba(198, 163, 97, 0.2);
+    border-color: var(--gold-bright);
+    color: var(--gold-bright);
+    font-weight: 600;
+  }
+  .tl-search-wrap {
+    flex: 1 1 240px;
+    max-width: 340px;
+  }
+  .tl-input {
+    width: 100%;
+    min-height: 40px;
+    padding: 0.45rem 0.8rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-hairline);
+    background: var(--bg-canvas);
+    color: var(--ivory-ink);
+    font-family: var(--font-ui);
+    font-size: 0.88rem;
+  }
+  .tl-status {
+    font-size: 0.85rem;
+    color: var(--ivory-muted);
+    margin: 0 0 1.25rem;
+  }
+  .timeline-axis {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .timeline-axis::before {
+    content: "";
+    position: absolute;
+    left: 0.48rem;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 2px;
+    background: linear-gradient(180deg, var(--gold-antique), rgba(198, 163, 97, 0.2));
+  }
+  .timeline-node {
+    position: relative;
+  }
+  .timeline-node[hidden] {
+    display: none;
+  }
+  .tl-marker {
+    position: absolute;
+    left: -1.62rem;
+    top: 1.35rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--gold-bright);
+    border: 2px solid var(--bg-canvas);
+    box-shadow: 0 0 0 2px rgba(198, 163, 97, 0.4);
+  }
+  .tl-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.45rem;
+  }
+  .tl-era {
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--gold-antique);
+  }
+  .tl-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.45rem;
+  }
+  .tl-card h3 a {
+    color: var(--ivory-ink);
+    text-decoration: none;
+  }
+  .tl-card h3 a:hover {
+    color: var(--gold-bright);
+  }
+  .tl-summary {
+    margin: 0 0 0.85rem;
+    color: var(--ivory-soft);
+    font-size: 0.95rem;
+  }
+  .tl-card-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 0.84rem;
+  }
+  .tl-cat {
+    color: var(--ivory-muted);
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const root = document.querySelector("[data-timeline-root]");
+    if (!root) return;
+    const btns = Array.from(root.querySelectorAll("[data-tl-nature]"));
+    const input = document.getElementById("tlSearchInput");
+    const status = document.getElementById("tlCountStatus");
+    const nodes = Array.from(root.querySelectorAll("[data-tl-node]"));
+    let activeNature = "all";
+
+    function applyFilter() {
+      const q = (input?.value || "").trim().toLowerCase();
+      let visible = 0;
+      nodes.forEach((n) => {
+        const natOk = activeNature === "all" || n.getAttribute("data-nature") === activeNature;
+        const txtOk = !q || (n.getAttribute("data-search") || "").includes(q);
+        const show = natOk && txtOk;
+        n.hidden = !show;
+        if (show) visible += 1;
+      });
+      if (status) {
+        status.textContent = `Exibindo ${visible} marco(s) ou referência(s) histórica(s).`;
+      }
+    }
+
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        btns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeNature = btn.getAttribute("data-tl-nature") || "all";
+        applyFilter();
+      });
+    });
+
+    input?.addEventListener("input", applyFilter);
+  })();
+</script>

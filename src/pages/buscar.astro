@@ -1,0 +1,283 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITE_CONFIG } from "../config/site";
+import { BASE_PATH, withBase } from "../lib/paths";
+---
+
+<BaseLayout
+  title="Buscar no Arquivo"
+  description="Busca full-text estática com filtros por área e estatuto epistemológico."
+  canonicalPath="/buscar"
+>
+  <div class="container page-wrap">
+    <nav class="breadcrumb" aria-label="Localização">
+      <a href={withBase("/")}>Início</a>
+      <span aria-hidden="true">/</span>
+      <span>Buscar</span>
+    </nav>
+
+    <header class="page-head">
+      <span class="section-kicker">Índice Estático · Pagefind</span>
+      <h1>Buscar no Arquivo</h1>
+      <p>
+        Consulte instantaneamente verbetes, conceitos cosmológicos, personagens, eras e documentos históricos.
+      </p>
+    </header>
+
+    <div class="search-panel card">
+      <label class="sr-only" for="pageSearchInput">Termo de busca no Arquivo</label>
+      <input
+        id="pageSearchInput"
+        class="page-search-input"
+        type="search"
+        placeholder="Digite um termo (ex.: Calamidade, Aldric, Cosmognosia, Elixir, Asterion)..."
+        autocomplete="off"
+      />
+
+      <div class="filter-rows">
+        <div class="filter-row" role="group" aria-label="Filtrar por área">
+          <span class="filter-lbl">Área:</span>
+          <button type="button" class="p-pill active" data-pf-area="all">Todas</button>
+          {
+            SITE_CONFIG.sections.map((sec) => (
+              <button type="button" class="p-pill" data-pf-area={sec.title}>
+                {sec.navLabel}
+              </button>
+            ))
+          }
+        </div>
+        <div class="filter-row" role="group" aria-label="Filtrar por estatuto">
+          <span class="filter-lbl">Estatuto:</span>
+          <button type="button" class="p-pill active" data-pf-nature="all">Todos</button>
+          <button type="button" class="p-pill" data-pf-nature="Fato Editorial">Fato</button>
+          <button type="button" class="p-pill" data-pf-nature="Perspectiva Cultural">Perspectiva</button>
+          <button type="button" class="p-pill" data-pf-nature="Hipótese em Estudo">Hipótese</button>
+        </div>
+      </div>
+    </div>
+
+    <p id="pageSearchStatus" class="search-status-line">
+      Digite pelo menos 2 caracteres para pesquisar em todo o acervo.
+    </p>
+    <ul id="pageSearchResults" class="page-search-results"></ul>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap {
+    padding: 2rem 0 3.5rem;
+  }
+  .breadcrumb {
+    display: flex;
+    gap: 0.45rem;
+    font-size: 0.84rem;
+    color: var(--ivory-muted);
+    margin-bottom: 1rem;
+  }
+  .page-head {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+  .page-head h1 {
+    font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+    color: var(--gold-bright);
+    margin-bottom: 0.45rem;
+  }
+  .page-head p {
+    margin: 0;
+    font-family: var(--font-editorial);
+    font-size: 1.08rem;
+    color: var(--ivory-soft);
+  }
+  .search-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    margin-bottom: 1rem;
+  }
+  .page-search-input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.7rem 1rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-canvas);
+    color: var(--ivory-ink);
+    font-family: var(--font-ui);
+    font-size: 1rem;
+  }
+  .filter-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .filter-lbl {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ivory-muted);
+    margin-right: 0.25rem;
+  }
+  .p-pill {
+    min-height: 36px;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-hairline);
+    background: var(--bg-surface);
+    color: var(--ivory-soft);
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+  .p-pill.active {
+    background: rgba(198, 163, 97, 0.2);
+    border-color: var(--gold-bright);
+    color: var(--gold-bright);
+    font-weight: 600;
+  }
+  .search-status-line {
+    font-size: 0.88rem;
+    color: var(--ivory-muted);
+    margin: 0 0 1rem;
+  }
+  .page-search-results {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .page-search-results :global(li a) {
+    display: block;
+    padding: 1rem 1.1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-hairline);
+    background: var(--bg-elevated);
+    text-decoration: none;
+  }
+  .page-search-results :global(li a:hover) {
+    border-color: var(--gold-bright);
+    background: var(--bg-subtle);
+  }
+  .page-search-results :global(.psr-title) {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    color: var(--gold-bright);
+    margin-bottom: 0.3rem;
+  }
+  .page-search-results :global(.psr-excerpt) {
+    display: block;
+    font-size: 0.92rem;
+    color: var(--ivory-soft);
+    line-height: 1.55;
+  }
+  .page-search-results :global(mark) {
+    background: rgba(198, 163, 97, 0.32);
+    color: var(--ivory-ink);
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+</style>
+
+<script is:inline define:vars={{ basePath: BASE_PATH }}>
+  (function () {
+    const input = document.getElementById("pageSearchInput");
+    const statusEl = document.getElementById("pageSearchStatus");
+    const listEl = document.getElementById("pageSearchResults");
+    if (!input || !statusEl || !listEl) return;
+
+    let pf = null;
+    let activeArea = "all";
+    let activeNature = "all";
+    let timer = null;
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const qParam = urlParams.get("q");
+    if (qParam) input.value = qParam;
+
+    async function loadPf() {
+      if (pf) return pf;
+      try {
+        const pfPath = (basePath || "") + "/pagefind/pagefind.js";
+        pf = await import(/* @vite-ignore */ pfPath);
+        if (typeof pf.options === "function") {
+          await pf.options({ excerptLength: 26 });
+        }
+        return pf;
+      } catch (_err) {
+        statusEl.textContent = "Índice Pagefind disponível após rodar npm run build.";
+        return null;
+      }
+    }
+
+    async function executeSearch() {
+      const q = input.value.trim();
+      listEl.innerHTML = "";
+      if (q.length < 2) {
+        statusEl.textContent = "Digite pelo menos 2 caracteres para pesquisar em todo o acervo.";
+        return;
+      }
+      const mod = await loadPf();
+      if (!mod) return;
+
+      const filters = {};
+      if (activeArea !== "all") filters.area = [activeArea];
+      if (activeNature !== "all") filters.natureza = [activeNature];
+
+      statusEl.textContent = "Consultando índice do Arquivo...";
+      const opts = Object.keys(filters).length ? { filters } : {};
+      const res = await mod.search(q, opts);
+      if (!res.results.length) {
+        statusEl.textContent = `Nenhum resultado encontrado para "${q}".`;
+        return;
+      }
+
+      statusEl.textContent = `${res.results.length} resultado(s) encontrado(s) para "${q}".`;
+      const items = await Promise.all(res.results.slice(0, 24).map((r) => r.data()));
+      listEl.innerHTML = items
+        .map((item) => {
+          const title = (item.meta && item.meta.title) || item.url;
+          let cleanUrl = item.url.replace(/\/index\.html$/, "") || "/";
+          if (basePath && !cleanUrl.startsWith(basePath + "/") && cleanUrl !== basePath) {
+            cleanUrl = basePath + (cleanUrl.startsWith("/") ? cleanUrl : "/" + cleanUrl);
+          }
+          return `<li><a href="${cleanUrl}"><span class="psr-title">${title}</span><span class="psr-excerpt">${item.excerpt || ""}</span></a></li>`;
+        })
+        .join("");
+    }
+
+    input.addEventListener("input", () => {
+      clearTimeout(timer);
+      timer = setTimeout(executeSearch, 140);
+    });
+
+    document.querySelectorAll("[data-pf-area]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-pf-area]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeArea = btn.getAttribute("data-pf-area") || "all";
+        executeSearch();
+      });
+    });
+
+    document.querySelectorAll("[data-pf-nature]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-pf-nature]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeNature = btn.getAttribute("data-pf-nature") || "all";
+        executeSearch();
+      });
+    });
+
+    if (qParam && qParam.trim().length >= 2) {
+      executeSearch();
+    }
+  })();
+</script>

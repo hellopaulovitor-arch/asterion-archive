@@ -1,0 +1,344 @@
+[
+  {
+    "id": "char-aldric",
+    "title": "Comandante Aldric",
+    "category": "personagens",
+    "status": "provisorio",
+    "visibility": "public",
+    "nature": "fact",
+    "editorial_tier": "nucleo-ativo",
+    "content_mode": "editorial",
+    "pilot_draft": true,
+    "spoiler_safe_note": "Visualização pública livre de spoilers da campanha do RPG.",
+    "summary": "Comandante veterano de Velária e figura central da Legião da Coroa no Ano 137, reconhecido pela disciplina tática em campos pós-imperiais e pela defesa das rotas e fronteiras humanas.",
+    "era": "Pós-Queda (Ano 137)",
+    "infobox": {
+      "Espécie": "Humano",
+      "Afiliação": "Velária / Legião da Coroa",
+      "Ocupação": "Comandante de campo",
+      "Período": "Pós-Queda (Ano 137)",
+      "Nos Jogos": "Herói jogável (Card Game) · Mentor aliado (RPG)"
+    },
+    "taxonomy": {
+      "species": ["Humanos"],
+      "polities": ["Velária (Reino Humano)"],
+      "organizations": ["Legião da Coroa"],
+      "religions": ["Culto Solar"],
+      "ideologies": ["Ordem e Preservação"]
+    },
+    "tags": ["velaria", "legiao-da-coroa", "heroi", "estrategista"],
+    "related_ids": [
+      "civ-velaria-coroa-humana",
+      "loc-velaria",
+      "evt-queda-da-coroa",
+      "rel-culto-solar",
+      "org-os-esquecidos"
+    ],
+    "perspectives": [
+      {
+        "holder": "Crônicas da Legião da Coroa (Velária)",
+        "source_id": "civ-velaria-coroa-humana",
+        "status": "provisorio",
+        "visibility": "public",
+        "claim": "Aldric representa o padrão de comando disciplinado necessário para manter vilarejos, estradas e barreiras de contenção operando sob pressão contínua."
+      },
+      {
+        "holder": "Círculos dissidentes",
+        "source_id": "org-os-esquecidos",
+        "status": "provisorio",
+        "visibility": "public",
+        "claim": "Apesar da reputação de protetor das fronteiras, sua lealdade às instituições da Coroa o coloca em rota de colisão com quem questiona a ordem estabelecida."
+      }
+    ],
+    "game_refs": [
+      {
+        "game": "card-game",
+        "ref_id": "hero:aldric",
+        "role": "Herói jogável dos Humanos",
+        "note": "Eco de Guerra e bônus ligados à coordenação tática de aliados sob o ciclo diurno."
+      },
+      {
+        "game": "rpg",
+        "ref_id": "rpg:aldric",
+        "role": "Comandante e mentor inicial no Reino Humano",
+        "note": "Participa dos primeiros arcos sem exposição de reviravoltas posteriores."
+      }
+    ],
+    "sources": [
+      "Rascunho piloto local baseado em cinco-coroas-universe (v0.6) e mapeamentos públicos"
+    ],
+    "open_questions": [
+      "Definir ano exato de nascimento e promoções militares de Aldric na linha pós-Queda (D2)."
+    ],
+    "updated_at": "2026-12-13",
+    "body": "## Visão geral\n\nO **Comandante Aldric** é uma das principais lideranças militares de **Velária** no presente do **Ano 137 pós-Queda**. Formado na tradição pragmática da **Legião da Coroa**, construiu sua reputação na defesa de assentamentos contra incursões ligadas à deterioração da **Grande Calamidade**.\n\n## Papel no mundo\n\nEm um reino que depende simultaneamente de rotas comerciais restauradas, fortificações erguidas sobre ruínas antigas e estruturas de contenção arcana, Aldric atua como ponte entre o comando central e os destacamentos de fronteira. Sua condução privilegia coordenação em formação, resposta rápida às variações do ciclo dia-noite e preservação dos centros populacionais.\n\n## Relações políticas e tensões\n\nA figura de Aldric concentra um dilema recorrente do período pós-Queda: para os alinhados ao **Culto Solar** e à corte de Velária, a estabilidade institucional é condição indispensável de sobrevivência; para movimentos dissidentes como **Os Esquecidos**, a obediência estrita às ordens da Coroa sustenta políticas opacas que precisam ser contestadas."
+  },
+  {
+    "id": "char-sylvaris",
+    "title": "Regente Sylvaris",
+    "category": "personagens",
+    "status": "provisorio",
+    "visibility": "public",
+    "nature": "fact",
+    "editorial_tier": "nucleo-ativo",
+    "content_mode": "editorial",
+    "pilot_draft": true,
+    "summary": "Liderança diplomática e alquímica ligada a Verdemora, empenhada em conter a degradação ecológica provocada pela extração abusiva da energia ancestral.",
+    "era": "Pós-Queda (Ano 137)",
+    "infobox": {
+      "Espécie": "Elfo",
+      "Afiliação": "Verdemora / Círculo Alquímico",
+      "Ocupação": "Regente",
+      "Período": "Pós-Queda (Ano 137)",
+      "Nos Jogos": "Herói jogável (Card Game)"
+    },
+    "taxonomy": {
+      "species": ["Elfos"],
+      "polities": ["Verdemora"],
+      "organizations": ["Círculo Alquímico"],
+      "ideologies": ["Preservação Orgânica e Equilíbrio"]
+    },
+    "tags": ["verdemora", "elfos", "elixir", "circulo-alquimico"],
+    "related_ids": [
+      "civ-verdemora-elfos",
+      "mag-energia-ancestral-e-barreiras",
+      "evt-grande-calamidade",
+      "fil-escolas-de-finalidade"
+    ],
+    "perspectives": [
+      {
+        "holder": "Círculo Alquímico de Verdemora",
+        "source_id": "civ-verdemora-elfos",
+        "status": "provisorio",
+        "visibility": "public",
+        "claim": "Sylvaris orienta o uso disciplinado do Elixir como instrumento de restauração e equilíbrio com os ciclos do mundo, rejeitando o extrativismo imperial."
+      }
+    ],
+    "game_refs": [
+      {
+        "game": "card-game",
+        "ref_id": "hero:sylvaris",
+        "role": "Herói jogável dos Elfos",
+        "note": "Ligado à manipulação equilibrada de Elixir e ritmo orgânico da mesa."
+      }
+    ],
+    "sources": [
+      "Rascunho piloto local baseado em cinco-coroas-universe (v0.6) e card-game mappings"
+    ],
+    "open_questions": [
+      "Detalhar se Sylvaris ocupava posto de observação já durante os eventos da Queda ou pertence a geração posterior."
+    ],
+    "updated_at": "2026-12-13",
+    "body": "## Visão geral\n\nO **Regente Sylvaris** representa a face pública da autoridade de **Verdemora** e da tradição do **Círculo Alquímico**. Enquanto potências vizinhas concentram esforços na reconstrução bélica ou na recuperação de engenhos de **Asterion**, Sylvaris sustenta que nenhuma ordem política dura se o próprio solo continuar corrompido.\n\n## Doutrina e prática\n\nSob sua regência, o refinamento de **Elixir** em frascos botânicos e o cultivo de reservas vivas seguem protocolos rígidos de compensação natural. Sua postura combina cautela diplomática com firmeza na defesa das fronteiras florestais, defendendo que o erro decisivo da Era Imperial foi tratar a energia ancestral como recurso inesgotável."
+  },
+  {
+    "id": "char-thorgar",
+    "title": "Thorgar, Guardião das Runas",
+    "category": "personagens",
+    "status": "provisorio",
+    "visibility": "public",
+    "nature": "fact",
+    "editorial_tier": "nucleo-ativo",
+    "content_mode": "editorial",
+    "pilot_draft": true,
+    "summary": "Mestre rúnico das Cidadelas de Ferrolume, dedicado à preservação de manuscritos, oficinas e instrumentos astronômicos sobreviventes à regressão pós-imperial.",
+    "era": "Pós-Queda (Ano 137)",
+    "infobox": {
+      "Espécie": "Anão",
+      "Afiliação": "Cidadelas de Ferrolume / Guilda das Nove Forjas",
+      "Ocupação": "Guardião das Runas",
+      "Período": "Pós-Queda (Ano 137)",
+      "Nos Jogos": "Herói jogável (Card Game)"
+    },
+    "taxonomy": {
+      "species": ["Anões"],
+      "polities": ["Cidadelas de Ferrolume"],
+      "organizations": ["Guilda das Nove Forjas"],
+      "ideologies": ["Preservação Técnica e Cosmognosia Empírica"]
+    },
+    "tags": ["ferrolume", "anoes", "runas", "arquivos"],
+    "related_ids": [
+      "civ-cidadelas-de-ferrolume",
+      "evt-regressao-tecnologica",
+      "fil-cosmognosia",
+      "loc-ruinas-de-asterion"
+    ],
+    "perspectives": [
+      {
+        "holder": "Guilda das Nove Forjas",
+        "source_id": "civ-cidadelas-de-ferrolume",
+        "status": "provisorio",
+        "visibility": "public",
+        "claim": "Sem o trabalho paciente de catalogação e forja conduzido por mestres como Thorgar, até a memória básica da arquitetura e da astronomia antigas teria desaparecido após o Ano 0."
+      }
+    ],
+    "game_refs": [
+      {
+        "game": "card-game",
+        "ref_id": "hero:thorgar",
+        "role": "Herói jogável dos Anões",
+        "note": "Ligado à resistência material, runas e fortificação."
+      }
+    ],
+    "sources": [
+      "Rascunho piloto local baseado em cinco-coroas-universe (v0.6) e card-game mappings"
+    ],
+    "open_questions": [
+      "Mapear quais tratados de Asterion estão atualmente sob custódia direta da oficina de Thorgar."
+    ],
+    "updated_at": "2026-12-13",
+    "body": "## Visão geral\n\n**Thorgar** personifica a resposta das **Cidadelas de Ferrolume** ao colapso técnico que seguiu a **Queda da Coroa Primordial**. Enquanto grande parte do continente perdeu a capacidade de reproduzir ligas, lentes astronômicas e selos complexos, os arquivos subterrâneos e as oficinas rúnicas sob sua guarda mantiveram fragmentos vitais desse saber.\n\n## Papel na Cosmognosia\n\nPara Thorgar e os mestres da **Guilda das Nove Forjas**, compreender o mundo exige medida, peso e repetição verificável. Seus estudos combinam engenharia de pedra e bronze com cálculos de **Ressonância Cósmica**, buscando entender em que ponto os mecanismos de Asterion passaram de obra estável a catalisadores de instabilidade."
+  },
+  {
+    "id": "loc-velaria",
+    "title": "Velária",
+    "category": "geografia",
+    "status": "provisorio",
+    "visibility": "public",
+    "nature": "fact",
+    "editorial_tier": "nucleo-ativo",
+    "content_mode": "editorial",
+    "pilot_draft": true,
+    "summary": "Centro político e territorial do Reino Humano no Ano 137, construído diretamente sobre antigas fundações, estradas pavimentadas e dispositivos de contenção da Era Imperial.",
+    "era": "Pós-Queda (Ano 137)",
+    "infobox": {
+      "Tipo": "Região e capital política",
+      "Potência": "Reino Humano",
+      "Vestígios Imperiais": "Arcos viários, torres de vigia e barreiras",
+      "Tradição Dominante": "Culto Solar"
+    },
+    "taxonomy": {
+      "polities": ["Velária (Reino Humano)"],
+      "religions": ["Culto Solar"],
+      "cultures": ["Cultura de Campanha e Fronteira Humana"]
+    },
+    "tags": ["geografia", "reino-humano", "velaria", "barreiras"],
+    "related_ids": [
+      "civ-velaria-coroa-humana",
+      "char-aldric",
+      "rel-culto-solar",
+      "evt-queda-da-coroa",
+      "mag-energia-ancestral-e-barreiras"
+    ],
+    "perspectives": [],
+    "game_refs": [
+      {
+        "game": "card-game",
+        "ref_id": "faction:human",
+        "role": "Território-base da Legião da Coroa"
+      },
+      {
+        "game": "rpg",
+        "ref_id": "rpg:coroa-e-guarda-real",
+        "role": "Cenário principal do Reino Humano na campanha"
+      }
+    ],
+    "sources": [
+      "Rascunho piloto local baseado em docs/guia-editorial-e-visual.md e lore/civilizacoes/civ-velaria-coroa-humana.md"
+    ],
+    "open_questions": [
+      "Definir nome oficial da capital (Velária para o reino/região) e escala geográfica do mapa continental."
+    ],
+    "updated_at": "2026-12-13",
+    "body": "## Geografia e atmosfera\n\n**Velária** exibe de maneira imediata o contraste visual do mundo pós-imperial: quartéis de madeira reforçada, muralhas de alvenaria medieval e vilarejos agrários se apoiam sobre fundações ciclópicas de pedra lavrada e canais de condução deixados por **Asterion**.\n\n## Importância estratégica\n\nPor abrigar o núcleo administrativo da Coroa humana e parte das rotas que interligam o interior do continente, a estabilidade de Velária depende da manutenção contínua de seus perímetros defensivos e das barreiras que mantêm territórios alterados pela **Grande Calamidade** afastados das zonas habitadas."
+  },
+  {
+    "id": "loc-ruinas-de-asterion",
+    "title": "Ruínas de Asterion",
+    "category": "geografia",
+    "status": "provisorio",
+    "visibility": "public",
+    "nature": "fact",
+    "editorial_tier": "nucleo-ativo",
+    "content_mode": "editorial",
+    "pilot_draft": true,
+    "summary": "Vestígios monumentais de observatórios, arcos de contenção e oficinas celestes da Era Imperial dispersos pelo continente e parcialmente retomados pela vegetação.",
+    "era": "Era Imperial → Ano 137",
+    "infobox": {
+      "Tipo": "Conjunto de sítios arqueológicos e ruínas arcanas",
+      "Origem": "Era Imperial (Asterion, provisório)",
+      "Estado": "Parcialmente preservadas e retomadas pela natureza",
+      "Interesse": "Cosmognostas, engenheiros anões, expedições"
+    },
+    "taxonomy": {
+      "cultures": ["Herança Imperial de Asterion"],
+      "ideologies": ["Cosmognosia"]
+    },
+    "tags": ["asterion", "ruinas", "observatorios", "era-imperial"],
+    "related_ids": [
+      "evt-imperio-asterion",
+      "evt-regressao-tecnologica",
+      "mag-ressonancia-cosmica",
+      "fil-cosmognosia",
+      "char-thorgar"
+    ],
+    "perspectives": [],
+    "game_refs": [
+      {
+        "game": "rpg",
+        "ref_id": "rpg:ruinas-ancestrais",
+        "role": "Ambientação de exploração inicial do RPG"
+      }
+    ],
+    "sources": [
+      "Rascunho piloto local baseado em docs/guia-editorial-e-visual.md e docs/biblia-do-universo-v0.6.md"
+    ],
+    "open_questions": [
+      "Catalogar nomes regionais dos principais observatórios e cidadelas em ruína para o futuro atlas."
+    ],
+    "updated_at": "2026-12-13",
+    "body": "## Vestígios de uma civilização perdida\n\nEspalhadas por vales, escarpas e florestas antigas, as **Ruínas de Asterion** testemunham um patamar de engenharia, medicina e leitura celeste muito superior ao das sociedades do **Ano 137**. Em diversos sítios, raízes e musgos avançam sobre cúpulas de observação e placas gravadas com caracteres em **Astérico**.\n\n## Uso pragmático após a Queda\n\nSem compreender por completo os princípios originais de construção, os povos atuais reutilizam essas estruturas como fortificações, marcos astronômicos ou pedreiras. Apenas estudiosos da **Cosmognosia** e mestres de **Ferrolume** ainda arriscam decifrar as proporções geométricas gravadas em seus anéis celestes."
+  },
+  {
+    "id": "doc-tratado-primeiros-principios",
+    "title": "Fragmento do Tratado dos Primeiros Princípios",
+    "category": "obras",
+    "status": "provisorio",
+    "visibility": "public",
+    "nature": "perspective",
+    "editorial_tier": "nucleo-ativo",
+    "content_mode": "historical_document",
+    "pilot_draft": true,
+    "provenance": {
+      "author_in_universe": "Escriba Cosmognóstico Anônimo",
+      "circa_year": "Cópia do século I pós-Queda (baseada em manuscrito da Era Imperial)",
+      "archive_ref": "Códice Cosmognóstico I.1–I.5"
+    },
+    "infobox": {
+      "Natureza da Obra": "Documento filosófico in-universe",
+      "Tradição": "Cosmognosia",
+      "Idioma Original": "Astérico clássico",
+      "Preservação": "Fragmentária"
+    },
+    "summary": "Texto filosófico produzido dentro do universo que expõe os eixos ontológicos clássicos — Uno, Logos, Formas, Potência e Ato e Causas Finais — como fundamento da leitura dos astros e da energia ancestral.",
+    "era": "Era Imperial / Pós-Queda",
+    "taxonomy": {
+      "ideologies": ["Cosmognosia", "Realismo das Formas"]
+    },
+    "tags": ["tratado", "cosmognosia", "logos", "primeiros-principios", "documento"],
+    "related_ids": [
+      "fil-primeiros-principios",
+      "fil-cosmognosia",
+      "fil-escolas-de-finalidade",
+      "mag-crise-ontologica",
+      "mag-ressonancia-cosmica"
+    ],
+    "perspectives": [
+      {
+        "holder": "Nota arquivística editorial",
+        "status": "provisorio",
+        "visibility": "public",
+        "claim": "Este texto reflete a síntese clássica ensinada pelas academias cosmognósticas; não prova sozinho se o Primeiro Princípio possui vontade pessoal ou opera como ordem impessoal do cosmos."
+      }
+    ],
+    "game_refs": [],
+    "sources": [
+      "docs/tratado-dos-primeiros-principios.md (v0.6 provisório)"
+    ],
+    "open_questions": [
+      "Confirmar nome definitivo do autor histórico atribuído ao tratado dentro do cânone (D11)."
+    ],
+    "updated_at": "2026-12-13",
+    "body": "## Do Primeiro Princípio e da Ordem das Esferas\n\n> *\"Astra te varen — que o olhar não confunda o brilho fugidio com a proporção que o sustenta.\"* — Abertura preservada do Códice I\n\nTudo o que muda sob o céu pressupõe aquilo que permanece. Chamamos **Primeiro Princípio** à fonte imóvel da qual emana a unidade do ser, e **Logos** à medida inteligível que ordena o curso dos astros e impede que a matéria se dissolva em ruído.\n\n## Das Formas, da Potência e do Ato\n\nNenhuma espécie, metal ou corrente vital surge por mero acaso: cada coisa participa de uma **Forma** estável e carrega em si a tensão entre o que já é (**Ato**) e o que pode vir a ser (**Potência**). Onde o artífice ou o mago compreende essa proporção, a técnica harmoniza-se com o mundo; onde força a potência contra a própria essência, abre-se a fissura que os antigos temiam.\n\n## Da Finalidade em Disputa\n\nRegistre-se aos leitores futuros: não há acordo entre as casas e escolas sobre a **causa final** dos entes. Uns veem na preservação da Forma o dever supremo do sábio; outros interpretam a mutação cósmica como passagem necessária a uma ordem mais alta. O Arquivo conserva o argumento sem ocultar a controvérsia."
+  }
+]

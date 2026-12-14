@@ -1,0 +1,179 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { withBase } from "../lib/paths";
+import { ALL_ENTRIES } from "../lib/canon-loader";
+import { getCategoryLabel, getSectionForCategory, NATURE_LABELS } from "../lib/taxonomy";
+
+const sorted = [...ALL_ENTRIES].sort((a, b) =>
+  a.title.localeCompare(b.title, "pt-BR")
+);
+
+const grouped = new Map<string, typeof sorted>();
+for (const entry of sorted) {
+  const letter = entry.title
+    .charAt(0)
+    .toUpperCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+  const list = grouped.get(letter) || [];
+  list.push(entry);
+  grouped.set(letter, list);
+}
+const letters = Array.from(grouped.keys()).sort((a, b) => a.localeCompare(b, "pt-BR"));
+---
+
+<BaseLayout
+  title="Índice A–Z"
+  description="Índice alfabético completo de todos os verbetes públicos do Arquivo."
+  canonicalPath="/indice"
+>
+  <div class="container page-wrap">
+    <nav class="breadcrumb" aria-label="Localização">
+      <a href={withBase("/")}>Início</a>
+      <span aria-hidden="true">/</span>
+      <span>Índice A–Z</span>
+    </nav>
+
+    <header class="page-head">
+      <span class="section-kicker">Catálogo Completo · {ALL_ENTRIES.length} Entidades</span>
+      <h1>Índice Alfabético</h1>
+      <p>
+        Listagem direta de todas as entradas públicas ativas no Arquivo, com acesso aos respectivos identificadores permanentes.
+      </p>
+    </header>
+
+    <div class="letter-jump" aria-label="Ir para letra">
+      {letters.map((l) => <a href={`#letra-${l}`}>{l}</a>)}
+    </div>
+
+    <div class="index-groups">
+      {
+        letters.map((letter) => (
+          <section id={`letra-${letter}`} class="index-group">
+            <h2>{letter}</h2>
+            <ul class="index-list">
+              {(grouped.get(letter) || []).map((entry) => {
+                const sec = getSectionForCategory(entry.category);
+                const nat = NATURE_LABELS[entry.nature] || NATURE_LABELS.fact;
+                return (
+                  <li>
+                    <a class="idx-link" href={withBase(`/verbete/${entry.id}`)}>
+                      <strong>{entry.title}</strong>
+                      <span class="idx-meta">
+                        {sec.title} · {getCategoryLabel(entry.category)} · {nat.label}
+                      </span>
+                    </a>
+                    <code class="idx-id">{entry.id}</code>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap {
+    padding: 2rem 0 3.5rem;
+  }
+  .breadcrumb {
+    display: flex;
+    gap: 0.45rem;
+    font-size: 0.84rem;
+    color: var(--ivory-muted);
+    margin-bottom: 1rem;
+  }
+  .page-head {
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+  .page-head h1 {
+    font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+    color: var(--gold-bright);
+    margin-bottom: 0.45rem;
+  }
+  .page-head p {
+    margin: 0;
+    font-family: var(--font-editorial);
+    font-size: 1.08rem;
+    color: var(--ivory-soft);
+  }
+  .letter-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 2rem;
+  }
+  .letter-jump a {
+    min-width: 36px;
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-sm);
+    background: var(--bg-elevated);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+  .index-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+  .index-group h2 {
+    font-size: 1.35rem;
+    color: var(--gold-bright);
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--border-hairline);
+    margin-bottom: 0.65rem;
+  }
+  .index-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .index-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background: rgba(22, 34, 51, 0.65);
+  }
+  .idx-link {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    gap: 0.15rem;
+  }
+  .idx-link strong {
+    color: var(--ivory-ink);
+    font-family: var(--font-display);
+  }
+  .idx-link:hover strong {
+    color: var(--gold-bright);
+  }
+  .idx-meta {
+    font-size: 0.8rem;
+    color: var(--ivory-muted);
+  }
+  .idx-id {
+    font-size: 0.78rem;
+    color: var(--gold-antique);
+    background: rgba(255, 255, 255, 0.04);
+    padding: 0.15rem 0.45rem;
+    border-radius: 3px;
+  }
+</style>

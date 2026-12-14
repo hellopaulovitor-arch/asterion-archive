@@ -1,0 +1,33 @@
+---
+import { ALL_ENTRIES } from "../../lib/canon-loader";
+import { withBase } from "../../lib/paths";
+
+export function getStaticPaths() {
+  return ALL_ENTRIES.map((entry) => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const target = withBase(`/verbete/${entry.id}`);
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecionando para {entry.title}</title>
+    <link rel="canonical" href={target} />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <meta name="robots" content="noindex" />
+    <script is:inline define:vars={{ target }}>
+      window.location.replace(target);
+    </script>
+  </head>
+  <body style="background:#0d141f;color:#e6ddc8;font-family:system-ui,sans-serif;padding:2rem;">
+    <p>
+      Redirecionando para <a href={target} style="color:#dfc082;">{entry.title}</a>...
+    </p>
+  </body>
+</html>

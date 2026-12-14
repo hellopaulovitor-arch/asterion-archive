@@ -1,0 +1,107 @@
+---
+import type { ArchiveEntry } from "../lib/schema";
+import { withBase } from "../lib/paths";
+import { getGameMappingsForCanon } from "../lib/canon-loader";
+
+interface Props {
+  entry: ArchiveEntry;
+}
+
+const { entry } = Astro.props;
+const mappings = getGameMappingsForCanon(entry.id);
+const hasRefs = entry.game_refs.length > 0 || mappings.length > 0;
+---
+
+{
+  hasRefs && (
+    <section class="game-links-box" aria-label="Aparições nos jogos">
+      <h3 class="infobox-subhead">Onde aparece nos jogos</h3>
+      <ul class="game-refs-list">
+        {
+          entry.game_refs.map((ref) => (
+            <li>
+              <span class="game-tag">
+                {ref.game === "card-game" ? "Card Game" : "RPG"}
+              </span>
+              <div>
+                <strong>{ref.role}</strong>
+                {ref.note && <p>{ref.note}</p>}
+              </div>
+            </li>
+          ))
+        }
+        {
+          entry.game_refs.length === 0 &&
+            mappings.map((m) => (
+              <li>
+                <span class="game-tag">
+                  {m.game === "card-game" ? "Card Game" : "RPG"}
+                </span>
+                <div>
+                  <strong>{m.game_entity_name}</strong>
+                  {m.notes && <p>{m.notes}</p>}
+                </div>
+              </li>
+            ))
+        }
+      </ul>
+      <a class="game-hub-link" href={withBase("/jogos")}>
+        Ver ecossistema dos jogos →
+      </a>
+    </section>
+  )
+}
+
+<style>
+  .game-links-box {
+    margin-top: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border-hairline);
+  }
+  .infobox-subhead {
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-bright);
+    margin: 0 0 0.65rem;
+  }
+  .game-refs-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .game-refs-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    font-size: 0.86rem;
+    color: var(--ivory-soft);
+  }
+  .game-refs-list p {
+    margin: 0.2rem 0 0;
+    font-size: 0.8rem;
+    color: var(--ivory-muted);
+  }
+  .game-tag {
+    flex-shrink: 0;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.18rem 0.45rem;
+    border-radius: 3px;
+    border: 1px solid var(--border-strong);
+    color: var(--gold-bright);
+    background: rgba(198, 163, 97, 0.12);
+  }
+  .game-hub-link {
+    display: inline-block;
+    margin-top: 0.7rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+</style>

@@ -1,0 +1,275 @@
+---
+import { SITE_CONFIG } from "../config/site";
+import { BASE_PATH, withBase } from "../lib/paths";
+---
+
+<dialog id="searchModal" class="search-dialog" aria-labelledby="searchModalTitle">
+  <div class="search-dialog-inner">
+    <div class="search-dialog-head">
+      <div>
+        <span class="section-kicker">Busca no Arquivo</span>
+        <h2 id="searchModalTitle">Pesquisar verbetes e termos</h2>
+      </div>
+      <button type="button" class="btn" id="searchModalClose" aria-label="Fechar busca">
+        Fechar
+      </button>
+    </div>
+
+    <div class="search-controls">
+      <label class="sr-only" for="modalSearchInput">Termo de busca</label>
+      <input
+        id="modalSearchInput"
+        class="search-input"
+        type="search"
+        placeholder="Ex.: Calamidade, Aldric, Cosmognosia, Elixir, Asterion..."
+        autocomplete="off"
+      />
+      <div class="search-filter-pills" role="group" aria-label="Filtrar busca por área">
+        <button type="button" class="filter-pill active" data-search-area="all">Todas</button>
+        {
+          SITE_CONFIG.sections.map((sec) => (
+            <button type="button" class="filter-pill" data-search-area={sec.title}>
+              {sec.navLabel}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <div id="modalSearchStatus" class="search-status">
+      Digite pelo menos 2 caracteres para consultar o índice estático (Pagefind).
+    </div>
+    <ul id="modalSearchResults" class="search-results-list"></ul>
+
+    <div class="search-dialog-foot">
+      <a href={withBase("/buscar")}>Abrir página completa de busca →</a>
+      <span>Esc para fechar</span>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .search-dialog {
+    width: min(760px, calc(100vw - 1.5rem));
+    max-height: min(84vh, 720px);
+    padding: 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    background: var(--bg-surface);
+    color: var(--ivory-ink);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+  }
+  .search-dialog::backdrop {
+    background: rgba(6, 10, 16, 0.78);
+    backdrop-filter: blur(4px);
+  }
+  .search-dialog-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.25rem;
+  }
+  .search-dialog-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .search-dialog-head h2 {
+    font-size: 1.2rem;
+    color: var(--gold-bright);
+  }
+  .search-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+  .search-input {
+    width: 100%;
+    min-height: 46px;
+    padding: 0.65rem 0.9rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-canvas);
+    color: var(--ivory-ink);
+    font-family: var(--font-ui);
+    font-size: 0.98rem;
+  }
+  .search-filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .filter-pill {
+    min-height: 34px;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-hairline);
+    background: var(--bg-elevated);
+    color: var(--ivory-soft);
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  .filter-pill.active {
+    background: rgba(198, 163, 97, 0.18);
+    border-color: var(--gold-bright);
+    color: var(--gold-bright);
+  }
+  .search-status {
+    font-size: 0.84rem;
+    color: var(--ivory-muted);
+  }
+  .search-results-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    max-height: 340px;
+    overflow-y: auto;
+  }
+  .search-results-list :global(li a) {
+    display: block;
+    padding: 0.75rem 0.9rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-hairline);
+    background: var(--bg-elevated);
+    text-decoration: none;
+  }
+  .search-results-list :global(li a:hover) {
+    border-color: var(--gold-bright);
+    background: var(--bg-subtle);
+  }
+  .search-results-list :global(.sr-title) {
+    display: block;
+    font-family: var(--font-display);
+    color: var(--gold-bright);
+    font-size: 0.98rem;
+    margin-bottom: 0.2rem;
+  }
+  .search-results-list :global(.sr-excerpt) {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--ivory-soft);
+  }
+  .search-results-list :global(mark) {
+    background: rgba(198, 163, 97, 0.3);
+    color: var(--ivory-ink);
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  .search-dialog-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 0.82rem;
+    color: var(--ivory-muted);
+  }
+</style>
+
+<script is:inline define:vars={{ basePath: BASE_PATH }}>
+  (function () {
+    const dialog = document.getElementById("searchModal");
+    const closeBtn = document.getElementById("searchModalClose");
+    const input = document.getElementById("modalSearchInput");
+    const statusEl = document.getElementById("modalSearchStatus");
+    const listEl = document.getElementById("modalSearchResults");
+    if (!dialog || !input || !statusEl || !listEl) return;
+
+    let pagefindMod = null;
+    let activeArea = "all";
+    let debounceTimer = null;
+
+    async function ensurePagefind() {
+      if (pagefindMod) return pagefindMod;
+      try {
+        const pfPath = (basePath || "") + "/pagefind/pagefind.js";
+        pagefindMod = await import(/* @vite-ignore */ pfPath);
+        if (typeof pagefindMod.options === "function") {
+          await pagefindMod.options({ excerptLength: 20 });
+        }
+        return pagefindMod;
+      } catch (_err) {
+        statusEl.textContent =
+          "Índice Pagefind disponível após o build estático (npm run build).";
+        return null;
+      }
+    }
+
+    async function runSearch() {
+      const q = input.value.trim();
+      listEl.innerHTML = "";
+      if (q.length < 2) {
+        statusEl.textContent =
+          "Digite pelo menos 2 caracteres para consultar o índice estático (Pagefind).";
+        return;
+      }
+      const pf = await ensurePagefind();
+      if (!pf) return;
+
+      statusEl.textContent = "Consultando o Arquivo...";
+      const filters = activeArea === "all" ? undefined : { area: [activeArea] };
+      const res = await pf.search(q, filters ? { filters } : {});
+      const top = res.results.slice(0, 10);
+
+      if (!top.length) {
+        statusEl.textContent = `Nenhum resultado encontrado para "${q}".`;
+        return;
+      }
+
+      statusEl.textContent = `${res.results.length} resultado(s) encontrado(s).`;
+      const items = await Promise.all(top.map((r) => r.data()));
+      listEl.innerHTML = items
+        .map((item) => {
+          const title = (item.meta && item.meta.title) || item.url;
+          let cleanUrl = item.url.replace(/\/index\.html$/, "") || "/";
+          if (basePath && !cleanUrl.startsWith(basePath + "/") && cleanUrl !== basePath) {
+            cleanUrl = basePath + (cleanUrl.startsWith("/") ? cleanUrl : "/" + cleanUrl);
+          }
+          return `<li><a href="${cleanUrl}"><span class="sr-title">${title}</span><span class="sr-excerpt">${item.excerpt || ""}</span></a></li>`;
+        })
+        .join("");
+    }
+
+    function openSearch() {
+      if (!dialog.open) dialog.showModal();
+      setTimeout(() => input.focus(), 40);
+      ensurePagefind();
+    }
+
+    document.querySelectorAll("[data-open-search]").forEach((btn) => {
+      btn.addEventListener("click", openSearch);
+    });
+
+    closeBtn?.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (ev) => {
+      if (ev.target === dialog) dialog.close();
+    });
+
+    document.addEventListener("keydown", (ev) => {
+      if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === "k") {
+        ev.preventDefault();
+        openSearch();
+      }
+    });
+
+    input.addEventListener("input", () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(runSearch, 140);
+    });
+
+    dialog.querySelectorAll("[data-search-area]").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        dialog
+          .querySelectorAll("[data-search-area]")
+          .forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        activeArea = pill.getAttribute("data-search-area") || "all";
+        runSearch();
+      });
+    });
+  })();
+</script>

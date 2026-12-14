@@ -1,0 +1,189 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import EntryCard from "../../components/EntryCard.astro";
+import { SITE_CONFIG } from "../../config/site";
+import { withBase } from "../../lib/paths";
+import { getEntriesBySection } from "../../lib/canon-loader";
+import { getCategoryLabel } from "../../lib/taxonomy";
+
+export function getStaticPaths() {
+  return SITE_CONFIG.sections.map((section) => ({
+    params: { section: section.id },
+    props: { section },
+  }));
+}
+
+const { section } = Astro.props;
+const entries = getEntriesBySection(section.id);
+const presentCategories = Array.from(new Set(entries.map((e) => e.category)));
+---
+
+<BaseLayout
+  title={section.title}
+  description={section.description}
+  canonicalPath={`/${section.id}`}
+>
+  <div class="container section-page">
+    <nav class="breadcrumb" aria-label="Localização">
+      <a href={withBase("/")}>Início</a>
+      <span aria-hidden="true">/</span>
+      <span>{section.title}</span>
+    </nav>
+
+    <header class="section-hero">
+      <span class="section-kicker">Área {section.order} · {section.subtitle}</span>
+      <h1>{section.title}</h1>
+      <p class="section-desc">{section.description}</p>
+    </header>
+
+    <div class="filter-bar card" data-section-filters="true">
+      <div class="filter-group" role="group" aria-label="Filtrar por categoria">
+        <span class="filter-label">Categoria:</span>
+        <button type="button" class="f-btn active" data-cat-filter="all">
+          Todas ({entries.length})
+        </button>
+        {
+          presentCategories.map((cat) => (
+            <button type="button" class="f-btn" data-cat-filter={cat}>
+              {getCategoryLabel(cat)}
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="filter-group" role="group" aria-label="Filtrar por estatuto">
+        <span class="filter-label">Estatuto:</span>
+        <button type="button" class="f-btn active" data-nat-filter="all">Todos</button>
+        <button type="button" class="f-btn" data-nat-filter="fact">Fato</button>
+        <button type="button" class="f-btn" data-nat-filter="perspective">Perspectiva</button>
+        <button type="button" class="f-btn" data-nat-filter="hypothesis">Hipótese</button>
+      </div>
+    </div>
+
+    <p id="sectionFilterCount" class="filter-status">
+      Exibindo {entries.length} verbete(s) nesta área.
+    </p>
+
+    <div class="grid-3" id="sectionEntriesGrid">
+      {entries.map((entry) => <EntryCard entry={entry} />)}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .section-page {
+    padding: 2rem 0 3rem;
+  }
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.84rem;
+    color: var(--ivory-muted);
+    margin-bottom: 1rem;
+  }
+  .section-hero {
+    margin-bottom: 1.75rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+  .section-hero h1 {
+    font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+    color: var(--gold-bright);
+    margin-bottom: 0.55rem;
+  }
+  .section-desc {
+    margin: 0;
+    font-family: var(--font-editorial);
+    font-size: 1.12rem;
+    color: var(--ivory-soft);
+    max-width: 64ch;
+  }
+  .filter-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .filter-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ivory-muted);
+    margin-right: 0.25rem;
+  }
+  .f-btn {
+    min-height: 36px;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-hairline);
+    background: var(--bg-surface);
+    color: var(--ivory-soft);
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+  .f-btn.active {
+    background: rgba(198, 163, 97, 0.2);
+    border-color: var(--gold-bright);
+    color: var(--gold-bright);
+    font-weight: 600;
+  }
+  .filter-status {
+    font-size: 0.85rem;
+    color: var(--ivory-muted);
+    margin: 0 0 1.25rem;
+  }
+  #sectionEntriesGrid :global([hidden]) {
+    display: none;
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const bar = document.querySelector("[data-section-filters]");
+    const grid = document.getElementById("sectionEntriesGrid");
+    const status = document.getElementById("sectionFilterCount");
+    if (!bar || !grid) return;
+
+    const cards = Array.from(grid.querySelectorAll("[data-entry-card]"));
+    let activeCat = "all";
+    let activeNat = "all";
+
+    function update() {
+      let visible = 0;
+      cards.forEach((card) => {
+        const catOk = activeCat === "all" || card.getAttribute("data-category") === activeCat;
+        const natOk = activeNat === "all" || card.getAttribute("data-nature") === activeNat;
+        const show = catOk && natOk;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+      if (status) {
+        status.textContent = `Exibindo ${visible} verbete(s) nesta área.`;
+      }
+    }
+
+    bar.querySelectorAll("[data-cat-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        bar.querySelectorAll("[data-cat-filter]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.getAttribute("data-cat-filter") || "all";
+        update();
+      });
+    });
+
+    bar.querySelectorAll("[data-nat-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        bar.querySelectorAll("[data-nat-filter]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeNat = btn.getAttribute("data-nat-filter") || "all";
+        update();
+      });
+    });
+  })();
+</script>
