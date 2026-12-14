@@ -60,7 +60,7 @@ const jsonLd = [
   ogType="article"
   jsonLd={jsonLd}
 >
-  <div class="container entry-shell">
+  <div class="entry-surface"><div class="container entry-shell">
     <nav class="breadcrumb" aria-label="Localização">
       <a href={withBase("/")}>Início</a>
       <span aria-hidden="true">/</span>
@@ -76,16 +76,16 @@ const jsonLd = [
         data-pagefind-filter={`area:${section.title}`}
       >
         <header class="entry-header" data-pagefind-filter={`natureza:${nature.label}`}>
-          <img src={imageFor(entry.id)} alt={entry.title} style="width:100%;height:clamp(190px,33vw,390px);object-fit:cover;object-position:50% 30%;border-radius:12px;margin-bottom:1rem"/><span class="section-kicker">{getCategoryLabel(entry.category)}</span>
+          <img src={imageFor(entry.id)} alt={entry.title} style="width:100%;height:clamp(190px,33vw,390px);object-fit:cover;object-position:50% 30%;border-radius:0;margin-bottom:1rem"/><span class="section-kicker">{getCategoryLabel(entry.category)}</span>
           <h1 data-pagefind-meta="title">{entry.title}</h1>
           <p class="entry-lead">{entry.summary}</p>
         </header>
 
-        <ul class="prose">{[getCategoryLabel(entry.category),entry.era?.split("(")[0],...entry.tags].filter(Boolean).slice(0,3).map(point=><li>{point}</li>)}</ul><div class="mobile-infobox-slot">
+        <div class="mobile-infobox-slot">
           <EntryInfobox entry={entry} />
         </div>
 
-<details class="card" style="padding:1rem;margin-block:1.4rem"><summary style="cursor:pointer;color:var(--gold-bright)">Abrir estudos da Academia</summary>        {
+<details class="card" style="padding:1rem;margin-block:1.4rem"><summary style="cursor:pointer;color:var(--gold-bright)">Aprofundar conhecimento</summary>        {
           headings.length > 1 && (
             <nav class="toc-box card" aria-label="Sumário do verbete">
               <span class="toc-title">Neste verbete</span>
@@ -117,7 +117,7 @@ const jsonLd = [
         <EntryInfobox entry={entry} />
       </div>
     </div>
-  </div>
+  </div></div>
 </BaseLayout>
 
 <style>
@@ -212,4 +212,6 @@ const jsonLd = [
     flex-direction: column;
     gap: 0.35rem;
   }
+.entry-surface{background:#f3efe5;color:#182b35;--ivory-ink:#182b35;--ivory-soft:#394b55;--ivory-muted:#53616a;--gold-bright:#80632d;--gold-antique:#80632d;--border-hairline:#c8c2b3;--border-subtle:#d8d1c2;--bg-surface:#eae4d7;--bg-elevated:#eae4d7;--bg-subtle:#e4ddcf}
+.entry-header h1{font:500 clamp(2.5rem,5vw,4.5rem)/1.05 "Source Serif 4",Georgia,serif;letter-spacing:-.035em}.entry-lead{font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.65}.entry-surface :global(.card){background:#ebe5d9;box-shadow:none;border-color:#c8c2b3}.entry-surface :global(.prose strong){color:#182b35}.entry-surface :global(.prose blockquote){background:#e4ddcf}.entry-surface :global(a:hover){color:#182b35}.entry-surface :global(.prose){max-width:72ch}.entry-main details>summary{font-weight:600;padding:.4rem 0}.entry-main details[open]>summary{margin-bottom:1rem}
 </style>
