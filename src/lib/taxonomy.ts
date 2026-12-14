@@ -4,10 +4,10 @@ export const CATEGORY_LABELS: Record<string, string> = {
   geografia: "Geografia & Locais",
   cronologia: "História & Cronologia",
   eras: "Eras",
-  civilizacoes: "Povos & Civilizações",
-  organizacoes: "Organizações & Ordens",
+  civilizacoes: "Civilizações",
+  organizacoes: "Ordens",
   idiomas: "Idiomas",
-  personagens: "Personagens",
+  personagens: "Heróis",
   magia: "Magia & Energia",
   filosofias: "Filosofia & Cosmognosia",
   religioes: "Religiões & Cultos",
@@ -19,7 +19,7 @@ export const CATEGORY_LABELS: Record<string, string> = {
 
 export const NATURE_LABELS: Record<string, { label: string; className: string; hint: string }> = {
   fact: {
-    label: "Fato Editorial",
+    label: "Registro",
     className: "badge-fact",
     hint: "Registro objetivo observado dentro do mundo.",
   },
@@ -29,7 +29,7 @@ export const NATURE_LABELS: Record<string, { label: string; className: string; h
     hint: "Interpretação defendida por uma civilização, culto ou autor.",
   },
   hypothesis: {
-    label: "Hipótese em Estudo",
+    label: "Teoria",
     className: "badge-hypothesis",
     hint: "Conceito cosmológico ou expansão ainda em análise editorial.",
   },
@@ -63,7 +63,7 @@ export function getCategoryLabel(category: string): string {
 
 export function getSectionForCategory(category: string): ArchiveSectionConfig {
   const found = SITE_CONFIG.sections.find((s) => s.categories.includes(category));
-  return found || SITE_CONFIG.sections[5];
+  return found || SITE_CONFIG.sections[4];
 }
 
 export function getSectionById(id: string): ArchiveSectionConfig | undefined {

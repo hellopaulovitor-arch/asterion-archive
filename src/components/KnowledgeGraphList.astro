@@ -1,4 +1,5 @@
 ---
+import {imageFor} from "../lib/images";
 import type { RelatedLink } from "../lib/canon-loader";
 import { withBase } from "../lib/paths";
 import { getCategoryLabel } from "../lib/taxonomy";
@@ -14,14 +15,14 @@ const { links } = Astro.props;
   links.length > 0 && (
     <section class="knowledge-graph" aria-label="Rede de conhecimento e verbetes relacionados">
       <div class="kg-head">
-        <span class="section-kicker">Rede Semântica</span>
+        <span class="section-kicker">Continue explorando no Observatório</span>
         <h2>Verbetes relacionados ({links.length})</h2>
       </div>
 
       <div class="kg-grid">
         {links.map(({ entry, direction, relationLabel }) => (
           <a class="kg-item" href={withBase(`/verbete/${entry.id}`)}>
-            <span class="kg-meta">
+            <img src={imageFor(entry.id)} alt="" loading="lazy" style="width:100%;height:110px;object-fit:cover;border-radius:6px"/><span class="kg-meta">
               {getCategoryLabel(entry.category)}
               {direction === "incoming" && " · Referenciado por"}
               {direction === "both" && " · Conexão mútua"}

@@ -17,8 +17,8 @@ export interface ArchiveSectionConfig {
 }
 
 export const SITE_CONFIG = {
-  brandName: "Arquivo das Cinco Coroas",
-  shortBrand: "ARQUIVO",
+  brandName: "Codex de Asterion",
+  shortBrand: "Codex de Asterion",
   motto: "O conhecimento sobrevive",
   greetingAst: "Astra te varen",
   greetingPt: "Que os astros te guiem",
@@ -27,11 +27,11 @@ export const SITE_CONFIG = {
   heroSubheadline:
     "Explore os vestígios de uma civilização antiga, os povos que herdaram o mundo após a Queda e as múltiplas leituras de uma crise que ainda molda o presente.",
   editorialNotice:
-    "Protótipo editorial (MVP funcional). A marca definitiva do universo e as decisões D1–D15 permanecem em aberto para aprovação conjunta dos criadores.",
+    "Observatório & Biblioteca do Mundo",
   ecosystem: [
     {
       id: "card-game",
-      name: "Crônicas da Arena · Card Game",
+      name: "Guerra das Cinco Coroas",
       role: "Dominar o tempo e a estratégia",
       description:
         "Duelos táticos em um relógio compartilhado de 24 horas, onde elixir, posicionamento e o pulso do dia e da noite definem a partida.",
@@ -72,27 +72,18 @@ export const SITE_CONFIG = {
     {
       id: "povos",
       order: "03",
-      title: "Povos e Civilizações",
+      title: "Povos",
       navLabel: "Povos",
       subtitle: "Espécies · Reinos · Organizações · Culturas",
       description:
         "Potências herdeiras, povos emergentes, dissidências e instituições que disputam o legado imperial.",
-      categories: ["civilizacoes", "organizacoes", "idiomas"],
+      categories: ["civilizacoes", "organizacoes", "idiomas", "personagens"],
     },
-    {
-      id: "personagens",
-      order: "04",
-      title: "Personagens",
-      navLabel: "Personagens",
-      subtitle: "Heróis · Comandantes · Regentes · Linhagens",
-      description:
-        "Figuras centrais da política, da estratégia e da história — em visualização pública livre de spoilers.",
-      categories: ["personagens"],
-    },
+
     {
       id: "conhecimento",
-      order: "05",
-      title: "Cosmologia e Conhecimento",
+      order: "04",
+      title: "Conhecimento",
       navLabel: "Conhecimento",
       subtitle: "Metafísica · Astros · Energia Ancestral · Cultos",
       description:
@@ -101,7 +92,7 @@ export const SITE_CONFIG = {
     },
     {
       id: "acervo",
-      order: "06",
+      order: "05",
       title: "Acervo",
       navLabel: "Acervo",
       subtitle: "Bestiário · Artefatos · Tratados · Documentos",

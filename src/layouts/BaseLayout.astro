@@ -222,5 +222,21 @@ const currentPath = (BASE_PATH && rawPath.startsWith(BASE_PATH) ? rawPath.slice(
         });
       })();
     </script>
-  </body>
+  <script>
+function track(){
+ const key="asterion-read-v2";
+ let seen=new Set<string>();
+ try{
+ seen=new Set(JSON.parse(localStorage.getItem(key)||"[]"));
+ const id=location.pathname.match(/\/verbete\/([^/]+)/)?.[1];
+ if(id){seen.add(id);localStorage.setItem(key,JSON.stringify([...seen]))}
+ }catch{}
+ document.querySelectorAll("[data-progress]").forEach(e=>e.textContent=seen.size+" / 28");
+ document.querySelectorAll("[data-star],[data-entry-card]").forEach(e=>{
+ const href=e.getAttribute("data-url")||e.querySelector("a")?.getAttribute("href")||"";
+ if(seen.has(href.split("/verbete/")[1]?.replace(/\/$/,"")))e.classList.add("visited")
+ });
+}
+track();window.addEventListener("pageshow",track)
+</script><style is:global>[data-entry-card].visited{box-shadow:inset 0 0 0 2px #d2ac60}[data-entry-card].visited a.entry-card-read:before{content:"✓ "}</style></body>
 </html>

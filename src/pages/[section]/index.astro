@@ -1,4 +1,6 @@
 ---
+import TimelineView from "../../components/TimelineView.astro";
+import {getTimelineNodes} from "../../lib/canon-loader";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import EntryCard from "../../components/EntryCard.astro";
 import { SITE_CONFIG } from "../../config/site";
@@ -36,6 +38,7 @@ const presentCategories = Array.from(new Set(entries.map((e) => e.category)));
       <p class="section-desc">{section.description}</p>
     </header>
 
+    {section.id==="historia" && <TimelineView nodes={getTimelineNodes()}/>}
     <div class="filter-bar card" data-section-filters="true">
       <div class="filter-group" role="group" aria-label="Filtrar por categoria">
         <span class="filter-label">Categoria:</span>
@@ -52,7 +55,7 @@ const presentCategories = Array.from(new Set(entries.map((e) => e.category)));
       </div>
 
       <div class="filter-group" role="group" aria-label="Filtrar por estatuto">
-        <span class="filter-label">Estatuto:</span>
+        <span class="filter-label">Relato</span>
         <button type="button" class="f-btn active" data-nat-filter="all">Todos</button>
         <button type="button" class="f-btn" data-nat-filter="fact">Fato</button>
         <button type="button" class="f-btn" data-nat-filter="perspective">Perspectiva</button>

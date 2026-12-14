@@ -1,4 +1,5 @@
 ---
+import {imageFor} from "../../lib/images";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import EntryInfobox from "../../components/EntryInfobox.astro";
 import PerspectiveTabs from "../../components/PerspectiveTabs.astro";
@@ -75,29 +76,16 @@ const jsonLd = [
         data-pagefind-filter={`area:${section.title}`}
       >
         <header class="entry-header" data-pagefind-filter={`natureza:${nature.label}`}>
-          <div class="badge-row" style="margin-bottom: 0.75rem;">
-            <span class={`badge ${nature.className}`}>{nature.label}</span>
-            <span class="badge badge-provisional">
-              {STATUS_LABELS[entry.status] || entry.status}
-            </span>
-            {entry.content_mode === "historical_document" && (
-              <span class="badge badge-perspective">Documento Histórico</span>
-            )}
-            {entry.pilot_draft && (
-              <span class="badge badge-pilot">Rascunho piloto (MVP)</span>
-            )}
-          </div>
-
-          <span class="section-kicker">{getCategoryLabel(entry.category)}</span>
+          <img src={imageFor(entry.id)} alt={entry.title} style="width:100%;height:clamp(190px,33vw,390px);object-fit:cover;object-position:50% 30%;border-radius:12px;margin-bottom:1rem"/><span class="section-kicker">{getCategoryLabel(entry.category)}</span>
           <h1 data-pagefind-meta="title">{entry.title}</h1>
           <p class="entry-lead">{entry.summary}</p>
         </header>
 
-        <div class="mobile-infobox-slot">
+        <ul class="prose">{[getCategoryLabel(entry.category),entry.era?.split("(")[0],...entry.tags].filter(Boolean).slice(0,3).map(point=><li>{point}</li>)}</ul><div class="mobile-infobox-slot">
           <EntryInfobox entry={entry} />
         </div>
 
-        {
+<details class="card" style="padding:1rem;margin-block:1.4rem"><summary style="cursor:pointer;color:var(--gold-bright)">Abrir estudos da Academia</summary>        {
           headings.length > 1 && (
             <nav class="toc-box card" aria-label="Sumário do verbete">
               <span class="toc-title">Neste verbete</span>
@@ -114,7 +102,7 @@ const jsonLd = [
 
         <div class="prose" set:html={html} />
 
-        <PerspectiveTabs
+        </details><PerspectiveTabs
           entryId={entry.id}
           editorialSummary={entry.summary}
           perspectives={entry.perspectives}
@@ -122,16 +110,7 @@ const jsonLd = [
 
         <KnowledgeGraphList links={related} />
 
-        <footer class="entry-editorial-foot">
-          <div>
-            <strong>Fontes registradas:</strong>{" "}
-            <span>{entry.sources.join(" · ")}</span>
-          </div>
-          <div>
-            <strong>Última revisão:</strong> {entry.updated_at} ·{" "}
-            <a href={withBase(`/id/${entry.id}`)}>Permalink estável (/id/{entry.id})</a>
-          </div>
-        </footer>
+
       </article>
 
       <div class="desktop-infobox-slot">
