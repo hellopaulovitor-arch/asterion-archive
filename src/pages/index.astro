@@ -30,7 +30,7 @@ const collections = [
         {collections.map(c=><a class="collection" href={withBase("/"+c.path)}><img src={withBase("/images/"+c.image)} alt="" loading="lazy"/><div class="collection-copy"><h3>{c.title}</h3><p>{c.description}</p><span aria-hidden="true">↗</span></div></a>)}
       </div>
     </section>
-    <section class="discovery"><div><h2>Deixe a curiosidade guiar você.</h2><p>Encontre um registro inesperado no acervo.</p></div>{discoveryPaths.length > 0 && <button type="button" class="primary" id="random-discovery" data-paths={JSON.stringify(discoveryPaths)}>Descoberta aleatória <span aria-hidden="true">↗</span></button>}</section>
+    <section class="collections"><header class="section-heading"><h2>Rotas de descoberta</h2></header><div class="collection-grid routes">{[{path:"personagens",title:"Galeria de personagens",image:"aldric.webp",description:"Conheça as figuras deste mundo."},{path:"acervo",title:"Museu Imperial",image:"obs-biblioteca.webp",description:"Explore criaturas, obras e artefatos."},{path:"cronologia",title:"Crônicas do mundo",image:"obs-ruinas-asterion.webp",description:"Viaje através das eras."}].map(c=><a class="collection" href={withBase("/"+c.path)}><img src={withBase("/images/"+c.image)} alt="" loading="lazy"/><div class="collection-copy"><h3>{c.title}</h3><p>{c.description}</p><span aria-hidden="true">↗</span></div></a>)}</div></section><section class="discovery"><div><h2>Deixe a curiosidade guiar você.</h2><p>Encontre um registro inesperado no acervo.</p></div>{discoveryPaths.length > 0 && <button type="button" class="primary" id="random-discovery" data-paths={JSON.stringify(discoveryPaths)}>Descoberta aleatória <span aria-hidden="true">↗</span></button>}</section>
     <section class="feature">
       <img src={withBase("/images/obs-mapa-estelar.webp")} alt="Ilustração de um mapa celeste" loading="lazy"/>
       <div><p class="eyebrow">Uma experiência interativa</p><h2>Leia as estrelas.</h2><p>Explore as relações entre os astros, a história e a energia ancestral.</p><a class="primary" href={withBase("/observatorio")}>Entrar no observatório <span aria-hidden="true">↗</span></a></div>
@@ -53,7 +53,7 @@ const collections = [
 @media(max-width:760px){.opening{grid-template-columns:1fr;gap:1.5rem;padding:1rem 0 2rem}.opening-art img{aspect-ratio:16/10}.collection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}.collection,.collection:nth-child(-n+2){grid-column:span 1}.collection:nth-child(-n+2) img{aspect-ratio:4/3}.collection:last-child{grid-column:1/-1}.collection:last-child img{aspect-ratio:16/7}.collection-copy h3{font-size:1.2rem;overflow-wrap:anywhere}.collection-copy p{font-size:.8rem}.feature{grid-template-columns:1fr;padding:2rem 0}.section-heading{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.collection img{transition:none}}
 .discovery{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;border-top:1px solid #c8c2b3;padding:2rem 0}.discovery h2{font:500 clamp(1.6rem,3vw,2.4rem)/1.15 Georgia,serif;color:var(--ink)}.discovery p{color:var(--muted);margin:.5rem 0}.discovery button{border:0;cursor:pointer;font:inherit;margin:0}
-</style>
+.routes .collection{grid-column:span 2}.routes .collection img{aspect-ratio:4/3}@media(max-width:760px){.routes .collection{grid-column:1/-1}.routes .collection img{aspect-ratio:16/8}}</style>
 <script>
 const discovery = document.querySelector<HTMLButtonElement>("#random-discovery");
 discovery?.addEventListener("click", () => {

@@ -29,6 +29,8 @@ const section = getSectionForCategory(entry.category);
 const nature = NATURE_LABELS[entry.nature] || NATURE_LABELS.fact;
 const { html, headings } = renderEntryBody(entry.body);
 const related = getRelatedEntries(entry.id);
+const recommendations = [...related.map(r=>r.entry), ...ALL_ENTRIES.filter(e=>e.id!==entry.id && e.category===entry.category && !related.some(r=>r.entry.id===e.id))].slice(0,3);
+const isPortrait = entry.category==="personagens";
 
 const baseSite = Astro.site?.toString().replace(/\/$/, "") || "https://hellopaulovitor-arch.github.io";
 const jsonLd = [
@@ -76,7 +78,7 @@ const jsonLd = [
         data-pagefind-filter={`area:${section.title}`}
       >
         <header class="entry-header" data-pagefind-filter={`natureza:${nature.label}`}>
-          <img src={imageFor(entry.id)} alt={entry.title} style="width:100%;height:clamp(190px,33vw,390px);object-fit:cover;object-position:50% 30%;border-radius:0;margin-bottom:1rem"/><span class="section-kicker">{getCategoryLabel(entry.category)}</span>
+          <img src={imageFor(entry.id)} alt="" class:list={["entry-cover",{"portrait":isPortrait}]}/><span class="section-kicker">{getCategoryLabel(entry.category)}</span>
           <h1 data-pagefind-meta="title">{entry.title}</h1>
           <p class="entry-lead">{entry.summary}</p>
         </header>
@@ -108,6 +110,7 @@ const jsonLd = [
           perspectives={entry.perspectives}
         />
 
+        {recommendations.length>0 && <section class="recommendations"><h2>Continue explorando</h2><div class="recommendation-grid">{recommendations.map(item=><a href={withBase("/verbete/"+item.id)}><img src={imageFor(item.id)} alt="" loading="lazy"/><small>{getCategoryLabel(item.category)}</small><strong>{item.title}</strong></a>)}</div></section>}
         <KnowledgeGraphList links={related} />
 
 
@@ -214,4 +217,4 @@ const jsonLd = [
   }
 .entry-surface{background:#f3efe5;color:#182b35;--ivory-ink:#182b35;--ivory-soft:#394b55;--ivory-muted:#53616a;--gold-bright:#80632d;--gold-antique:#80632d;--border-hairline:#c8c2b3;--border-subtle:#d8d1c2;--bg-surface:#eae4d7;--bg-elevated:#eae4d7;--bg-subtle:#e4ddcf}
 .entry-header h1{font:500 clamp(2.5rem,5vw,4.5rem)/1.05 "Source Serif 4",Georgia,serif;letter-spacing:-.035em}.entry-lead{font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.65}.entry-surface :global(.card){background:#ebe5d9;box-shadow:none;border-color:#c8c2b3}.entry-surface :global(.prose strong){color:#182b35}.entry-surface :global(.prose blockquote){background:#e4ddcf}.entry-surface :global(a:hover){color:#182b35}.entry-surface :global(.prose){max-width:72ch}.entry-main details>summary{font-weight:600;padding:.4rem 0}.entry-main details[open]>summary{margin-bottom:1rem}
-</style>
+.entry-cover{width:100%;height:clamp(190px,33vw,390px);object-fit:cover;object-position:50% 30%;margin-bottom:1rem}.entry-cover.portrait{width:min(100%,340px);height:auto;aspect-ratio:3/4;display:block}.recommendations{margin:2rem 0}.recommendations h2{font:500 1.8rem Georgia,serif}.recommendation-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:1rem}.recommendation-grid a{display:flex;flex-direction:column;gap:.4rem;color:#182b35;text-decoration:none}.recommendation-grid img{width:100%;aspect-ratio:16/10;object-fit:cover}.recommendation-grid small{color:#53616a}.recommendation-grid strong{font:600 1.15rem Georgia,serif}</style>

@@ -1,6 +1,7 @@
 ---
+import { getEntryById } from "../lib/canon-loader";
 import { withBase } from "../lib/paths";
-const stars = [
+const topics = [
   { id: "imperio", x: 20, y: 25, name: "Era Imperial", note: "Sob os astros, Asterion ergueu cidades, bibliotecas e observatórios que ainda desafiam o tempo.", href: "/verbete/evt-imperio-asterion", color: "#f2c879" },
   { id: "astros", x: 48, y: 14, name: "Astros & Tempo", note: "O céu marca ciclos que atravessam as eras e orientam a vida dos povos.", href: "/verbete/mag-ressonancia-cosmica", color: "#c1d9ff" },
   { id: "energia", x: 76, y: 28, name: "Energia Ancestral", note: "Uma força viva percorre o mundo, alimentando maravilhas e perigos.", href: "/verbete/mag-energia-ancestral-e-barreiras", color: "#a7e7cc" },
@@ -8,38 +9,49 @@ const stars = [
   { id: "queda", x: 69, y: 72, name: "A Queda", note: "A Calamidade mudou o destino do império; suas consequências ainda ecoam.", href: "/verbete/evt-queda-da-coroa", color: "#d6b2ef" },
   { id: "principios", x: 50, y: 45, name: "Primeiros Princípios", note: "As ideias mais antigas de Asterion procuram explicar a trama entre cosmos e matéria.", href: "/verbete/fil-primeiros-principios", color: "#ffe7a1" },
 ];
+const stars = topics.flatMap(topic=>{
+ const entry=getEntryById(topic.href.split("/").pop() || "");
+ return entry ? [{...topic,note:entry.summary}] : [];
+});
 ---
 <section class="observatory" aria-labelledby="obs-title">
-  <div class="obs-heading"><div><span class="eyebrow">Céu de Asterion</span><h2 id="obs-title">Leia as estrelas. Descubra o mundo.</h2></div><p>Seis sinais celestes abrem caminho pelo Observatório.</p></div>
+  <div class="obs-heading"><div><span class="eyebrow">Céu de Asterion</span><h2 id="obs-title">Leia as estrelas. Descubra o mundo.</h2></div><p>Escolha um tema de estudo no mapa ou na lista.</p></div>
   <div class="obs-layout">
     <div class="sky" style={{backgroundImage:"linear-gradient(#03132570,#06102db0),url("+withBase("/images/obs-mapa-estelar.webp")+")",backgroundSize:"cover"}} data-sky>
       <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
       <svg class="threads" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M20 25L48 14L76 28L50 45L29 70L69 72L76 28M20 25L50 45L69 72" /></svg>
-      {stars.map((star) => <button class="star" style={`--x:${star.x}%;--y:${star.y}%;--star:${star.color}`} data-name-star={star.name} data-note-star={star.note} data-url={withBase(star.href)} data-star={star.id} aria-label={`Descobrir ${star.name}`}><i></i><span>{star.name}</span></button>)}
-      <div class="sky-caption">MAPA CELESTE · ASTERION</div>
+      {stars.map((star) => <button class="star" style={`--x:${star.x}%;--y:${star.y}%;--star:${star.color}`} data-name-star={star.name} data-note-star={star.note} data-url={withBase(star.href)} data-star={star.id} aria-pressed="false" aria-label={`Descobrir ${star.name}`}><i></i><span>{star.name}</span></button>)}
+      <div class="sky-caption">MAPA TEMÁTICO · ASTERION</div>
     </div>
-    <article class="revelation" data-revelation>
+    <article class="revelation" data-revelation aria-live="polite">
       <span class="eyebrow">Registro do Observatório</span><h3 data-name>Uma constelação de histórias</h3><p data-note>Escolha uma estrela no mapa para revelar uma passagem e seguir até o registro correspondente.</p><a data-link href={withBase("/conhecimento")}>Iniciar exploração <span>↗</span></a>
-      <div class="discovery">Caderno do explorador <strong data-progress>0 / 28</strong><small>registros descobertos</small></div>
+      <div class="discovery">Caderno do explorador <strong data-progress>0 / {stars.length}</strong><small>temas explorados</small></div>
     </article>
   </div>
-  <div class="astrolabe"><span class="eyebrow">Astrolábio do ciclo celeste</span><div class="cycle" role="group" aria-label="Escolha o ciclo celeste"><button data-cycle="0" aria-pressed="true">Alvorada</button><button data-cycle="1" aria-pressed="false">Sol pleno</button><button data-cycle="2" aria-pressed="false">Crepúsculo</button><button data-cycle="3" aria-pressed="false">Noite estrelada</button></div><p data-cycle-copy>O primeiro brilho percorre as torres e desperta as lentes imperiais.</p></div>
+  <div class="topic-list" aria-label="Temas de estudo">{stars.map(star=><button type="button" data-topic={star.id}>{star.name}</button>)}</div><div class="astrolabe"><span class="eyebrow">Astrolábio do ciclo celeste</span><div class="cycle" role="group" aria-label="Escolha o ciclo celeste"><button data-cycle="0" aria-pressed="true">Alvorada</button><button data-cycle="1" aria-pressed="false">Sol pleno</button><button data-cycle="2" aria-pressed="false">Crepúsculo</button><button data-cycle="3" aria-pressed="false">Noite estrelada</button></div><p data-cycle-copy>O primeiro brilho percorre as torres e desperta as lentes imperiais.</p></div>
 </section>
 <script>
   const root = document.querySelector(".observatory");
   if (root) {
-    const stars = [...root.querySelectorAll("[data-star]")];
+    const stars = [...root.querySelectorAll<HTMLButtonElement>("[data-star]")];
+    const visited = new Set<string>();
+    try { const saved = JSON.parse(localStorage.getItem("codex-observatory-topics") || "[]"); if(Array.isArray(saved)) for(const id of saved) if(stars.some(s=>s.dataset.star===id)) visited.add(id); } catch {}
+    const refresh = ()=>{ stars.forEach(s=>s.classList.toggle("visited",visited.has(s.dataset.star || ""))); root.querySelector("[data-progress]")!.textContent=`${visited.size} / ${stars.length}`; };
+    refresh();
+    root.querySelectorAll<HTMLButtonElement>("[data-topic]").forEach(b=>b.addEventListener("click",()=>stars.find(s=>s.dataset.star===b.dataset.topic)?.click()));
     stars.forEach(button=>button.addEventListener("click",()=>{
-      stars.forEach(s=>s.classList.toggle("active",s===button));
+      stars.forEach(s=>{s.classList.toggle("active",s===button);s.setAttribute("aria-pressed",String(s===button));});
+      visited.add(button.dataset.star || ""); refresh();
+      try {localStorage.setItem("codex-observatory-topics",JSON.stringify([...visited]));} catch {}
       root.querySelector("[data-name]")!.textContent=button.getAttribute("data-name-star");
       root.querySelector("[data-note]")!.textContent=button.getAttribute("data-note-star");
       (root.querySelector("[data-link]") as HTMLAnchorElement).href=button.getAttribute("data-url")!;
     }));
-    const lines = ["O primeiro brilho percorre as torres e desperta as lentes imperiais.","Sob o sol pleno, as rotas comerciais e os caminhos antigos se aquecem.","No crepúsculo, as constelações começam a revelar seus desenhos ocultos.","À noite, a ressonância cósmica pulsa com clareza sobre todo o continente."];
+    const lines = ["O primeiro brilho percorre as torres e desperta as lentes imperiais.","Sob o sol pleno, as rotas comerciais e os caminhos antigos se aquecem.","No crepúsculo, as constelações começam a revelar seus desenhos ocultos.","À noite, o céu escuro favorece a contemplação das estrelas."];
     root.querySelectorAll("[data-cycle]").forEach((b) => b.addEventListener("click", () => { const n = Number(b.getAttribute("data-cycle")); root.querySelectorAll("[data-cycle]").forEach((x,i) => x.setAttribute("aria-pressed", String(i===n))); root.querySelector("[data-cycle-copy]")!.textContent = lines[n]; root.setAttribute("data-phase", String(n)); }));
   }
 </script>
 <style>
 .observatory{--gold:#eac981;--ink:#08131b;position:relative;overflow:hidden;padding:clamp(2rem,5vw,4.5rem);border:1px solid #c8a96855;border-radius:8px;background:radial-gradient(ellipse at 65% 30%,#18343b 0,#0b1a23 55%,#081219 100%);color:#f6edda;box-shadow:0 25px 75px #02080c66}.obs-heading{display:flex;align-items:end;justify-content:space-between;gap:2rem;margin-bottom:2rem}.eyebrow{color:var(--gold);font:600 .7rem Cinzel,serif;letter-spacing:.2em;text-transform:uppercase}.obs-heading h2{margin:.55rem 0 0;font:500 clamp(1.6rem,3vw,2.7rem) Cinzel,serif}.obs-heading p,.revelation p{color:#c5c9c3;max-width:28rem;line-height:1.7}.obs-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(230px,.8fr);gap:1.2rem}.sky{position:relative;min-height:390px;overflow:hidden;border:1px solid #e4cf9650;border-radius:6px;background:radial-gradient(ellipse at center,#1a3945,#0a1a25 72%)}.sky:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 0.7px,transparent 1px);background-size:47px 47px;opacity:.34}.orbit{position:absolute;border:1px solid #d4bc7950;border-radius:50%;inset:12% 20%;transform:rotate(-24deg)}.orbit-two{inset:25% 9%;transform:rotate(32deg)}.threads{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.threads path{fill:none;stroke:#ead18a66;stroke-width:.35;stroke-dasharray:1.2 1.2}.star{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);border:0;background:none;color:#eee4cf;cursor:pointer;display:grid;justify-items:center;gap:.35rem;z-index:2;font:600 .68rem Inter,sans-serif;text-shadow:0 2px 10px #000}.star i{width:11px;height:11px;border-radius:50%;background:var(--star);box-shadow:0 0 9px 3px var(--star),0 0 30px 8px color-mix(in srgb,var(--star),transparent 45%);transition:transform .2s}.star:hover i,.star.active i{transform:scale(1.8)}.sky-caption{position:absolute;bottom:1rem;left:1.2rem;color:#a5b2b1;font-size:.58rem;letter-spacing:.22em}.revelation{display:flex;flex-direction:column;align-items:flex-start;padding:1.7rem;border:1px solid #d2b87045;background:#ffffff08}.revelation h3{font:500 1.35rem Cinzel,serif;margin:1.3rem 0 .2rem}.revelation>a{color:var(--gold);text-decoration:none;margin-top:.5rem}.discovery{margin-top:auto;padding-top:1.5rem;border-top:1px solid #ffffff20;width:100%;font:500 .85rem Cinzel,serif}.discovery strong{float:right;color:var(--gold)}.discovery small{display:block;margin-top:.4rem;color:#aeb7b5;font: .76rem Inter,sans-serif}.astrolabe{margin-top:1.5rem;padding-top:1.2rem;border-top:1px solid #ffffff20}.cycle{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}.cycle button{border:1px solid #c8a96866;background:transparent;color:#d9ded8;padding:.55rem .8rem;border-radius:2rem;cursor:pointer;font:500 .76rem Inter}.cycle button[aria-pressed=true]{background:#e4c57d;color:#142129}.astrolabe>p{margin:0;color:#c5c9c3;font:italic .92rem "Source Serif 4",serif}.observatory[data-phase="0"]{filter:hue-rotate(-8deg)}.observatory[data-phase="2"]{filter:hue-rotate(20deg)}.observatory[data-phase="3"]{filter:hue-rotate(40deg)}@media(max-width:700px){.obs-heading{display:block}.obs-heading p{margin-bottom:0}.obs-layout{grid-template-columns:1fr}.sky{min-height:340px}.revelation{min-height:230px}.observatory{padding:1.25rem}}
-</style>
+ .topic-list{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}.topic-list button{background:transparent;border:1px solid #c8a96866;color:#f6edda;padding:.6rem .8rem;cursor:pointer;font:inherit;font-size:.8rem}.star:focus-visible,.topic-list button:focus-visible{outline:2px solid #fff;outline-offset:4px}</style>
 <style>.sky:has(.active) .threads path{stroke:#ffdd92;opacity:1}.star.visited i{outline:2px solid gold;outline-offset:5px}.star span{background:#07142ddb;padding:3px;border-radius:4px}.sky:before{content:"";position:absolute;inset:0;background:var(--light,#db7b4426);pointer-events:none}.observatory[data-phase="1"]{--light:#ffdf7c45}.observatory[data-phase="2"]{--light:#e649794d}.observatory[data-phase="3"]{--light:#140d5570}@media(max-width:550px){.star{max-width:95px;font-size:11px}.sky{min-height:350px}.cycle{flex-wrap:wrap}}</style>
