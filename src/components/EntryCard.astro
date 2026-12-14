@@ -2,110 +2,34 @@
 import type { ArchiveEntry } from "../lib/schema";
 import { withBase } from "../lib/paths";
 import { imageFor } from "../lib/images";
-import { getCategoryLabel, getSectionForCategory, NATURE_LABELS } from "../lib/taxonomy";
-
-interface Props {
-  entry: ArchiveEntry;
-  showSection?: boolean;
-}
-
+import { getCategoryLabel, getSectionForCategory } from "../lib/taxonomy";
+interface Props { entry: ArchiveEntry; showSection?: boolean; }
 const { entry, showSection = false } = Astro.props;
 const section = getSectionForCategory(entry.category);
-const nature = NATURE_LABELS[entry.nature] || NATURE_LABELS.fact;
 const image = imageFor(entry.id);
 ---
-
-<article
-  class="entry-card card"
-  data-entry-card="true"
-  data-category={entry.category}
-  data-nature={entry.nature}
-  data-tier={entry.editorial_tier || "nucleo-ativo"}
->
-  <a class="entry-art" href={withBase(`/verbete/${entry.id}`)} aria-label={`Explorar ${entry.title}`}><img src={image} alt={entry.title} loading="lazy" /></a>
-  <div class="entry-card-top">
-    <span class="entry-card-cat">
-      {showSection ? `${section.title} · ` : ""}{getCategoryLabel(entry.category)}
-    </span>
-
-  </div>
-
-  <h3 class="entry-card-title">
-    <a href={withBase(`/verbete/${entry.id}`)}>{entry.title}</a>
-  </h3>
-
-  <p class="entry-card-summary">{entry.summary}</p>
-
-  <div class="entry-card-foot">
-    <div class="badge-row">
-
-
-
+<article class="entry-card card" data-entry-card="true" data-category={entry.category} data-nature={entry.nature} data-tier={entry.editorial_tier || "nucleo-ativo"}>
+  <a class="entry-link" href={withBase(`/verbete/${entry.id}`)}>
+    <div class="entry-art"><img src={image} alt="" loading="lazy" decoding="async" /></div>
+    <div class="entry-copy">
+      <span class="entry-card-cat">{showSection ? section.title + " · " : ""}{getCategoryLabel(entry.category)}</span>
+      <h3>{entry.title}</h3>
+      <p>{entry.summary}</p>
+      <span class="entry-read">Explorar <span aria-hidden="true">↗</span></span>
     </div>
-    <a class="entry-card-read" href={withBase(`/verbete/${entry.id}`)} aria-label={`Ler ${entry.title}`}>
-      Ler verbete →
-    </a>
-  </div>
+  </a>
 </article>
-
 <style>
-  .entry-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
-    height: 100%;
-    transition: border-color 0.18s ease, transform 0.18s ease;
-  }
-  .entry-art { display:block; margin:-1rem -1rem .3rem; height:190px; overflow:hidden; border-radius:var(--radius-md) var(--radius-md) 0 0; }
-  .entry-art img { width:100%; height:100%; object-fit:cover; }
-  .entry-card:hover {
-    border-color: var(--gold-antique);
-    transform: translateY(-2px);
-  }
-  .entry-card-top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.45rem;
-  }
-  .entry-card-cat {
-    font-size: 0.74rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ivory-muted);
-  }
-  .entry-card-title {
-    font-size: 1.15rem;
-    line-height: 1.25;
-  }
-  .entry-card-title a {
-    color: var(--ivory-ink);
-    text-decoration: none;
-  }
-  .entry-card-title a:hover {
-    color: var(--gold-bright);
-  }
-  .entry-card-summary {
-    margin: 0;
-    font-size: 0.92rem;
-    color: var(--ivory-soft);
-    line-height: 1.55;
-    flex: 1 1 auto;
-  }
-  .entry-card-foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    padding-top: 0.6rem;
-    border-top: 1px solid var(--border-subtle);
-  }
-  .entry-card-read {
-    font-size: 0.84rem;
-    font-weight: 600;
-    text-decoration: none;
-    white-space: nowrap;
-  }
+.entry-card.card{padding:0;min-width:0;overflow:hidden;height:100%;box-shadow:none}
+.entry-link{display:flex;flex-direction:column;height:100%;color:var(--ivory-ink);text-decoration:none}
+.entry-art{aspect-ratio:16/10;overflow:hidden}
+.entry-art img{width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
+.entry-link:hover img{transform:scale(1.035)}
+.entry-copy{padding:1rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.entry-card-cat{font-size:.75rem;color:var(--ivory-muted)}
+.entry-copy h3{font:600 clamp(1.2rem,2vw,1.55rem)/1.2 "Source Serif 4",Georgia,serif;letter-spacing:0}
+.entry-copy p{margin:0;color:var(--ivory-soft);font-size:.92rem;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.entry-read{margin-top:auto;padding-top:.7rem;font-size:.85rem;font-weight:600;color:var(--gold-bright)}
+.entry-link:focus-visible{outline-offset:-3px}
+@media(prefers-reduced-motion:reduce){.entry-art img{transition:none}}
 </style>
