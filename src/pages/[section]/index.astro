@@ -40,6 +40,8 @@ const presentCategories = Array.from(new Set(entries.map((e) => e.category)));
     </header>
 
     
+    {section.id==="povos" && <p><a href={withBase("/personagens")}>Explorar galeria de personagens ↗</a></p>}
+    {section.id==="acervo" && <h2>Explore as coleções do Museu Imperial</h2>}
     <div class="filter-bar card" data-section-filters="true">
       <div class="filter-group" role="group" aria-label="Filtrar por categoria">
         <span class="filter-label">Explorar:</span>
