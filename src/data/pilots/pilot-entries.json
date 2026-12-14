@@ -157,7 +157,7 @@
       "Detalhar se Sylvaris ocupava posto de observação já durante os eventos da Queda ou pertence a geração posterior."
     ],
     "updated_at": "2026-12-13",
-    "body": "## Visão geral\n\nO **Regente Sylvaris** representa a face pública da autoridade de **Verdemora** e da tradição do **Círculo Alquímico**. Enquanto potências vizinhas concentram esforços na reconstrução bélica ou na recuperação de engenhos de **Asterion**, Sylvaris sustenta que nenhuma ordem política dura se o próprio solo continuar corrompido.\n\n## Doutrina e prática\n\nSob sua regência, o refinamento de **Elixir** em frascos botânicos e o cultivo de reservas vivas seguem protocolos rígidos de compensação natural. Sua postura combina cautela diplomática com firmeza na defesa das fronteiras florestais, defendendo que o erro decisivo da Era Imperial foi tratar a energia ancestral como recurso inesgotável."
+    "body": "## Visão geral\n\nO **Regente Sylvaris** representa a face pública da autoridade de **Verdemora** e da tradição do **Círculo Alquímico**. Enquanto potências vizinhas concentram esforços na reconstrução bélica ou na recuperação de engenhos de **Asterian**, Sylvaris sustenta que nenhuma ordem política dura se o próprio solo continuar corrompido.\n\n## Doutrina e prática\n\nSob sua regência, o refinamento de **Elixir** em frascos botânicos e o cultivo de reservas vivas seguem protocolos rígidos de compensação natural. Sua postura combina cautela diplomática com firmeza na defesa das fronteiras florestais, defendendo que o erro decisivo da Era Imperial foi tratar a energia ancestral como recurso inesgotável."
   },
   {
     "id": "char-thorgar",
@@ -228,7 +228,7 @@
       "Mapear quais tratados de Asterion estão atualmente sob custódia direta da oficina de Thorgar."
     ],
     "updated_at": "2026-12-13",
-    "body": "## Visão geral\n\n**Thorgar** personifica a resposta das **Cidadelas de Ferrolume** ao colapso técnico que seguiu a **Queda da Coroa Primordial**. Enquanto grande parte do continente perdeu a capacidade de reproduzir ligas, lentes astronômicas e selos complexos, os arquivos subterrâneos e as oficinas rúnicas sob sua guarda mantiveram fragmentos vitais desse saber.\n\n## Papel na Cosmognosia\n\nPara Thorgar e os mestres da **Guilda das Nove Forjas**, compreender o mundo exige medida, peso e repetição verificável. Seus estudos combinam engenharia de pedra e bronze com cálculos de **Ressonância Cósmica**, buscando entender em que ponto os mecanismos de Asterion passaram de obra estável a catalisadores de instabilidade."
+    "body": "## Visão geral\n\n**Thorgar** personifica a resposta das **Cidadelas de Ferrolume** ao colapso técnico que seguiu a **Queda da Coroa Primordial**. Enquanto grande parte do continente perdeu a capacidade de reproduzir ligas, lentes astronômicas e selos complexos, os arquivos subterrâneos e as oficinas rúnicas sob sua guarda mantiveram fragmentos vitais desse saber.\n\n## Papel na Cosmognosia\n\nPara Thorgar e os mestres da **Guilda das Nove Forjas**, compreender o mundo exige medida, peso e repetição verificável. Seus estudos combinam engenharia de pedra e bronze com cálculos de **Ressonância Cósmica**, buscando entender em que ponto os mecanismos de Asterian passaram de obra estável a catalisadores de instabilidade."
   },
   {
     "id": "loc-velaria",
@@ -240,7 +240,7 @@
     "editorial_tier": "nucleo-ativo",
     "content_mode": "editorial",
     "pilot_draft": true,
-    "summary": "Centro político e territorial do Reino Humano no Ano 137, construído diretamente sobre antigas fundações, estradas pavimentadas e dispositivos de contenção da Era Imperial.",
+    "summary": "Centro político e territorial do Reino de Solária no Ano 137, construído diretamente sobre antigas fundações, estradas pavimentadas e dispositivos de contenção da Era Imperial.",
     "era": "Pós-Queda (Ano 137)",
     "infobox": {
       "Tipo": "Região e capital política",
@@ -292,11 +292,11 @@
       "Definir nome oficial da capital (Velária para o reino/região) e escala geográfica do mapa continental."
     ],
     "updated_at": "2026-12-13",
-    "body": "## Geografia e atmosfera\n\n**Velária** exibe de maneira imediata o contraste visual do mundo pós-imperial: quartéis de madeira reforçada, muralhas de alvenaria medieval e vilarejos agrários se apoiam sobre fundações ciclópicas de pedra lavrada e canais de condução deixados por **Asterion**.\n\n## Importância estratégica\n\nPor abrigar o núcleo administrativo da Coroa humana e parte das rotas que interligam o interior do continente, a estabilidade de Velária depende da manutenção contínua de seus perímetros defensivos e das barreiras que mantêm territórios alterados pela **Grande Calamidade** afastados das zonas habitadas."
+    "body": "## Geografia e atmosfera\n\n**Velária** exibe de maneira imediata o contraste visual do mundo pós-imperial: quartéis de madeira reforçada, muralhas de alvenaria medieval e vilarejos agrários se apoiam sobre fundações ciclópicas de pedra lavrada e canais de condução deixados por **Asterian**.\n\n## Importância estratégica\n\nPor abrigar o núcleo administrativo da Coroa humana e parte das rotas que interligam o interior do continente, a estabilidade de Velária depende da manutenção contínua de seus perímetros defensivos e das barreiras que mantêm territórios alterados pela **Grande Calamidade** afastados das zonas habitadas."
   },
   {
     "id": "loc-ruinas-de-asterion",
-    "title": "Ruínas de Asterion",
+    "title": "Ruínas de Asterian",
     "category": "geografia",
     "status": "provisorio",
     "visibility": "public",
@@ -348,7 +348,7 @@
       "Catalogar nomes regionais dos principais observatórios e cidadelas em ruína para o futuro atlas."
     ],
     "updated_at": "2026-12-13",
-    "body": "## Vestígios de uma civilização perdida\n\nEspalhadas por vales, escarpas e florestas antigas, as **Ruínas de Asterion** testemunham um patamar de engenharia, medicina e leitura celeste muito superior ao das sociedades do **Ano 137**. Em diversos sítios, raízes e musgos avançam sobre cúpulas de observação e placas gravadas com caracteres em **Astérico**.\n\n## Uso pragmático após a Queda\n\nSem compreender por completo os princípios originais de construção, os povos atuais reutilizam essas estruturas como fortificações, marcos astronômicos ou pedreiras. Apenas estudiosos da **Cosmognosia** e mestres de **Ferrolume** ainda arriscam decifrar as proporções geométricas gravadas em seus anéis celestes."
+    "body": "## Vestígios de uma civilização perdida\n\nEspalhadas por vales, escarpas e florestas antigas, as **Ruínas de Asterian** testemunham um patamar de engenharia, medicina e leitura celeste muito superior ao das sociedades do **Ano 137**. Em diversos sítios, raízes e musgos avançam sobre cúpulas de observação e placas gravadas com caracteres em **Astérico**.\n\n## Uso pragmático após a Queda\n\nSem compreender por completo os princípios originais de construção, os povos atuais reutilizam essas estruturas como fortificações, marcos astronômicos ou pedreiras. Apenas estudiosos da **Cosmognosia** e mestres de **Ferrolume** ainda arriscam decifrar as proporções geométricas gravadas em seus anéis celestes."
   },
   {
     "id": "doc-tratado-primeiros-principios",
@@ -422,27 +422,26 @@
     "content_mode": "editorial",
     "pilot_draft": false,
     "relations": [],
-    "summary": "Humanos transformados biologicamente e magicamente pela energia ancestral que preservaram inteligência, formaram uma sociedade própria regida pelo Culto Lunar e incluem uma organização empenhada em propagar a Grande Calamidade.",
+    "summary": "Povo originado de populações humanas transformadas pela exposição ao éter desestabilizado, com tradições de transformação e transcendência.",
     "era": "Pós-Queda (Ano 137)",
     "taxonomy": {
       "species": [
-        "Eterianos (humanos transformados pela energia ancestral)"
+        "Eterianos"
       ],
       "cultures": [
-        "Sociedade organizada pós-transformação"
+        "Sociedades eterianas"
       ],
       "religions": [
         "Culto Lunar"
       ],
       "ideologies": [
-        "Transcendência e disseminação da Calamidade como evolução necessária"
+        "Transformação e transcendência"
       ]
     },
     "tags": [
       "eterianos",
       "nucleo-ativo",
-      "culto-lunar",
-      "antagonistas"
+      "culto-lunar"
     ],
     "related_ids": [
       "evt-grande-calamidade",
@@ -464,13 +463,14 @@
     "sources": [
       "sources/biblia-do-universo-v0.5.md",
       "docs/biblia-do-universo-v0.6.md",
-      "DEC-003: Eterianos no núcleo narrativo ativo"
+      "DEC-003: Eterianos no núcleo narrativo ativo",
+      "Decisão conjunta de Paulo Vitor e Ricardo, 2026-12-14: origem por transformação etérica e moralidade individual."
     ],
     "open_questions": [
-      "Todos os Eterianos apoiam a disseminação da Grande Calamidade, ou existem dissidências internas pacifistas ou isolacionistas? (DEC-026)"
+      "Definir mecanismos específicos e instituições eterianas."
     ],
     "updated_at": "2026-12-14",
-    "body": "## Identidade e sociedade\n\nOs **Eterianos** descendem de populações humanas profundamente alteradas pela exposição à **energia ancestral**. Ao contrário de monstros irracionais, conservaram plena consciência e ergueram uma civilização estruturada com leis, ritos e identidade coletiva própria.\n\nGuiados pelo **Culto Lunar**, recusam o rótulo de \"vítimas\" ou \"corrompidos\": interpretam suas mutações como etapa superior de adaptação ao mundo pós-imperial.\n\n## Papel no conflito do universo\n\nUma influente organização eteriana busca ativamente **disseminar a Grande Calamidade** entre as demais civilizações, colocando-os em choque direto com a política de contenção e preservação defendida pelo **Reino Humano**."
+    "body": "## Origem e sociedade\n\nA exploração imperial do éter desestabilizou a matéria e afetou populações humanas expostas, dando origem aos Eterianos. Intensidade, duração e predisposição influenciam as transformações. Comunidades marginalizadas suportaram custos desproporcionais da exploração.\n\n## Identidade e diversidade\n\nO Culto Lunar interpreta a transformação como possibilidade de transcendência. Uma organização expansionista defende a disseminação da Calamidade, mas não representa todos os Eterianos. A moralidade é individual."
   },
   {
     "id": "civ-forjados",
@@ -528,7 +528,7 @@
     "content_mode": "editorial",
     "pilot_draft": false,
     "relations": [],
-    "summary": "Espécie incorporada ao núcleo ativo do universo, com organização predominantemente tribal e comunidades independentes, possivelmente originada de populações élficas alteradas pela energia ancestral e marcada por afinidade noturna.",
+    "summary": "Povo originado de populações élficas transformadas pela exposição ao éter desestabilizado durante a exploração imperial.",
     "era": "Pós-Queda (Ano 137)",
     "taxonomy": {
       "species": [
@@ -548,25 +548,18 @@
       "civ-verdemora-elfos",
       "mag-ressonancia-cosmica"
     ],
-    "perspectives": [
-      {
-        "holder": "Hipótese editorial v0.5 (origem biológica)",
-        "status": "canonico",
-        "visibility": "public",
-        "claim": "Os orcs podem descender de populações élficas transformadas pela exposição à energia ancestral, desenvolvendo vigor físico intensificado em períodos noturnos."
-      }
-    ],
+    "perspectives": [],
     "game_refs": [],
     "sources": [
       "sources/biblia-do-universo-v0.5.md",
-      "DEC-003: Orcs no núcleo narrativo ativo"
+      "DEC-003: Orcs no núcleo narrativo ativo",
+      "Decisão conjunta de Paulo Vitor e Ricardo, 2026-12-14: origem por transformação etérica e moralidade individual."
     ],
     "open_questions": [
-      "Confirmar se os Orcs são de fato descendentes élficos transformados pela Calamidade ou uma espécie autônoma anterior (DEC-020).",
-      "Desenvolver organização política, instituições, economia e cultura próprias (sem malignidade inerente)."
+      "Definir instituições, economia e diversidade cultural."
     ],
     "updated_at": "2026-12-14",
-    "body": "## Organização social e traços em estudo\n\nNa revisão editorial da **v0.5**, os **Orcs** integram o **núcleo ativo** do universo, sem serem tratados como malignos por natureza. Sua organização tende a comunidades tribais, acampamentos móveis ou territórios independentes fora da órbita direta das antigas capitais imperiais.\n\nPela **Ressonância Cósmica**, estuda-se uma resposta física acentuada à **energia noturna** em certas janelas do ciclo celeste — traço ainda aberto tanto para narrativa quanto para eventual herança mecânica caso venham a ocupar espaço noturno no card game."
+    "body": "## Origem e sociedade\n\nPopulações élficas expostas ao desequilíbrio etérico durante a Era Imperial sofreram transformações orgânicas que deram origem aos Orcs. Comunidades periféricas suportaram parte desproporcional dos custos da exploração imperial.\n\n## Identidade e diversidade\n\nOs Orcs desenvolveram identidades próprias, com tradições de autonomia, força e lealdade. A transformação biológica não implica corrupção moral. Seus indivíduos e comunidades possuem valores e posições distintos."
   },
   {
     "id": "cre-elementais",
@@ -666,19 +659,19 @@
     "content_mode": "editorial",
     "pilot_draft": false,
     "relations": [],
-    "summary": "Tradição intelectual unificada proposta na v0.6 que reúne filosofia, metafísica, lógica, observação empírica, astrologia arcana, alquimia e engenharia rúnica sem fragmentação entre ciência moderna e saber metafísico.",
-    "era": "Trans-era (auge em Asterion; fragmentada após o Ano 0)",
+    "summary": "Tradição intelectual que integra filosofia, metafísica, lógica, observação empírica, astronomia, alquimia e engenharia arcana.",
+    "era": "Trans-era (auge em Asterian; fragmentada após o Ano 0)",
     "tags": [
       "cosmognosia",
-      "epistemologia",
-      "v0.6"
+      "epistemologia"
     ],
     "related_ids": [
       "fil-primeiros-principios",
       "evt-imperio-asterion",
       "evt-regressao-tecnologica",
       "mag-ressonancia-cosmica",
-      "mag-energia-ancestral-e-barreiras"
+      "mag-energia-ancestral-e-barreiras",
+      "rel-culto-aos-astros"
     ],
     "perspectives": [
       {
@@ -705,7 +698,7 @@
       "Confirmar a adoção do nome provisório 'Cosmognosia' em Astérico e detalhar que instituições ainda preservam seus tratados após o Ano 0."
     ],
     "updated_at": "2026-12-13",
-    "body": "## O que é a Cosmognosia\n\nNa proposta da **v0.6**, o universo de **Guerra das Cinco Coroas** não reproduz a separação moderna terrestre entre ciência materialista autônoma, filosofia especulativa e técnica prática. A tradição intelectual unificada que investiga a estrutura do cosmos recebe o nome provisório de **Cosmognosia**.\n\nNela convergem sete frentes complementares:\n1. **Filosofia e Metafísica:** investigação do Primeiro Princípio, das Formas, da essência e das causas finais.\n2. **Lógica:** rigor argumentativo sobre identidades, proporções e contradições ontológicas.\n3. **Observação Empírica:** medição de marés, reações alquímicas, variações biológicas e comportamento de ruínas.\n4. **Astrologia Arcana:** leitura do curso dos astros e da **Ressonância Cósmica**.\n5. **Alquimia:** extração e refino de substâncias energéticas como o **Elixir de Verdemora**.\n6. **Engenharia Arcana:** estruturas de contenção, mecanismos rúnicos e observatórios celestes.\n\n## Destino após a Queda\n\nDurante o auge de **Asterion**, essas frentes operavam de forma integrada. Com a fragmentação do **Ano 0** e a **regressão tecnológica**, cada potência guardou ou reinterpretou apenas parcelas da Cosmognosia de acordo com sua própria finalidade cultural."
+    "body": "## O que é a Cosmognosia\n\nA **Cosmognosia** é a tradição intelectual que investiga a estrutura do cosmos, integrando filosofia, observação e técnica.\n\nNela convergem seis frentes complementares:\n1. **Filosofia e Metafísica:** investigação do Primeiro Princípio, das Formas, da essência e das causas finais.\n2. **Lógica:** rigor argumentativo sobre identidades, proporções e contradições ontológicas.\n3. **Observação Empírica:** medição de marés, reações alquímicas, variações biológicas e comportamento de ruínas.\n4. **Astronomia:** observação e estudo do curso dos astros e da **Ressonância Cósmica**.\n5. **Alquimia:** extração e refino de substâncias energéticas como o **Elixir de Verdemora**.\n6. **Engenharia Arcana:** estruturas de contenção, mecanismos rúnicos e observatórios celestes.\n\n## Destino após a Queda\n\nDurante o auge de **Asterian**, essas frentes operavam de forma integrada. Com a fragmentação do **Ano 0** e a **regressão tecnológica**, cada potência guardou ou reinterpretou apenas parcelas da Cosmognosia de acordo com sua própria finalidade cultural."
   },
   {
     "id": "fil-escolas-de-finalidade",
@@ -783,7 +776,7 @@
       "Nomear internamente escolas dissidentes de cada civilização (ex.: Eterianos contrários à propagação forçada da Calamidade; Anões críticos da economia militar de Ferrolume)."
     ],
     "updated_at": "2026-12-13",
-    "body": "## Quatro Eixos Predominantes — Sem Monolitismo por Espécie\n\nA **v0.6** estabelece como regra editorial que **nenhuma espécie inteira deve ser reduzida a uma única ideologia**. As quatro orientações abaixo descrevem tradições influentes em suas sociedades — sempre tensionadas por dissidentes, reformadores e vozes céticas internas:\n\n1. **Preservação e Ordem (predominante em Velária / Reino Humano):** vê o **Culto Solar** e a estabilidade institucional como dever contra a dissolução — mas enfrenta resistência de movimentos como os *Sem-Coroa* e *Os Esquecidos*.\n2. **Transformação e Transcendência (predominante entre os Eterianos):** pelo **Culto Lunar**, entende a mutação pela energia ancestral como passagem legítima — permanecendo em aberto a existência de alas eterianas contrárias à imposição forçada dessa mudança sobre outros povos.\n3. **Harmonia e Ciclos Naturais (predominante em Verdemora):** vincula o Elixir e a ação mágica ao compasso das estações e dos astros — questionada internamente pela *Ordem da Raiz Partida* quanto ao controle político desses recursos.\n4. **Razão, Conhecimento e Aperfeiçoamento da Matéria (predominante em Ferrolume):** herdeira pragmática da **Cosmognosia** matemática — criticada por grupos operários como a *Irmandade das Correntes Quebradas*."
+    "body": "## Quatro Eixos Predominantes — Sem Monolitismo por Espécie\n\nA **v0.6** estabelece como regra editorial que **nenhuma espécie inteira deve ser reduzida a uma única ideologia**. As quatro orientações abaixo descrevem tradições influentes em suas sociedades — sempre tensionadas por dissidentes, reformadores e vozes céticas internas:\n\n1. **Preservação e Ordem (predominante em Velária / Reino de Solária):** vê o **Culto Solar** e a estabilidade institucional como dever contra a dissolução — mas enfrenta resistência de movimentos como os *Sem-Coroa* e *Os Esquecidos*.\n2. **Transformação e Transcendência (predominante entre os Eterianos):** pelo **Culto Lunar**, entende a mutação pela energia ancestral como passagem legítima — permanecendo em aberto a existência de alas eterianas contrárias à imposição forçada dessa mudança sobre outros povos.\n3. **Harmonia e Ciclos Naturais (predominante em Verdemora):** vincula o Elixir e a ação mágica ao compasso das estações e dos astros — questionada internamente pela *Ordem da Raiz Partida* quanto ao controle político desses recursos.\n4. **Razão, Conhecimento e Aperfeiçoamento da Matéria (predominante em Ferrolume):** herdeira pragmática da **Cosmognosia** matemática — criticada por grupos operários como a *Irmandade das Correntes Quebradas*."
   },
   {
     "id": "fil-primeiros-principios",
@@ -962,7 +955,8 @@
       "rel-culto-solar",
       "fil-escolas-de-finalidade",
       "mag-ressonancia-cosmica",
-      "evt-grande-calamidade"
+      "evt-grande-calamidade",
+      "rel-culto-aos-astros"
     ],
     "perspectives": [],
     "game_refs": [],
@@ -988,7 +982,7 @@
     "content_mode": "editorial",
     "pilot_draft": false,
     "relations": [],
-    "summary": "Tradição religiosa central na identidade do Reino Humano que associa o Sol à vitalidade, à ordem, à estabilidade e à preservação da vida diante das transformações da Grande Calamidade.",
+    "summary": "Tradição religiosa central na identidade do Reino de Solária que associa o Sol à vitalidade, à ordem, à estabilidade e à preservação da vida diante das transformações da Grande Calamidade.",
     "era": "Pós-Queda (Ano 137)",
     "taxonomy": {
       "polities": [
@@ -1008,7 +1002,8 @@
       "rel-culto-lunar",
       "fil-escolas-de-finalidade",
       "mag-ressonancia-cosmica",
-      "evt-grande-calamidade"
+      "evt-grande-calamidade",
+      "rel-culto-aos-astros"
     ],
     "perspectives": [],
     "game_refs": [],
@@ -1022,7 +1017,7 @@
       "Definir o grau de ligação histórica entre o Culto Solar e a suposta tradição astronômica imperial original."
     ],
     "updated_at": "2026-12-14",
-    "body": "## Doutrina e papel social\n\nNo **Reino Humano**, o **Sol** simboliza vitalidade, continuidade da criação e resistência contra a degeneração causada pela **Grande Calamidade**. Mais do que devoção privada, o culto funciona como cimento cultural e moral que sustenta leis de estabilidade e esforços de defesa.\n\nNa hipótese comparada entre povos, tanto o **Culto Solar** quanto o **Culto Lunar** podem ter se separado de uma mesma tradição astronômica imperial após a eclosão da Calamidade, convertendo leituras cósmicas distintas em projetos políticos opostos."
+    "body": "## Doutrina e papel social\n\nNo **Reino de Solária**, o **Sol** simboliza vitalidade, continuidade da criação e resistência contra a degeneração causada pela **Grande Calamidade**. Mais do que devoção privada, o culto funciona como cimento cultural e moral que sustenta leis de estabilidade e esforços de defesa.\n\nNa hipótese comparada entre povos, tanto o **Culto Solar** quanto o **Culto Lunar** podem ter se separado de uma mesma tradição astronômica imperial após a eclosão da Calamidade, convertendo leituras cósmicas distintas em projetos políticos opostos."
   },
   {
     "category": "geografia",
@@ -1116,7 +1111,7 @@
     ],
     "updated_at": "2026-12-14",
     "id": "loc-solaria",
-    "title": "Solária",
+    "title": "Fortaleza solar (nome em aberto)",
     "summary": "Cidade fortificada de tradição solar.",
     "body": "## Identidade e função\n\nA defesa das fronteiras e a preservação de comunidades orientam sua identidade. A presença de ordens religiosas militares aproxima dever cívico e devoção, sem estabelecer ainda sua hierarquia ou regras de recrutamento."
   },
@@ -1154,7 +1149,7 @@
   },
   {
     "id": "doc-tradicao-solar",
-    "title": "Tradições solares e cidades do Reino Humano",
+    "title": "Tradições solares e cidades do Reino de Solária",
     "category": "obras",
     "status": "provisorio",
     "visibility": "public",
@@ -1195,6 +1190,48 @@
       "Definir instituições, cronologia e relação entre sacerdócio e Coroa."
     ],
     "updated_at": "2026-12-14",
-    "body": "## O Sol e o princípio primordial\n\nNa interpretação solar aqui estudada, o Sol é uma manifestação sagrada do princípio primordial, não uma entidade necessariamente separada da realidade. A tradição associa sua luz à continuidade da vida e à inteligibilidade do cosmos.\n\n## História e território\n\nA tradição solar antecede a Queda e encontra expressão na cultura humana imperial. A Grande Calamidade fortalece sua preocupação com a preservação da vida. No Reino Humano, a devoção assume formas distintas: cerimonial em Velária, litúrgica em Aurelis, erudita em Heliara, militar em Solária e agrícola em Valdora.\n\n## Conhecimento e devoção\n\nA investigação astronômica observa ciclos e fenômenos naturais; a religião atribui significado a esses fenômenos. Nenhuma dessas práticas exige que os astros determinem destinos individuais."
+    "body": "## O Sol e o princípio primordial\n\nNa interpretação solar aqui estudada, o Sol é uma manifestação sagrada do princípio primordial, não uma entidade necessariamente separada da realidade. A tradição associa sua luz à continuidade da vida e à inteligibilidade do cosmos.\n\n## História e território\n\nA tradição solar antecede a Queda e encontra expressão na cultura humana imperial. A Grande Calamidade fortalece sua preocupação com a preservação da vida. No Reino de Solária, a devoção assume formas distintas: cerimonial em Velária, litúrgica em Aurelis, erudita em Heliara, militar em Solária e agrícola em Valdora.\n\n## Conhecimento e devoção\n\nA investigação astronômica observa ciclos e fenômenos naturais; a religião atribui significado a esses fenômenos. Nenhuma dessas práticas exige que os astros determinem destinos individuais."
+  },
+  {
+    "id": "rel-culto-aos-astros",
+    "title": "Culto aos Astros",
+    "category": "religioes",
+    "status": "provisorio",
+    "visibility": "public",
+    "nature": "perspective",
+    "editorial_tier": "nucleo-ativo",
+    "content_mode": "editorial",
+    "pilot_draft": false,
+    "relations": [],
+    "summary": "Tradição religiosa imperial que contempla os astros como manifestações visíveis da unidade e da ordem cósmica.",
+    "era": "Era Imperial / Pós-Queda",
+    "taxonomy": {
+      "religions": [
+        "Culto aos Astros"
+      ]
+    },
+    "tags": [
+      "religiao",
+      "astros",
+      "asterian",
+      "cosmologia"
+    ],
+    "related_ids": [
+      "evt-imperio-asterion",
+      "fil-cosmognosia",
+      "fil-primeiros-principios",
+      "rel-culto-solar",
+      "rel-culto-lunar"
+    ],
+    "perspectives": [],
+    "game_refs": [],
+    "sources": [
+      "Proposta aprovada por Paulo Vitor em 2026-12-14"
+    ],
+    "open_questions": [
+      "Definir organização litúrgica e continuidade institucional após a Queda."
+    ],
+    "updated_at": "2026-12-14",
+    "body": "## Doutrina\n\nO Culto aos Astros foi uma tradição religiosa de Asterian. Os corpos celestes são contemplados como manifestações da unidade primordial e da ordem inteligível do cosmos, não como divindades independentes.\n\n## Conhecimento e contemplação\n\nA observação astronômica, a filosofia natural e a contemplação religiosa conviviam em templos, observatórios, bibliotecas e academias. A tradição não pressupõe que os astros determinem o destino individual.\n\n## Legado\n\nApós a Queda, a tradição sobreviveu de forma fragmentada e com menor influência política. Suas relações históricas com os cultos Solar e Lunar permanecem objeto de estudo."
   }
 ]
