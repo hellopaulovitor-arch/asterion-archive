@@ -20,13 +20,28 @@
       "Nos Jogos": "Herói jogável (Card Game) · Mentor aliado (RPG)"
     },
     "taxonomy": {
-      "species": ["Humanos"],
-      "polities": ["Velária (Reino Humano)"],
-      "organizations": ["Legião da Coroa"],
-      "religions": ["Culto Solar"],
-      "ideologies": ["Ordem e Preservação"]
+      "species": [
+        "Humanos"
+      ],
+      "polities": [
+        "Velária (Reino Humano)"
+      ],
+      "organizations": [
+        "Legião da Coroa"
+      ],
+      "religions": [
+        "Culto Solar"
+      ],
+      "ideologies": [
+        "Ordem e Preservação"
+      ]
     },
-    "tags": ["velaria", "legiao-da-coroa", "heroi", "estrategista"],
+    "tags": [
+      "velaria",
+      "legiao-da-coroa",
+      "heroi",
+      "estrategista"
+    ],
     "related_ids": [
       "civ-velaria-coroa-humana",
       "loc-velaria",
@@ -93,12 +108,25 @@
       "Nos Jogos": "Herói jogável (Card Game)"
     },
     "taxonomy": {
-      "species": ["Elfos"],
-      "polities": ["Verdemora"],
-      "organizations": ["Círculo Alquímico"],
-      "ideologies": ["Preservação Orgânica e Equilíbrio"]
+      "species": [
+        "Elfos"
+      ],
+      "polities": [
+        "Verdemora"
+      ],
+      "organizations": [
+        "Círculo Alquímico"
+      ],
+      "ideologies": [
+        "Preservação Orgânica e Equilíbrio"
+      ]
     },
-    "tags": ["verdemora", "elfos", "elixir", "circulo-alquimico"],
+    "tags": [
+      "verdemora",
+      "elfos",
+      "elixir",
+      "circulo-alquimico"
+    ],
     "related_ids": [
       "civ-verdemora-elfos",
       "mag-energia-ancestral-e-barreiras",
@@ -151,12 +179,25 @@
       "Nos Jogos": "Herói jogável (Card Game)"
     },
     "taxonomy": {
-      "species": ["Anões"],
-      "polities": ["Cidadelas de Ferrolume"],
-      "organizations": ["Guilda das Nove Forjas"],
-      "ideologies": ["Preservação Técnica e Cosmognosia Empírica"]
+      "species": [
+        "Anões"
+      ],
+      "polities": [
+        "Cidadelas de Ferrolume"
+      ],
+      "organizations": [
+        "Guilda das Nove Forjas"
+      ],
+      "ideologies": [
+        "Preservação Técnica e Cosmognosia Empírica"
+      ]
     },
-    "tags": ["ferrolume", "anoes", "runas", "arquivos"],
+    "tags": [
+      "ferrolume",
+      "anoes",
+      "runas",
+      "arquivos"
+    ],
     "related_ids": [
       "civ-cidadelas-de-ferrolume",
       "evt-regressao-tecnologica",
@@ -208,11 +249,22 @@
       "Tradição Dominante": "Culto Solar"
     },
     "taxonomy": {
-      "polities": ["Velária (Reino Humano)"],
-      "religions": ["Culto Solar"],
-      "cultures": ["Cultura de Campanha e Fronteira Humana"]
+      "polities": [
+        "Velária (Reino Humano)"
+      ],
+      "religions": [
+        "Culto Solar"
+      ],
+      "cultures": [
+        "Cultura de Campanha e Fronteira Humana"
+      ]
     },
-    "tags": ["geografia", "reino-humano", "velaria", "barreiras"],
+    "tags": [
+      "geografia",
+      "reino-humano",
+      "velaria",
+      "barreiras"
+    ],
     "related_ids": [
       "civ-velaria-coroa-humana",
       "char-aldric",
@@ -261,10 +313,19 @@
       "Interesse": "Cosmognostas, engenheiros anões, expedições"
     },
     "taxonomy": {
-      "cultures": ["Herança Imperial de Asterion"],
-      "ideologies": ["Cosmognosia"]
+      "cultures": [
+        "Herança Imperial de Asterion"
+      ],
+      "ideologies": [
+        "Cosmognosia"
+      ]
     },
-    "tags": ["asterion", "ruinas", "observatorios", "era-imperial"],
+    "tags": [
+      "asterion",
+      "ruinas",
+      "observatorios",
+      "era-imperial"
+    ],
     "related_ids": [
       "evt-imperio-asterion",
       "evt-regressao-tecnologica",
@@ -313,9 +374,18 @@
     "summary": "Texto filosófico produzido dentro do universo que expõe os eixos ontológicos clássicos — Uno, Logos, Formas, Potência e Ato e Causas Finais — como fundamento da leitura dos astros e da energia ancestral.",
     "era": "Era Imperial / Pós-Queda",
     "taxonomy": {
-      "ideologies": ["Cosmognosia", "Realismo das Formas"]
+      "ideologies": [
+        "Cosmognosia",
+        "Realismo das Formas"
+      ]
     },
-    "tags": ["tratado", "cosmognosia", "logos", "primeiros-principios", "documento"],
+    "tags": [
+      "tratado",
+      "cosmognosia",
+      "logos",
+      "primeiros-principios",
+      "documento"
+    ],
     "related_ids": [
       "fil-primeiros-principios",
       "fil-cosmognosia",
@@ -340,5 +410,706 @@
     ],
     "updated_at": "2026-12-13",
     "body": "## Do Primeiro Princípio e da Ordem das Esferas\n\n> *\"Astra te varen — que o olhar não confunda o brilho fugidio com a proporção que o sustenta.\"* — Abertura preservada do Códice I\n\nTudo o que muda sob o céu pressupõe aquilo que permanece. Chamamos **Primeiro Princípio** à fonte imóvel da qual emana a unidade do ser, e **Logos** à medida inteligível que ordena o curso dos astros e impede que a matéria se dissolva em ruído.\n\n## Das Formas, da Potência e do Ato\n\nNenhuma espécie, metal ou corrente vital surge por mero acaso: cada coisa participa de uma **Forma** estável e carrega em si a tensão entre o que já é (**Ato**) e o que pode vir a ser (**Potência**). Onde o artífice ou o mago compreende essa proporção, a técnica harmoniza-se com o mundo; onde força a potência contra a própria essência, abre-se a fissura que os antigos temiam.\n\n## Da Finalidade em Disputa\n\nRegistre-se aos leitores futuros: não há acordo entre as casas e escolas sobre a **causa final** dos entes. Uns veem na preservação da Forma o dever supremo do sábio; outros interpretam a mutação cósmica como passagem necessária a uma ordem mais alta. O Arquivo conserva o argumento sem ocultar a controvérsia."
+  },
+  {
+    "id": "civ-abissais",
+    "title": "Os Abissais (Hipótese de Expansão)",
+    "category": "civilizacoes",
+    "status": "provisorio",
+    "visibility": "public",
+    "nature": "hypothesis",
+    "editorial_tier": "horizonte-expansao",
+    "content_mode": "editorial",
+    "pilot_draft": false,
+    "relations": [],
+    "summary": "Hipótese em aberto no horizonte de expansão: possível civilização aquática inteligente cuja biologia, cultura e tecnologia estariam ligadas aos oceanos, às marés e à influência lunar.",
+    "era": "Horizonte de expansão",
+    "taxonomy": {
+      "species": [
+        "Abissais (civilização aquática em estudo)"
+      ]
+    },
+    "tags": [
+      "horizonte-expansao",
+      "hipotese",
+      "abissais",
+      "mares"
+    ],
+    "related_ids": [
+      "mag-ressonancia-cosmica",
+      "evt-grande-calamidade"
+    ],
+    "perspectives": [],
+    "game_refs": [],
+    "sources": [
+      "sources/biblia-do-universo-v0.5.md"
+    ],
+    "open_questions": [
+      "Qual é a história de contato dos Abissais com as potências terrestres (Humanos, Elfos e Anões)?",
+      "Como o ciclo das marés e múltiplas luas afetaria sua tecnologia e biologia?"
+    ],
+    "updated_at": "2026-12-13",
+    "body": "## Conceito em aberto (Horizonte de Expansão)\n\nOs **Abissais** registram o interesse dos criadores em incorporar futuramente uma civilização oceânica inteligente, conectada naturalmente às forças gravitacionais, às marés e às variações lunares do **Modelo C — Ressonância Cósmica**.\n\nPermanece em estado puramente conceitual (`hypothesis`) enquanto o desenvolvimento ativo concentra esforços no núcleo continental (`Humanos`, `Elfos`, `Anões`, `Eterianos` e `Orcs`)."
+  },
+  {
+    "id": "civ-eterianos",
+    "title": "Os Eterianos",
+    "category": "civilizacoes",
+    "status": "canonico",
+    "visibility": "public",
+    "nature": "fact",
+    "editorial_tier": "nucleo-ativo",
+    "content_mode": "editorial",
+    "pilot_draft": false,
+    "relations": [],
+    "summary": "Humanos transformados biologicamente e magicamente pela energia ancestral que preservaram inteligência, formaram uma sociedade própria regida pelo Culto Lunar e incluem uma organização empenhada em propagar a Grande Calamidade.",
+    "era": "Pós-Queda (Ano 137)",
+    "taxonomy": {
+      "species": [
+        "Eterianos (humanos transformados pela energia ancestral)"
+      ],
+      "cultures": [
+        "Sociedade organizada pós-transformação"
+      ],
+      "religions": [
+        "Culto Lunar"
+      ],
+      "ideologies": [
+        "Transcendência e disseminação da Calamidade como evolução necessária"
+      ]
+    },
+    "tags": [
+      "eterianos",
+      "nucleo-ativo",
+      "culto-lunar",
+      "antagonistas"
+    ],
+    "related_ids": [
+      "evt-grande-calamidade",
+      "mag-crise-ontologica",
+      "rel-culto-lunar",
+      "fil-escolas-de-finalidade",
+      "mag-ressonancia-cosmica",
+      "civ-velaria-coroa-humana"
+    ],
+    "perspectives": [
+      {
+        "holder": "Organização eteriana expansionista",
+        "status": "canonico",
+        "visibility": "public",
+        "claim": "Não somos humanos corrompidos: ultrapassamos os limites antigos, e espalhar a energia da Calamidade é condição necessária para evoluir o mundo."
+      }
+    ],
+    "game_refs": [],
+    "sources": [
+      "sources/biblia-do-universo-v0.5.md",
+      "docs/biblia-do-universo-v0.6.md",
+      "DEC-003: Eterianos no núcleo narrativo ativo"
+    ],
+    "open_questions": [
+      "Todos os Eterianos apoiam a disseminação da Grande Calamidade, ou existem dissidências internas pacifistas ou isolacionistas? (DEC-026)"
+    ],
+    "updated_at": "2026-12-14",
+    "body": "## Identidade e sociedade\n\nOs **Eterianos** descendem de populações humanas profundamente alteradas pela exposição à **energia ancestral**. Ao contrário de monstros irracionais, conservaram plena consciência e ergueram uma civilização estruturada com leis, ritos e identidade coletiva própria.\n\nGuiados pelo **Culto Lunar**, recusam o rótulo de \"vítimas\" ou \"corrompidos\": interpretam suas mutações como etapa superior de adaptação ao mundo pós-imperial.\n\n## Papel no conflito do universo\n\nUma influente organização eteriana busca ativamente **disseminar a Grande Calamidade** entre as demais civilizações, colocando-os em choque direto com a política de contenção e preservação defendida pelo **Reino Humano**."
+  },
+  {
+    "id": "civ-forjados",
+    "title": "Os Forjados (Hipótese de Expansão)",
+    "category": "civilizacoes",
+    "status": "provisorio",
+    "visibility": "public",
+    "nature": "hypothesis",
+    "editorial_tier": "horizonte-expansao",
+    "content_mode": "editorial",
+    "pilot_draft": false,
+    "relations": [],
+    "summary": "Hipótese em aberto no horizonte de expansão: seres artificiais que desenvolveram consciência a partir de prováveis tecnologias do antigo império, possivelmente dependentes de energia solar ou fenômenos celestes.",
+    "era": "Pós-Queda (horizonte de expansão)",
+    "taxonomy": {
+      "species": [
+        "Forjados (construtores/autômatos conscientes)"
+      ]
+    },
+    "tags": [
+      "horizonte-expansao",
+      "hipotese",
+      "forjados",
+      "era-imperial"
+    ],
+    "related_ids": [
+      "evt-regressao-tecnologica",
+      "mag-ressonancia-cosmica",
+      "mag-crise-ontologica",
+      "fil-primeiros-principios",
+      "civ-cidadelas-de-ferrolume"
+    ],
+    "perspectives": [],
+    "game_refs": [],
+    "sources": [
+      "sources/biblia-do-universo-v0.5.md",
+      "docs/biblia-do-universo-v0.6.md"
+    ],
+    "open_questions": [
+      "Quem criou originalmente os Forjados na Era Imperial (magos imperiais, ancestrais anões ou outro órgão)?",
+      "Qual é sua fonte real de sustentação energética (solar, rúnica ou ressonância celeste específica)?",
+      "Como os Forjados serão integrados no futuro ao card game ou ao RPG sem diluir o núcleo ativo?"
+    ],
+    "updated_at": "2026-12-13",
+    "body": "## Conceito em aberto (Horizonte de Expansão)\n\nOs **Forjados** representam um eixo futuro de expansão temática para o universo: entidades artificiais herdadas de tecnologias imperiais anteriores ao **Ano 0** que despertaram ou preservaram consciência própria.\n\nSe confirmados na evolução do cânone, permitem explorar conflitos sobre identidade, memória imperial, propósito e livre-arbítrio, além de mecânicas potenciais ligadas à recarga solar ou celeste dentro da **Ressonância Cósmica**."
+  },
+  {
+    "id": "civ-orcs",
+    "title": "Os Orcs",
+    "category": "civilizacoes",
+    "status": "canonico",
+    "visibility": "public",
+    "nature": "fact",
+    "editorial_tier": "nucleo-ativo",
+    "content_mode": "editorial",
+    "pilot_draft": false,
+    "relations": [],
+    "summary": "Espécie incorporada ao núcleo ativo do universo, com organização predominantemente tribal e comunidades independentes, possivelmente originada de populações élficas alteradas pela energia ancestral e marcada por afinidade noturna.",
+    "era": "Pós-Queda (Ano 137)",
+    "taxonomy": {
+      "species": [
+        "Orcs"
+      ],
+      "cultures": [
+        "Comunidades tribais, acampamentos e clãs territoriais"
+      ]
+    },
+    "tags": [
+      "orcs",
+      "nucleo-ativo",
+      "noturno"
+    ],
+    "related_ids": [
+      "evt-grande-calamidade",
+      "civ-verdemora-elfos",
+      "mag-ressonancia-cosmica"
+    ],
+    "perspectives": [
+      {
+        "holder": "Hipótese editorial v0.5 (origem biológica)",
+        "status": "canonico",
+        "visibility": "public",
+        "claim": "Os orcs podem descender de populações élficas transformadas pela exposição à energia ancestral, desenvolvendo vigor físico intensificado em períodos noturnos."
+      }
+    ],
+    "game_refs": [],
+    "sources": [
+      "sources/biblia-do-universo-v0.5.md",
+      "DEC-003: Orcs no núcleo narrativo ativo"
+    ],
+    "open_questions": [
+      "Confirmar se os Orcs são de fato descendentes élficos transformados pela Calamidade ou uma espécie autônoma anterior (DEC-020).",
+      "Desenvolver organização política, instituições, economia e cultura próprias (sem malignidade inerente)."
+    ],
+    "updated_at": "2026-12-14",
+    "body": "## Organização social e traços em estudo\n\nNa revisão editorial da **v0.5**, os **Orcs** integram o **núcleo ativo** do universo, sem serem tratados como malignos por natureza. Sua organização tende a comunidades tribais, acampamentos móveis ou territórios independentes fora da órbita direta das antigas capitais imperiais.\n\nPela **Ressonância Cósmica**, estuda-se uma resposta física acentuada à **energia noturna** em certas janelas do ciclo celeste — traço ainda aberto tanto para narrativa quanto para eventual herança mecânica caso venham a ocupar espaço noturno no card game."
+  },
+  {
+    "id": "cre-elementais",
+    "title": "Elementais e Criaturas da Calamidade (Hipótese)",
+    "category": "criaturas",
+    "status": "provisorio",
+    "visibility": "public",
+    "nature": "hypothesis",
+    "editorial_tier": "horizonte-expansao",
+    "content_mode": "editorial",
+    "pilot_draft": false,
+    "relations": [],
+    "summary": "Registro em aberto da fauna e entidades extraordinárias do horizonte de expansão: Elementais constituídos diretamente por fogo, água, terra ou ar, além de dragões reais, lobos gigantes e monstros alterados pela Calamidade.",
+    "era": "Trans-era (horizonte de expansão)",
+    "tags": [
+      "horizonte-expansao",
+      "hipotese",
+      "elementais",
+      "dragoes",
+      "criaturas"
+    ],
+    "related_ids": [
+      "mag-ressonancia-cosmica",
+      "mag-energia-ancestral-e-barreiras",
+      "mag-crise-ontologica",
+      "fil-primeiros-principios",
+      "evt-grande-calamidade"
+    ],
+    "perspectives": [],
+    "game_refs": [],
+    "sources": [
+      "sources/biblia-do-universo-v0.5.md",
+      "docs/biblia-do-universo-v0.6.md"
+    ],
+    "open_questions": [
+      "Qual o nível de consciência/inteligência dos Elementais e como surgem a partir da concentração de energia ancestral na matéria?",
+      "Definir o papel dos dragões (estabelecidos na v0.5 preferencialmente como criaturas propriamente ditas, não humanoides draconianos) nas ameaças ambientais ou pactos antigos."
+    ],
+    "updated_at": "2026-12-13",
+    "body": "## Elementais (em estudo)\n\nNa definição provisória da **v0.5**, os **Elementais** não são conjuradores que manipulam um elemento à distância: sua própria substância e existência são constituídas de fogo, água, terra ou ar. Uma hipótese editorial atribui seu surgimento a concentrações intensas de **energia ancestral** diretamente sobre a matéria física.\n\n## Demais criaturas em horizonte de expansão\n\nO catálogo futuro de criaturas prevê ainda:\n- **Dragões:** concebidos preferencialmente como criaturas grandes e bestiais/ancestrais, evitando tratá-los como raça humanoide draconiana.\n- **Lobos gigantes e monstros da Calamidade:** ameaças ecológicas ou feras alteradas pelo desequilíbrio energético e por brechas em áreas de contenção."
+  },
+  {
+    "id": "evt-regressao-tecnologica",
+    "title": "Regressão Tecnológica Pós-Imperial",
+    "category": "cronologia",
+    "status": "canonico",
+    "visibility": "public",
+    "nature": "fact",
+    "editorial_tier": "nucleo-ativo",
+    "content_mode": "editorial",
+    "pilot_draft": false,
+    "relations": [],
+    "summary": "Perda massiva de ciência imperial, engenharia arcana e medicina após a Queda do Império no Ano 0, dando origem a sociedades medievais construídas sobre ruínas e tecnologias esquecidas.",
+    "era": "Pós-Queda (Ano 0 → Ano 137)",
+    "year_start": 0,
+    "year_end": 137,
+    "tags": [
+      "pos-apocaliptica-arcana",
+      "ruinas",
+      "regressao"
+    ],
+    "related_ids": [
+      "evt-imperio-asterion",
+      "evt-queda-da-coroa",
+      "evt-grande-calamidade",
+      "fil-cosmognosia",
+      "civ-cidadelas-de-ferrolume",
+      "mag-energia-ancestral-e-barreiras"
+    ],
+    "perspectives": [],
+    "game_refs": [
+      {
+        "game": "rpg",
+        "ref_id": "rpg:ruinas-ancestrais",
+        "role": "Ambientação visual e exploração de ruínas herdadas do antigo império"
+      }
+    ],
+    "sources": [
+      "sources/biblia-do-universo-v0.5.md",
+      "docs/biblia-do-universo-v0.6.md"
+    ],
+    "open_questions": [
+      "Mapear quais tecnologias imperiais seguem funcionais sem manutenção plena (ex.: barreiras, observatórios, autômatos antigos) e o que foi completamente perdido.",
+      "DEC-005: regressão tecnológica pós-Queda"
+    ],
+    "updated_at": "2026-12-14",
+    "body": "## Um mundo medieval sobre escombros avançados\n\nAntes do **Ano 0**, a antiga unificação imperial combinava **energia ancestral**, engenharia, alquimia e medicina em patamar muito superior ao das sociedades contemporâneas.\n\nCom o colapso institucional que se seguiu à morte do último soberano, arquivos foram dispersos, escolas fecharam e rotas técnicas deixaram de operar. O **Ano 137** não retrata povos descobrindo a magia pela primeira vez, mas civilizações medievais tentando sobreviver, governar e guerrear sobre os vestígios de uma era mais avançada.\n\n## Preservação parcial pelos Anões\n\nDentre as grandes potências atuais, os **Anões** preservaram a maior fração de bibliotecas, oficinas e estruturas ancestrais — mesmo quando nem todos os princípios teóricos originais permanecem totalmente compreendidos pelos operadores de hoje."
+  },
+  {
+    "id": "fil-cosmognosia",
+    "title": "Cosmognosia",
+    "category": "filosofias",
+    "status": "provisorio",
+    "visibility": "public",
+    "nature": "fact",
+    "editorial_tier": "nucleo-ativo",
+    "content_mode": "editorial",
+    "pilot_draft": false,
+    "relations": [],
+    "summary": "Tradição intelectual unificada proposta na v0.6 que reúne filosofia, metafísica, lógica, observação empírica, astrologia arcana, alquimia e engenharia rúnica sem fragmentação entre ciência moderna e saber metafísico.",
+    "era": "Trans-era (auge em Asterion; fragmentada após o Ano 0)",
+    "tags": [
+      "cosmognosia",
+      "epistemologia",
+      "v0.6"
+    ],
+    "related_ids": [
+      "fil-primeiros-principios",
+      "evt-imperio-asterion",
+      "evt-regressao-tecnologica",
+      "mag-ressonancia-cosmica",
+      "mag-energia-ancestral-e-barreiras"
+    ],
+    "perspectives": [
+      {
+        "holder": "Escolas de Verdemora (tradição alquímica)",
+        "source_id": "civ-verdemora-elfos",
+        "status": "provisorio",
+        "visibility": "public",
+        "claim": "A observação dos ciclos orgânicos e botânicos é o caminho legítimo para ler a Ressonância Cósmica sem violentar o mundo."
+      },
+      {
+        "holder": "Oficinas de Ferrolume (tradição rúnico-matemática)",
+        "source_id": "civ-cidadelas-de-ferrolume",
+        "status": "provisorio",
+        "visibility": "public",
+        "claim": "Sem cálculo astronômico, medida de campo e geometria aplicada, qualquer especulação sobre os astros é estéril."
+      }
+    ],
+    "game_refs": [],
+    "sources": [
+      "docs/biblia-do-universo-v0.6.md",
+      "docs/tratado-dos-primeiros-principios.md"
+    ],
+    "open_questions": [
+      "Confirmar a adoção do nome provisório 'Cosmognosia' em Astérico e detalhar que instituições ainda preservam seus tratados após o Ano 0."
+    ],
+    "updated_at": "2026-12-13",
+    "body": "## O que é a Cosmognosia\n\nNa proposta da **v0.6**, o universo de **Guerra das Cinco Coroas** não reproduz a separação moderna terrestre entre ciência materialista autônoma, filosofia especulativa e técnica prática. A tradição intelectual unificada que investiga a estrutura do cosmos recebe o nome provisório de **Cosmognosia**.\n\nNela convergem sete frentes complementares:\n1. **Filosofia e Metafísica:** investigação do Primeiro Princípio, das Formas, da essência e das causas finais.\n2. **Lógica:** rigor argumentativo sobre identidades, proporções e contradições ontológicas.\n3. **Observação Empírica:** medição de marés, reações alquímicas, variações biológicas e comportamento de ruínas.\n4. **Astrologia Arcana:** leitura do curso dos astros e da **Ressonância Cósmica**.\n5. **Alquimia:** extração e refino de substâncias energéticas como o **Elixir de Verdemora**.\n6. **Engenharia Arcana:** estruturas de contenção, mecanismos rúnicos e observatórios celestes.\n\n## Destino após a Queda\n\nDurante o auge de **Asterion**, essas frentes operavam de forma integrada. Com a fragmentação do **Ano 0** e a **regressão tecnológica**, cada potência guardou ou reinterpretou apenas parcelas da Cosmognosia de acordo com sua própria finalidade cultural."
+  },
+  {
+    "id": "fil-escolas-de-finalidade",
+    "title": "Escolas Filosóficas e Cultos de Finalidade",
+    "category": "filosofias",
+    "status": "provisorio",
+    "visibility": "public",
+    "nature": "perspective",
+    "editorial_tier": "nucleo-ativo",
+    "content_mode": "editorial",
+    "pilot_draft": false,
+    "relations": [],
+    "summary": "Mapeamento plural das correntes filosóficas e religiosas que interpretam de formas concorrentes a finalidade da existência no mundo pós-imperial — recusando reduzir qualquer espécie a uma ideologia única.",
+    "era": "Pós-Queda (Ano 137)",
+    "taxonomy": {
+      "ideologies": [
+        "Preservação e Ordem (corrente dominante humana)",
+        "Transformação e Transcendência (corrente eteriana expansionista)",
+        "Harmonia Cíclica (corrente élfica dominante)",
+        "Razão e Aperfeiçoamento da Matéria (corrente anã dominante)"
+      ]
+    },
+    "tags": [
+      "filosofia",
+      "pluralismo",
+      "finalidade",
+      "v0.6"
+    ],
+    "related_ids": [
+      "fil-primeiros-principios",
+      "fil-cosmognosia",
+      "rel-culto-solar",
+      "rel-culto-lunar",
+      "civ-velaria-coroa-humana",
+      "civ-eterianos",
+      "civ-verdemora-elfos",
+      "civ-cidadelas-de-ferrolume"
+    ],
+    "perspectives": [
+      {
+        "holder": "Tradição dominante humana (Culto Solar)",
+        "source_id": "rel-culto-solar",
+        "status": "provisorio",
+        "visibility": "public",
+        "claim": "A finalidade da existência é preservar a forma recebida, a ordem cívica e a continuidade da vida diante da ruína."
+      },
+      {
+        "holder": "Tradição dominante eteriana (Culto Lunar)",
+        "source_id": "rel-culto-lunar",
+        "status": "provisorio",
+        "visibility": "public",
+        "claim": "A finalidade está na transformação contínua e na superação das fronteiras antigas da espécie."
+      },
+      {
+        "holder": "Sábios e alquimistas de Verdemora",
+        "source_id": "civ-verdemora-elfos",
+        "status": "provisorio",
+        "visibility": "public",
+        "claim": "A finalidade reside na sintonia entre ciclos celestes, matéria viva e equilíbrio natural."
+      },
+      {
+        "holder": "Mestres das Nove Forjas de Ferrolume",
+        "source_id": "civ-cidadelas-de-ferrolume",
+        "status": "provisorio",
+        "visibility": "public",
+        "claim": "A finalidade realiza-se pelo uso disciplinado da razão, pela matemática das esferas e pelo aperfeiçoamento da matéria."
+      }
+    ],
+    "game_refs": [],
+    "sources": [
+      "docs/biblia-do-universo-v0.6.md",
+      "docs/tratado-dos-primeiros-principios.md"
+    ],
+    "open_questions": [
+      "Nomear internamente escolas dissidentes de cada civilização (ex.: Eterianos contrários à propagação forçada da Calamidade; Anões críticos da economia militar de Ferrolume)."
+    ],
+    "updated_at": "2026-12-13",
+    "body": "## Quatro Eixos Predominantes — Sem Monolitismo por Espécie\n\nA **v0.6** estabelece como regra editorial que **nenhuma espécie inteira deve ser reduzida a uma única ideologia**. As quatro orientações abaixo descrevem tradições influentes em suas sociedades — sempre tensionadas por dissidentes, reformadores e vozes céticas internas:\n\n1. **Preservação e Ordem (predominante em Velária / Reino Humano):** vê o **Culto Solar** e a estabilidade institucional como dever contra a dissolução — mas enfrenta resistência de movimentos como os *Sem-Coroa* e *Os Esquecidos*.\n2. **Transformação e Transcendência (predominante entre os Eterianos):** pelo **Culto Lunar**, entende a mutação pela energia ancestral como passagem legítima — permanecendo em aberto a existência de alas eterianas contrárias à imposição forçada dessa mudança sobre outros povos.\n3. **Harmonia e Ciclos Naturais (predominante em Verdemora):** vincula o Elixir e a ação mágica ao compasso das estações e dos astros — questionada internamente pela *Ordem da Raiz Partida* quanto ao controle político desses recursos.\n4. **Razão, Conhecimento e Aperfeiçoamento da Matéria (predominante em Ferrolume):** herdeira pragmática da **Cosmognosia** matemática — criticada por grupos operários como a *Irmandade das Correntes Quebradas*."
+  },
+  {
+    "id": "fil-primeiros-principios",
+    "title": "Primeiros Princípios e Ontologia",
+    "category": "filosofias",
+    "status": "provisorio",
+    "visibility": "public",
+    "nature": "hypothesis",
+    "editorial_tier": "nucleo-ativo",
+    "content_mode": "editorial",
+    "pilot_draft": false,
+    "relations": [],
+    "summary": "Síntese metafísica proposta na v0.6 articulando Primeiro Princípio (natureza pessoal ou impessoal em aberto), Formas inteligíveis, Primeiro Motor, Potência e Ato, Causas Finais, Emanação do Uno e Logos como fundamento da realidade.",
+    "era": "Trans-era",
+    "tags": [
+      "metafisica",
+      "ontologia",
+      "primeiros-principios",
+      "v0.6"
+    ],
+    "related_ids": [
+      "fil-cosmognosia",
+      "fil-escolas-de-finalidade",
+      "mag-ressonancia-cosmica",
+      "mag-crise-ontologica",
+      "civ-forjados",
+      "cre-elementais"
+    ],
+    "perspectives": [],
+    "game_refs": [],
+    "sources": [
+      "docs/tratado-dos-primeiros-principios.md",
+      "docs/biblia-do-universo-v0.6.md"
+    ],
+    "open_questions": [
+      "Paulo e Ricardo precisam decidir se estes princípios constituirão verdades objetivas do universo ou apenas modelos disputados pelas escolas.",
+      "Manter em aberto ou definir se o Primeiro Princípio possui personalidade, vontade consciente e natureza divina.",
+      "Resolver incompatibilidades filosóficas entre Formas eternas × surgimento de novas espécies transformadas (Eterianos/Orcs) e teleologia × livre-arbítrio."
+    ],
+    "updated_at": "2026-12-13",
+    "body": "## Síntese do Tratado Proposto\n\nInspirado em tradições clássicas de metafísica sem copiar a história terrestre, o modelo propõe que a realidade física se apoia em níveis inteligíveis reais:\n\n- **Primeiro Princípio (Uno / Primeiro Motor):** fonte não movida de existência e ordem celeste, mantendo em aberto se possui vontade pessoal ou natureza divina.\n- **Formas e Logos:** padrões inteligíveis e proporção racional que se expressam visivelmente na **Harmonia das Esferas**.\n- **Potência e Ato:** passagem entre possibilidade latente e realização efetiva — chave para compreender magia, transformação e a ação tática no mundo.\n- **Causas Finais, Essência, Matéria, Alma e Consciência:** distinção estrutural entre substrato material, princípio vital animador, essência específica e escolha consciente.\n\nVer detalhamento completo e tensões filosóficas em `docs/tratado-dos-primeiros-principios.md`."
+  },
+  {
+    "id": "loc-vale-disputado",
+    "title": "O Vale Disputado",
+    "category": "geografia",
+    "status": "provisorio",
+    "visibility": "public",
+    "nature": "fact",
+    "editorial_tier": "nucleo-ativo",
+    "content_mode": "editorial",
+    "pilot_draft": false,
+    "relations": [],
+    "summary": "Território humano de fronteira do Capítulo 2 do RPG onde uma aldeia vive sob tutela condicional entre duas forças conflitantes sem lado inocente, introduzindo o sistema de reputação.",
+    "era": "Marco cronológico do RPG (Capítulo 2 · em alinhamento com DEC-023)",
+    "taxonomy": {
+      "polities": [
+        "Aldeia humana de fronteira em disputa"
+      ]
+    },
+    "tags": [
+      "rpg",
+      "capitulo-2",
+      "reputacao",
+      "adaptacao-dec-001"
+    ],
+    "related_ids": [
+      "civ-velaria-coroa-humana",
+      "civ-eterianos",
+      "civ-orcs",
+      "char-aldric"
+    ],
+    "perspectives": [],
+    "game_refs": [
+      {
+        "game": "rpg",
+        "ref_id": "rpg:vale-disputado",
+        "role": "Cenário do Capítulo 2 da campanha e introdução do sistema de reputação"
+      }
+    ],
+    "sources": [
+      "docs/plano-adaptacao-rpg.md"
+    ],
+    "open_questions": [
+      "Definir o nome próprio geográfico e dos assentamentos do vale."
+    ],
+    "updated_at": "2026-12-14",
+    "body": "## Função dramática e sistêmica no RPG\n\n**O Vale Disputado** é o cenário central do **Capítulo 2** na estrutura da campanha do RPG. Trata-se de uma aldeia humana de fronteira onde os moradores aceitam proteção opressiva de uma força externa em troca de um tributo periódico, enquanto outra força tenta expulsá-la à força, colocando inocentes em risco.\n\nA estrutura exige que o jogador conheça os dois lados antes de escolher — **não há lado inocente** —, inaugurando o **sistema de reputação com os povos** e culminando em combate contra o herói ou liderança da facção rejeitada."
+  },
+  {
+    "id": "mag-crise-ontologica",
+    "title": "Energia Ancestral e a Hipótese da Crise Ontológica",
+    "category": "magia",
+    "status": "provisorio",
+    "visibility": "public",
+    "nature": "hypothesis",
+    "editorial_tier": "nucleo-ativo",
+    "content_mode": "editorial",
+    "pilot_draft": false,
+    "relations": [],
+    "summary": "Hipótese da v0.6 que interpreta a energia ancestral como elo entre o plano metafísico e o material e a Grande Calamidade como uma crise ontológica provocada por interferência excessiva nas essências e propriedades estáveis da realidade.",
+    "era": "Trans-era (iniciada em Asterion; ativa no Ano 137)",
+    "tags": [
+      "crise-ontologica",
+      "energia-ancestral",
+      "metafisica",
+      "v0.6"
+    ],
+    "related_ids": [
+      "evt-grande-calamidade",
+      "mag-ressonancia-cosmica",
+      "mag-energia-ancestral-e-barreiras",
+      "fil-primeiros-principios",
+      "civ-eterianos",
+      "civ-forjados",
+      "cre-elementais"
+    ],
+    "perspectives": [],
+    "game_refs": [],
+    "sources": [
+      "docs/biblia-do-universo-v0.6.md",
+      "docs/tratado-dos-primeiros-principios.md"
+    ],
+    "open_questions": [
+      "Avaliar com o Ricardo se o conceito de 'crise ontológica' fortalece os jogos ou se corre risco de abstração excessiva frente à experiência direta dos jogadores.",
+      "Definir o impacto exato da crise nas essências dos Forjados (consciência em matéria artificial) e no surgimento dos Elementais."
+    ],
+    "updated_at": "2026-12-13",
+    "body": "## A Ponte Metafísica e a Ruptura do Real\n\nNa proposta da **v0.6**, a **energia ancestral** funciona como ponte operacional entre os princípios metafísicos (*Formas*, *Potência* e *Logos*) e a matéria sensível modulada pelos astros (**Ressonância Cósmica**).\n\nSob essa lente, a **Grande Calamidade** não é apenas esgotamento físico de recursos: trata-se de uma **crise ontológica progressiva**. Quando a extração e manipulação em larga escala ultrapassam os limites naturais de equilíbrio, **essências** e propriedades estáveis da realidade passam a oscilar ou se reconfigurar.\n\n### Conexões estruturais propostas no universo\n- **Magia e alquimia:** conjurações e refinamentos (como o Elixir) atuam atualizando potências dentro dessa matriz energética sem rasgar o tecido local quando bem regulados.\n- **Eterianos (e possivelmente Orcs):** populações que absorveram alterações biológicas e essenciais duradouras, gerando novas formas sociais conscientes.\n- **Elementais:** pontos extremos de saturação onde energia ancestral funde-se diretamente aos elementos naturais.\n- **Forjados:** testemunhos antigos da tentativa imperial de fixar consciência ou princípio animador em suportes artificiais.\n- **Barreiras de contenção:** estruturas erguidas para estabilizar artificialmente propriedades físicas e impedir que zonas ontologicamente instáveis avancem sobre cidades habitadas."
+  },
+  {
+    "id": "mag-ressonancia-cosmica",
+    "title": "Ressonância Cósmica e Astrologia Arcana",
+    "category": "magia",
+    "status": "provisorio",
+    "visibility": "public",
+    "nature": "fact",
+    "editorial_tier": "nucleo-ativo",
+    "content_mode": "editorial",
+    "pilot_draft": false,
+    "relations": [],
+    "summary": "Modelo cosmológico proposto (Modelo C) segundo o qual a energia ancestral permeia todo o universo e tem sua intensidade, concentração e manifestação moduladas pela interação entre o planeta e os corpos celestes.",
+    "era": "Trans-era",
+    "tags": [
+      "modelo-c",
+      "cosmologia",
+      "astrologia-arcana",
+      "relogio-24h"
+    ],
+    "related_ids": [
+      "evt-grande-calamidade",
+      "mag-energia-ancestral-e-barreiras",
+      "mag-crise-ontologica",
+      "fil-cosmognosia",
+      "fil-primeiros-principios",
+      "rel-culto-solar",
+      "rel-culto-lunar",
+      "civ-cidadelas-de-ferrolume"
+    ],
+    "perspectives": [
+      {
+        "holder": "Círculo Alquímico de Verdemora",
+        "source_id": "civ-verdemora-elfos",
+        "status": "provisorio",
+        "visibility": "public",
+        "claim": "Os ciclos naturais e a pureza do Elixir respondem diretamente às variações entre o período solar e o noturno."
+      },
+      {
+        "holder": "Engenheiros astronômicos anões (hipótese editorial)",
+        "source_id": "civ-cidadelas-de-ferrolume",
+        "status": "provisorio",
+        "visibility": "public",
+        "claim": "As variações energéticas vinculadas aos astros podem ser descritas por cálculo matemático e mecanismos celestes."
+      }
+    ],
+    "game_refs": [
+      {
+        "game": "card-game",
+        "ref_id": "mechanic:clock-24h",
+        "role": "Justificativa cosmológica do relógio compartilhado de 24h"
+      }
+    ],
+    "sources": [
+      "sources/biblia-do-universo-v0.5.md",
+      "docs/biblia-do-universo-v0.6.md",
+      "Escolha de Paulo Vitor: Modelo C — Ressonância Cósmica (2026-12-13)"
+    ],
+    "open_questions": [
+      "Confirmar com o Ricardo a aprovação conjunta do Modelo C como eixo cosmológico oficial.",
+      "Definir o número exato de luas do planeta e quais fenômenos celestes (eclipses, alinhamentos) terão desdobramento narrativo ou futuro.",
+      "Integrar formalmente na Card Design Bible sem alterar números nem regras atuais do relógio no card game."
+    ],
+    "updated_at": "2026-12-13",
+    "body": "## O Modelo C — Ressonância Cósmica\n\nNa consolidação provisória da **v0.5**, a **energia ancestral** não é intrinsecamente benigna nem maligna: é uma força natural que permeia o mundo e responde à posição e à interação dos **corpos celestes** com o planeta.\n\nEsse vínculo sustenta a **astrologia arcana**, campo que cruza astronomia, filosofia, prática mágica, religião e observação técnica através de antigos observatórios e mecanismos celestes.\n\n### Leis fundamentais propostas\n\n1. **Universalidade:** a energia ancestral permeia toda a existência.\n2. **Ressonância:** o movimento dos astros (incluindo ciclo solar, ciclo lunar e possíveis múltiplas luas) modifica suas manifestações mágicas, biológicas e ambientais.\n3. **Afinidade:** organismos diferentes interagem com a energia de formas distintas.\n4. **Canalização:** a energia pode ser extraída, armazenada, refinada e manipulada.\n5. **Desequilíbrio:** a exploração excessiva provoca alterações ambientais, biológicas e mágicas — raiz da **Grande Calamidade**.\n\n## Relação com o relógio dos duelos\n\nNo card game, o avanço entre dia (`06h–17h59`) e noite/meia-noite (`18h–05h59`) reflete essas oscilações de ressonância: **humanos** e **elfos** respondem mais intensamente às janelas solares, enquanto povos ou técnicas ligadas à lua e ao período noturno intensificam-se após o crepúsculo."
+  },
+  {
+    "id": "rel-culto-lunar",
+    "title": "Culto Lunar",
+    "category": "religioes",
+    "status": "canonico",
+    "visibility": "public",
+    "nature": "perspective",
+    "editorial_tier": "nucleo-ativo",
+    "content_mode": "editorial",
+    "pilot_draft": false,
+    "relations": [],
+    "summary": "Visão religiosa e filosófica dos Eterianos que interpreta a Lua como símbolo de transformação, transcendência e evolução além das limitações biológicas originais.",
+    "era": "Pós-Queda (Ano 137)",
+    "taxonomy": {
+      "polities": [
+        "Sociedade Eteriana"
+      ],
+      "religions": [
+        "Culto Lunar"
+      ]
+    },
+    "tags": [
+      "religiao",
+      "lua",
+      "transformacao"
+    ],
+    "related_ids": [
+      "civ-eterianos",
+      "rel-culto-solar",
+      "fil-escolas-de-finalidade",
+      "mag-ressonancia-cosmica",
+      "evt-grande-calamidade"
+    ],
+    "perspectives": [],
+    "game_refs": [],
+    "sources": [
+      "sources/biblia-do-universo-v0.5.md",
+      "docs/biblia-do-universo-v0.6.md",
+      "DEC-009: Culto Lunar eteriano"
+    ],
+    "open_questions": [
+      "Se o mundo possuir múltiplas luas (Modelo C · DEC-020), como o Culto Lunar interpreta cada astro?"
+    ],
+    "updated_at": "2026-12-14",
+    "body": "## Doutrina da transformação\n\nPara os praticantes do **Culto Lunar**, as alterações físicas e arcanas desencadeadas pela **energia ancestral** não configuram corrupção nem derrota moral, mas a superação das fragilidades originais da espécie humana.\n\nEm oposição direta ao **Culto Solar** humano (voltado à preservação da forma antiga), o Culto Lunar vê o movimento noturno e a mutação como sinais inevitáveis de um novo estágio da existência. Conforme a diretriz da **v0.5**, essa oposição **não** se reduz a \"luz versus trevas\" ou \"bem versus mal\": trata-se de duas leituras incompatíveis sobre o destino do mundo diante da **Grande Calamidade**."
+  },
+  {
+    "id": "rel-culto-solar",
+    "title": "Culto Solar",
+    "category": "religioes",
+    "status": "canonico",
+    "visibility": "public",
+    "nature": "perspective",
+    "editorial_tier": "nucleo-ativo",
+    "content_mode": "editorial",
+    "pilot_draft": false,
+    "relations": [],
+    "summary": "Tradição religiosa central na identidade do Reino Humano que associa o Sol à vitalidade, à ordem, à estabilidade e à preservação da vida diante das transformações da Grande Calamidade.",
+    "era": "Pós-Queda (Ano 137)",
+    "taxonomy": {
+      "polities": [
+        "Reino Humano / Velária"
+      ],
+      "religions": [
+        "Culto Solar"
+      ]
+    },
+    "tags": [
+      "religiao",
+      "sol",
+      "preservacao"
+    ],
+    "related_ids": [
+      "civ-velaria-coroa-humana",
+      "rel-culto-lunar",
+      "fil-escolas-de-finalidade",
+      "mag-ressonancia-cosmica",
+      "evt-grande-calamidade"
+    ],
+    "perspectives": [],
+    "game_refs": [],
+    "sources": [
+      "sources/biblia-do-universo-v0.5.md",
+      "docs/biblia-do-universo-v0.6.md",
+      "DEC-009: Culto Solar como eixo religioso humano"
+    ],
+    "open_questions": [
+      "Confirmar o nome litúrgico oficial da instituição religiosa (e se coincide ou coexiste com o Conselho Solar da v0.1).",
+      "Definir o grau de ligação histórica entre o Culto Solar e a suposta tradição astronômica imperial original."
+    ],
+    "updated_at": "2026-12-14",
+    "body": "## Doutrina e papel social\n\nNo **Reino Humano**, o **Sol** simboliza vitalidade, continuidade da criação e resistência contra a degeneração causada pela **Grande Calamidade**. Mais do que devoção privada, o culto funciona como cimento cultural e moral que sustenta leis de estabilidade e esforços de defesa.\n\nNa hipótese comparada entre povos, tanto o **Culto Solar** quanto o **Culto Lunar** podem ter se separado de uma mesma tradição astronômica imperial após a eclosão da Calamidade, convertendo leituras cósmicas distintas em projetos políticos opostos."
   }
 ]
