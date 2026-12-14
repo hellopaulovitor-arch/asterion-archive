@@ -1,0 +1,9 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Observatory from "../components/Observatory.astro";
+import { withBase } from "../lib/paths";
+---
+<BaseLayout title="Observatório" description="Explore o céu e os segredos de Asterion." canonicalPath="/observatorio">
+  <div class="obs-page"><div class="obs-cover" style={`background-image:linear-gradient(90deg,#07131bee,#07131a66),url('${withBase("/images/obs-hero.webp")}')`}><div><span>O CÉU DE ASTERION</span><h1>Observatório</h1><p>Uma janela para os ciclos celestes, a energia ancestral e as histórias que moldaram o mundo.</p></div></div><main class="container"><Observatory /></main></div>
+</BaseLayout>
+<style>.obs-cover{min-height:360px;background-position:center;background-size:cover;display:flex;align-items:center;color:#f5edda}.obs-cover>div{width:min(1100px,calc(100% - 3rem));margin:auto}.obs-cover span{color:#e3c77f;font:600 .7rem Cinzel;letter-spacing:.2em}.obs-cover h1{font:500 clamp(3rem,7vw,5rem) Cinzel;margin:.5rem 0}.obs-cover p{max-width:550px;font:1.1rem/1.6 "Source Serif 4",serif}.obs-page main{padding-top:3rem;padding-bottom:5rem}</style>

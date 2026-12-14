@@ -1,0 +1,30 @@
+name: Observatorio
+on:
+  push:
+    branches: [preview/observatorio]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build && npm run verify
+        env:
+          SITE_BASE: /cinco-coroas-archive
+      - run: npm install --no-save --ignore-scripts playwright-core@1.56.1
+      - run: |
+          mkdir -p qa
+          ln -s "$PWD/dist" qa/cinco-coroas-archive
+          python3 -m http.server 8090 -d qa &
+          node scripts/observatorio.mjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capturas
+          path: '*.png'
