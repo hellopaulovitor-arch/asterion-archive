@@ -4,6 +4,7 @@ import TimelineView from "../components/TimelineView.astro";
 import { withBase } from "../lib/paths";
 import { getTimelineNodes } from "../lib/canon-loader";
 
+import { imageFor } from "../lib/images";
 const nodes = getTimelineNodes();
 ---
 
@@ -28,7 +29,7 @@ const nodes = getTimelineNodes();
       </p>
     </header>
 
-    <TimelineView nodes={nodes} />
+    <div class="chronicle">{nodes.map(({entry,eraDisplay})=><a href={withBase("/verbete/"+entry.id)}><img src={imageFor(entry.id)} alt="" loading="lazy"/><div><small>{eraDisplay}</small><h2>{entry.title}</h2><p>{entry.summary}</p></div></a>)}</div><details><summary>Consultar cronologia com filtros</summary><TimelineView nodes={nodes} /></details>
   </div>
 </BaseLayout>
 
@@ -60,4 +61,4 @@ const nodes = getTimelineNodes();
     color: var(--ivory-soft);
     max-width: 66ch;
   }
-</style>
+.chronicle{display:grid;gap:1.5rem;margin-bottom:2rem}.chronicle a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:1.5rem;align-items:center;text-decoration:none;color:var(--ivory-ink);border-bottom:1px solid var(--border-hairline);padding-bottom:1.5rem}.chronicle img{width:100%;aspect-ratio:16/10;object-fit:cover}.chronicle small{color:var(--gold-bright)}.chronicle h2{font-family:Georgia,serif;margin:.4rem 0}.chronicle p{color:var(--ivory-soft)}summary{cursor:pointer;padding:1rem 0}@media(max-width:650px){.chronicle a{grid-template-columns:1fr;gap:.75rem}}</style>
