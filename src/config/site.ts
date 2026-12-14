@@ -31,7 +31,7 @@ export const SITE_CONFIG = {
   ecosystem: [
     {
       id: "card-game",
-      name: "Guerra das Cinco Coroas",
+      name: "Crônicas da Arena · Card Game",
       role: "Dominar o tempo e a estratégia",
       description:
         "Duelos táticos em um relógio compartilhado de 24 horas, onde elixir, posicionamento e o pulso do dia e da noite definem a partida.",

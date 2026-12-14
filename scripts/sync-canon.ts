@@ -120,7 +120,7 @@ for (const raw of mergedById.values()) {
 
   const safeSources = cleanSources.length
     ? cleanSources
-    : ["Arquivo das Cinco Coroas (edição pública sanitizada)"];
+    : ["Codex de Asterian (edição pública sanitizada)"];
 
   const candidate = {
     ...raw,

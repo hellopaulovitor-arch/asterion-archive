@@ -278,7 +278,7 @@
           "Anões"
         ],
         "polities": [
-          "Cidadelas de Ferrolume (uma das Cinco Coroas)"
+          "Cidadelas de Ferrolume"
         ],
         "cultures": [
           "Engenharia rúnica e ofício de forja cívico-militar"
@@ -504,7 +504,7 @@
           "Humanos"
         ],
         "polities": [
-          "Velária (uma das Cinco Coroas)"
+          "Velária"
         ],
         "cultures": [
           "Cultura cívico-militar das Estradas Reais"
@@ -578,7 +578,7 @@
           "Elfos"
         ],
         "polities": [
-          "Domínios de Verdemora (uma das Cinco Coroas)"
+          "Domínios de Verdemora"
         ],
         "cultures": [
           "Silvicultura e tradição alquímica botânica"
@@ -903,7 +903,7 @@
       ],
       "open_questions": [
         "Qual foi a causa real da morte do último soberano e qual foi sua intenção final? (DEC-026)",
-        "Como calibrar a identidade definitiva da marca × três potências políticas sem forçar cinco coroas pelo nome operacional 'Cinco Coroas'? (DEC-022)",
+        "Como calibrar a identidade definitiva da marca × três potências políticas sem forçar cinco coroas pelo nome comercial definitivo? (DEC-022)",
         "Qual é a data exata do RPG (ambientado no Reino Humano) em relação ao Ano 137? (DEC-023)"
       ],
       "updated_at": "2026-12-14",
@@ -1006,7 +1006,7 @@
         "Confirmar a adoção do nome provisório 'Cosmognosia' em Astérico e detalhar que instituições ainda preservam seus tratados após o Ano 0."
       ],
       "updated_at": "2026-12-13",
-      "body": "## O que é a Cosmognosia\n\nNa proposta da **v0.6**, o universo de **Guerra das Cinco Coroas** não reproduz a separação moderna terrestre entre ciência materialista autônoma, filosofia especulativa e técnica prática. A tradição intelectual unificada que investiga a estrutura do cosmos recebe o nome provisório de **Cosmognosia**.\n\nNela convergem sete frentes complementares:\n1. **Filosofia e Metafísica:** investigação do Primeiro Princípio, das Formas, da essência e das causas finais.\n2. **Lógica:** rigor argumentativo sobre identidades, proporções e contradições ontológicas.\n3. **Observação Empírica:** medição de marés, reações alquímicas, variações biológicas e comportamento de ruínas.\n4. **Astrologia Arcana:** leitura do curso dos astros e da **Ressonância Cósmica**.\n5. **Alquimia:** extração e refino de substâncias energéticas como o **Elixir de Verdemora**.\n6. **Engenharia Arcana:** estruturas de contenção, mecanismos rúnicos e observatórios celestes.\n\n## Destino após a Queda\n\nDurante o auge de **Asterion**, essas frentes operavam de forma integrada. Com a fragmentação do **Ano 0** e a **regressão tecnológica**, cada potência guardou ou reinterpretou apenas parcelas da Cosmognosia de acordo com sua própria finalidade cultural."
+      "body": "## O que é a Cosmognosia\n\nNa proposta da **v0.6**, o universo de **Asterian** não reproduz a separação moderna terrestre entre ciência materialista autônoma, filosofia especulativa e técnica prática. A tradição intelectual unificada que investiga a estrutura do cosmos recebe o nome provisório de **Cosmognosia**.\n\nNela convergem sete frentes complementares:\n1. **Filosofia e Metafísica:** investigação do Primeiro Princípio, das Formas, da essência e das causas finais.\n2. **Lógica:** rigor argumentativo sobre identidades, proporções e contradições ontológicas.\n3. **Observação Empírica:** medição de marés, reações alquímicas, variações biológicas e comportamento de ruínas.\n4. **Astrologia Arcana:** leitura do curso dos astros e da **Ressonância Cósmica**.\n5. **Alquimia:** extração e refino de substâncias energéticas como o **Elixir de Verdemora**.\n6. **Engenharia Arcana:** estruturas de contenção, mecanismos rúnicos e observatórios celestes.\n\n## Destino após a Queda\n\nDurante o auge de **Asterion**, essas frentes operavam de forma integrada. Com a fragmentação do **Ano 0** e a **regressão tecnológica**, cada potência guardou ou reinterpretou apenas parcelas da Cosmognosia de acordo com sua própria finalidade cultural."
     },
     {
       "id": "fil-escolas-de-finalidade",

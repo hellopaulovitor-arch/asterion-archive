@@ -1,6 +1,6 @@
-# AGENTS.md — `cinco-coroas-archive`
+# AGENTS.md — Codex de Asterian (`cinco-coroas-archive`)
 
-Enciclopédia oficial do universo compartilhado (Astro 5 SSG + TypeScript + Zod + Marked + Pagefind).
+Enciclopédia oficial do universo compartilhado — **Codex de Asterian** (Astro 5 SSG + TypeScript + Zod + Marked + Pagefind).
 
 ## Comandos
 - `npm run sync` — ingere `../cinco-coroas-universe/dist/public/` + pilotos locais, filtra quarentena/spoilers e gera `src/data/*.sanitized.json`

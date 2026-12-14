@@ -79,7 +79,7 @@ const baseSite = Astro.site?.toString().replace(/\/$/, "") || "https://hellopaul
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "DefinedTermSet",
-  name: "Glossário do Arquivo das Cinco Coroas",
+  name: "Glossário do Codex de Asterian",
   hasDefinedTerm: terms.map((t) => ({
     "@type": "DefinedTerm",
     name: t.term,

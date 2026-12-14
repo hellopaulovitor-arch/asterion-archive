@@ -23,6 +23,7 @@ export const FORBIDDEN_SPOILER_PHRASES: readonly string[] = [
   "github.com/ricsclf/rpg-cronicas-da-arena",
   "ricsclf/rpg-cronicas-da-arena",
   "historia.md@7625c89",
+  "guerra das cinco coroas",
 ];
 
 export const QUARANTINED_IDS: readonly string[] = [
@@ -103,6 +104,11 @@ export function sanitizeBodyForArchive(markdown: string): string {
     "disputado em fronteiras estratégicas"
   );
 
+  // Remove legacy universe name references
+  cleaned = cleaned.replace(/Guerra das Cinco Coroas/gi, "Asterian");
+  cleaned = cleaned.replace(/Arquivo das Cinco Coroas/gi, "Codex de Asterian");
+  cleaned = cleaned.replace(/\s*\(uma das Cinco Coroas\)/gi, "");
+
   // Remove section headings specifically about DEC-001 adaptation drafts
   cleaned = cleaned.replace(
     /^##\s+Adaptação em andamento[^\n]*[\s\S]*?(?=\n##\s|$)/gim,
@@ -123,7 +129,11 @@ export function sanitizeBodyForArchive(markdown: string): string {
 }
 
 export function sanitizeInlineSummary(text: string): string {
-  let out = text.replace(/;\s*em adaptação após DEC-\d+/gi, "");
+  let out = text
+    .replace(/;\s*em adaptação após DEC-\d+/gi, "")
+    .replace(/Guerra das Cinco Coroas/gi, "Asterian")
+    .replace(/Arquivo das Cinco Coroas/gi, "Codex de Asterian")
+    .replace(/\s*\(uma das Cinco Coroas\)/gi, "");
   if (!containsQuarantinedTerm(out)) return out;
   const sentences = out.split(/(?<=[.!?])\s+/);
   const clean = sentences.filter((s) => !containsQuarantinedTerm(s));

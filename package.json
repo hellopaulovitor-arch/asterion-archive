@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Enciclopédia oficial e arquivo editorial do universo compartilhado (MVP funcional)",
+  "description": "Codex de Asterian — Enciclopédia oficial do universo compartilhado (Astro SSG + Zod + Pagefind)",
   "scripts": {
     "sync": "tsx scripts/sync-canon.ts",
     "dev": "astro dev",
