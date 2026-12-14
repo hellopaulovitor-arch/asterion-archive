@@ -659,19 +659,19 @@
     "content_mode": "editorial",
     "pilot_draft": false,
     "relations": [],
-    "summary": "Tradição intelectual unificada proposta na v0.6 que reúne filosofia, metafísica, lógica, observação empírica, astrologia arcana, alquimia e engenharia rúnica sem fragmentação entre ciência moderna e saber metafísico.",
-    "era": "Trans-era (auge em Asterion; fragmentada após o Ano 0)",
+    "summary": "Tradição intelectual que integra filosofia, metafísica, lógica, observação empírica, astronomia, alquimia e engenharia arcana.",
+    "era": "Trans-era (auge em Asterian; fragmentada após o Ano 0)",
     "tags": [
       "cosmognosia",
-      "epistemologia",
-      "v0.6"
+      "epistemologia"
     ],
     "related_ids": [
       "fil-primeiros-principios",
       "evt-imperio-asterion",
       "evt-regressao-tecnologica",
       "mag-ressonancia-cosmica",
-      "mag-energia-ancestral-e-barreiras"
+      "mag-energia-ancestral-e-barreiras",
+      "rel-culto-aos-astros"
     ],
     "perspectives": [
       {
@@ -698,7 +698,7 @@
       "Confirmar a adoção do nome provisório 'Cosmognosia' em Astérico e detalhar que instituições ainda preservam seus tratados após o Ano 0."
     ],
     "updated_at": "2026-12-13",
-    "body": "## O que é a Cosmognosia\n\nNa proposta da **v0.6**, o universo de **Guerra das Cinco Coroas** não reproduz a separação moderna terrestre entre ciência materialista autônoma, filosofia especulativa e técnica prática. A tradição intelectual unificada que investiga a estrutura do cosmos recebe o nome provisório de **Cosmognosia**.\n\nNela convergem sete frentes complementares:\n1. **Filosofia e Metafísica:** investigação do Primeiro Princípio, das Formas, da essência e das causas finais.\n2. **Lógica:** rigor argumentativo sobre identidades, proporções e contradições ontológicas.\n3. **Observação Empírica:** medição de marés, reações alquímicas, variações biológicas e comportamento de ruínas.\n4. **Astrologia Arcana:** leitura do curso dos astros e da **Ressonância Cósmica**.\n5. **Alquimia:** extração e refino de substâncias energéticas como o **Elixir de Verdemora**.\n6. **Engenharia Arcana:** estruturas de contenção, mecanismos rúnicos e observatórios celestes.\n\n## Destino após a Queda\n\nDurante o auge de **Asterian**, essas frentes operavam de forma integrada. Com a fragmentação do **Ano 0** e a **regressão tecnológica**, cada potência guardou ou reinterpretou apenas parcelas da Cosmognosia de acordo com sua própria finalidade cultural."
+    "body": "## O que é a Cosmognosia\n\nA **Cosmognosia** é a tradição intelectual que investiga a estrutura do cosmos, integrando filosofia, observação e técnica.\n\nNela convergem seis frentes complementares:\n1. **Filosofia e Metafísica:** investigação do Primeiro Princípio, das Formas, da essência e das causas finais.\n2. **Lógica:** rigor argumentativo sobre identidades, proporções e contradições ontológicas.\n3. **Observação Empírica:** medição de marés, reações alquímicas, variações biológicas e comportamento de ruínas.\n4. **Astronomia:** observação e estudo do curso dos astros e da **Ressonância Cósmica**.\n5. **Alquimia:** extração e refino de substâncias energéticas como o **Elixir de Verdemora**.\n6. **Engenharia Arcana:** estruturas de contenção, mecanismos rúnicos e observatórios celestes.\n\n## Destino após a Queda\n\nDurante o auge de **Asterian**, essas frentes operavam de forma integrada. Com a fragmentação do **Ano 0** e a **regressão tecnológica**, cada potência guardou ou reinterpretou apenas parcelas da Cosmognosia de acordo com sua própria finalidade cultural."
   },
   {
     "id": "fil-escolas-de-finalidade",
@@ -955,7 +955,8 @@
       "rel-culto-solar",
       "fil-escolas-de-finalidade",
       "mag-ressonancia-cosmica",
-      "evt-grande-calamidade"
+      "evt-grande-calamidade",
+      "rel-culto-aos-astros"
     ],
     "perspectives": [],
     "game_refs": [],
@@ -1001,7 +1002,8 @@
       "rel-culto-lunar",
       "fil-escolas-de-finalidade",
       "mag-ressonancia-cosmica",
-      "evt-grande-calamidade"
+      "evt-grande-calamidade",
+      "rel-culto-aos-astros"
     ],
     "perspectives": [],
     "game_refs": [],
@@ -1189,5 +1191,47 @@
     ],
     "updated_at": "2026-12-14",
     "body": "## O Sol e o princípio primordial\n\nNa interpretação solar aqui estudada, o Sol é uma manifestação sagrada do princípio primordial, não uma entidade necessariamente separada da realidade. A tradição associa sua luz à continuidade da vida e à inteligibilidade do cosmos.\n\n## História e território\n\nA tradição solar antecede a Queda e encontra expressão na cultura humana imperial. A Grande Calamidade fortalece sua preocupação com a preservação da vida. No Reino de Solária, a devoção assume formas distintas: cerimonial em Velária, litúrgica em Aurelis, erudita em Heliara, militar em Solária e agrícola em Valdora.\n\n## Conhecimento e devoção\n\nA investigação astronômica observa ciclos e fenômenos naturais; a religião atribui significado a esses fenômenos. Nenhuma dessas práticas exige que os astros determinem destinos individuais."
+  },
+  {
+    "id": "rel-culto-aos-astros",
+    "title": "Culto aos Astros",
+    "category": "religioes",
+    "status": "provisorio",
+    "visibility": "public",
+    "nature": "perspective",
+    "editorial_tier": "nucleo-ativo",
+    "content_mode": "editorial",
+    "pilot_draft": false,
+    "relations": [],
+    "summary": "Tradição religiosa imperial que contempla os astros como manifestações visíveis da unidade e da ordem cósmica.",
+    "era": "Era Imperial / Pós-Queda",
+    "taxonomy": {
+      "religions": [
+        "Culto aos Astros"
+      ]
+    },
+    "tags": [
+      "religiao",
+      "astros",
+      "asterian",
+      "cosmologia"
+    ],
+    "related_ids": [
+      "evt-imperio-asterion",
+      "fil-cosmognosia",
+      "fil-primeiros-principios",
+      "rel-culto-solar",
+      "rel-culto-lunar"
+    ],
+    "perspectives": [],
+    "game_refs": [],
+    "sources": [
+      "Proposta aprovada por Paulo Vitor em 2026-12-14"
+    ],
+    "open_questions": [
+      "Definir organização litúrgica e continuidade institucional após a Queda."
+    ],
+    "updated_at": "2026-12-14",
+    "body": "## Doutrina\n\nO Culto aos Astros foi uma tradição religiosa de Asterian. Os corpos celestes são contemplados como manifestações da unidade primordial e da ordem inteligível do cosmos, não como divindades independentes.\n\n## Conhecimento e contemplação\n\nA observação astronômica, a filosofia natural e a contemplação religiosa conviviam em templos, observatórios, bibliotecas e academias. A tradição não pressupõe que os astros determinem o destino individual.\n\n## Legado\n\nApós a Queda, a tradição sobreviveu de forma fragmentada e com menor influência política. Suas relações históricas com os cultos Solar e Lunar permanecem objeto de estudo."
   }
 ]
