@@ -41,7 +41,7 @@ const presentCategories = Array.from(new Set(entries.map((e) => e.category)));
 
     
     {section.id==="povos" && <p><a href={withBase("/personagens")}>Explorar galeria de personagens ↗</a></p>}
-    {section.id==="acervo" && <h2>Explore as coleções do Museu Imperial</h2>}
+    {section.id==="acervo" && <section class="museum"><h2>Explore as coleções do Museu Imperial</h2><div class="museum-grid">{[{cat:"artefatos",title:"Artefatos",image:"obs-mapa-estelar.webp",desc:"Objetos e instrumentos."},{cat:"criaturas",title:"Criaturas",image:"verdemora.webp",desc:"Registros de seres do mundo."},{cat:"obras",title:"Obras",image:"obs-biblioteca.webp",desc:"Documentos e saberes preservados."}].map(room=><button type="button" data-museum-room={room.cat}><img src={withBase("/images/"+room.image)} alt="" loading="lazy"/><span><strong>{room.title}</strong><small>{room.desc}</small><small>{entries.filter(e=>e.category===room.cat).length} registros</small></span></button>)}</div></section>}
     <div class="filter-bar card" data-section-filters="true">
       <div class="filter-group" role="group" aria-label="Filtrar por categoria">
         <span class="filter-label">Explorar:</span>
@@ -150,7 +150,7 @@ const presentCategories = Array.from(new Set(entries.map((e) => e.category)));
   }
 .section-surface{background:#f3efe5;color:#182b35}.section-page{padding:2rem 0 4rem}.section-hero{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;border-color:#c8c2b3;padding-bottom:2rem}.section-hero img{width:100%;aspect-ratio:16/9;object-fit:cover}.section-hero h1{font:500 clamp(2.5rem,5vw,4.5rem)/1.1 "Source Serif 4",Georgia,serif;color:#182b35}.section-desc,.breadcrumb,.filter-status,.filter-label{color:#53616a}.breadcrumb a{color:#80632d}.section-kicker{color:#80632d;letter-spacing:.05em}.filter-bar{background:none;border:0;box-shadow:none;padding:0}.f-btn{background:transparent;color:#182b35;border-color:#bdb6a6}.f-btn.active{background:#182b35;color:white;border-color:#182b35}.timeline-panel{margin-top:3rem;background:#142438;color:#f3efe5;padding:1rem}.section-page :global(.entry-card){--ivory-ink:#182b35;--ivory-soft:#53616a;--ivory-muted:#53616a;--gold-bright:#80632d;--border-subtle:#c8c2b3;background:transparent;border:0;border-bottom:1px solid #c8c2b3;border-radius:0;box-shadow:none}.section-page :global(.entry-art){border-radius:0}
 @media(max-width:700px){.section-hero{grid-template-columns:1fr;gap:1rem}.section-hero img{aspect-ratio:16/8}}
-</style>
+.museum{margin:0 0 2rem}.museum h2{font:500 2rem/1.2 Georgia,serif;margin-bottom:1rem;color:#182b35}.museum-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1rem}.museum-grid button{padding:0;background:transparent;border:1px solid #c8c2b3;color:#182b35;text-align:left;cursor:pointer;font:inherit}.museum-grid img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.museum-grid span{display:grid;gap:.4rem;padding:1rem}.museum-grid strong{font:600 1.5rem Georgia,serif}.museum-grid small{color:#53616a}#sectionEntriesGrid{scroll-margin-top:7rem}</style>
 
 <script is:inline>
   (function () {
@@ -177,6 +177,10 @@ const presentCategories = Array.from(new Set(entries.map((e) => e.category)));
       }
     }
 
+    document.querySelectorAll("[data-museum-room]").forEach(room=>room.addEventListener("click",()=>{
+      const target=Array.from(bar.querySelectorAll("[data-cat-filter]")).find(b=>b.getAttribute("data-cat-filter")===room.getAttribute("data-museum-room"));
+      if(target){target.click();grid.scrollIntoView({block:"start"});}
+    }));
     bar.querySelectorAll("[data-cat-filter]").forEach((btn) => {
       btn.addEventListener("click", () => {
         bar.querySelectorAll("[data-cat-filter]").forEach((b) => b.classList.remove("active"));
