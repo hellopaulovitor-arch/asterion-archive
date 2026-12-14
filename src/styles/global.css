@@ -558,3 +558,11 @@ h4 {
     animation-duration: 0.01ms !important;
   }
 }
+@media(max-width:600px){
+.nav-actions [data-open-search] span,.brand-sub{display:none}
+.nav-actions [data-open-search]{width:44px;height:44px}
+.nav-bar .brand-link{min-width:0;flex-shrink:1;gap:.4rem}
+.nav-bar .brand-title{font-size:clamp(.73rem,3vw,.9rem);letter-spacing:.08em;white-space:normal}
+.nav-bar .nav-actions{flex-shrink:0}
+main :is(article,aside,section,details,div){min-width:0;overflow-wrap:anywhere}
+}
