@@ -12,7 +12,7 @@ const collections = [
 ];
 ---
 <BaseLayout title={SITE_CONFIG.brandName} description={SITE_CONFIG.heroSubheadline} canonicalPath="/">
-  <main class="editorial-home">
+  <div class="editorial-home">
     <section class="opening">
       <div class="opening-copy">
         <p class="eyebrow">Codex de Asterion</p>
@@ -33,7 +33,7 @@ const collections = [
       <div><p class="eyebrow">Uma experiência interativa</p><h2>Leia as estrelas.</h2><p>Explore as relações entre os astros, a história e a energia ancestral.</p><a class="primary" href={withBase("/observatorio")}>Entrar no observatório <span aria-hidden="true">↗</span></a></div>
     </section>
     <section class="observatory-wrap" aria-label="Mapa celeste interativo"><Observatory /></section>
-  </main>
+  </div>
 </BaseLayout>
 <style>
 .editorial-home{--paper:#f3efe5;--ink:#182b35;--muted:#53616a;--gold:#80632d;background:var(--paper);color:var(--ink);padding:clamp(1rem,4vw,4rem) max(1rem,calc((100% - 1320px)/2));overflow:hidden}
