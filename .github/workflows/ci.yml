@@ -21,6 +21,20 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Checkout canonical universe
+        uses: actions/checkout@v4
+        with:
+          repository: hellopaulovitor-arch/cinco-coroas-universe
+          ref: d7dd7e80fd37c762362738f0383fbac5ab9db71f
+          path: .canon-source
+          persist-credentials: false
+
+      - name: Export and synchronize public canon
+        run: |
+          npm ci --prefix .canon-source
+          npm run export --prefix .canon-source
+          CANON_SOURCE_DIR="$PWD/.canon-source/dist/public" npm run sync
+
       - name: Build Astro + Pagefind + Anti-Spoiler Verification
         run: |
           npm run build
