@@ -85,7 +85,7 @@ const currentPath = (BASE_PATH && rawPath.startsWith(BASE_PATH) ? rawPath.slice(
                   <li>
                     <a
                       href={withBase(href)}
-                      aria-current={currentPath === href ? "page" : undefined}
+                      aria-current={(currentPath === href || currentPath.startsWith(href + "/")) ? "page" : undefined}
                     >
                       {sec.navLabel}
                     </a>
@@ -144,10 +144,10 @@ const currentPath = (BASE_PATH && rawPath.startsWith(BASE_PATH) ? rawPath.slice(
             ))
           }
           <a href={withBase("/cronologia")} aria-current={currentPath === "/cronologia" ? "page" : undefined}>
-            Cronologia Interativa
+            Cronologia
           </a>
           <a href={withBase("/buscar")} aria-current={currentPath === "/buscar" ? "page" : undefined}>
-            Busca Completa
+            Buscar
           </a>
           <a href={withBase("/glossario")} aria-current={currentPath === "/glossario" ? "page" : undefined}>
             Glossário
@@ -156,16 +156,17 @@ const currentPath = (BASE_PATH && rawPath.startsWith(BASE_PATH) ? rawPath.slice(
             Índice A–Z
           </a>
           <a href={withBase("/jogos")} aria-current={currentPath === "/jogos" ? "page" : undefined}>
-            Ecossistema de Jogos
+            Jogos
           </a>
           <a href={withBase("/sobre")} aria-current={currentPath === "/sobre" ? "page" : undefined}>
-            Estatuto Editorial
+            Sobre o Arquivo
           </a>
         </nav>
       </div>
     </div>
 
-    <main>
+    <a class="skip-link" href="#main-content">Ir para o conteúdo</a>
+    <main id="main-content">
       <slot />
     </main>
 
@@ -206,7 +207,7 @@ const currentPath = (BASE_PATH && rawPath.startsWith(BASE_PATH) ? rawPath.slice(
           drawer.classList.toggle("open", open);
           drawer.setAttribute("aria-hidden", open ? "false" : "true");
           openBtn.setAttribute("aria-expanded", open ? "true" : "false");
-          if (open) closeBtn.focus();
+          if (open) closeBtn.focus(); else openBtn.focus();
         }
 
         openBtn.addEventListener("click", () => setDrawer(true));
@@ -238,5 +239,10 @@ function track(){
  });
 }
 track();window.addEventListener("pageshow",track)
-</script><style is:global>[data-entry-card].visited{box-shadow:inset 0 0 0 2px #d2ac60}[data-entry-card].visited a.entry-card-read:before{content:"✓ "}</style></body>
+</script><style is:global>[data-entry-card].visited{box-shadow:inset 0 0 0 2px #d2ac60}[data-entry-card].visited a.entry-card-read:before{content:"✓ "}</style><style is:global>
+.skip-link{position:fixed;top:.5rem;left:.5rem;z-index:100;background:#f3efe5;color:#182b35;padding:.75rem;transform:translateY(-200%)}.skip-link:focus{transform:none}
+.site-header{background:#142438;border-bottom:1px solid #ffffff20;backdrop-filter:none}.site-header .brand-title{letter-spacing:.035em;font-family:"Source Serif 4",Georgia,serif;font-size:1.15rem;color:#f3efe5}.site-header .brand-sub{letter-spacing:.05em;text-transform:none}.site-header .nav-links a{border-radius:0}.site-header .nav-links a[aria-current="page"]{background:transparent;box-shadow:inset 0 -2px #d2ac60}.site-header .btn{background:transparent;border-color:#ffffff30}.site-footer{margin-top:0}
+@media(max-width:1150px){.site-header .nav-links,.site-header .nav-games-desktop,.site-header .kbd-hint{display:none}.site-header .mobile-menu-btn{display:inline-flex}}
+@media(max-width:520px){.site-header .brand-title{font-size:clamp(.85rem,4vw,1.1rem)}.site-header .brand-mark{width:24px;height:24px}}
+</style></body>
 </html>

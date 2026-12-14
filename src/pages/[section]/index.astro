@@ -17,6 +17,7 @@ export function getStaticPaths() {
 
 const { section } = Astro.props;
 const entries = getEntriesBySection(section.id);
+const covers: Record<string,string> = {mundo:"obs-ruinas-asterion.webp",historia:"obs-calamidade.webp",povos:"obs-eterianos.webp",conhecimento:"obs-mapa-estelar.webp",acervo:"obs-biblioteca.webp"};
 const presentCategories = Array.from(new Set(entries.map((e) => e.category)));
 ---
 
@@ -25,7 +26,7 @@ const presentCategories = Array.from(new Set(entries.map((e) => e.category)));
   description={section.description}
   canonicalPath={`/${section.id}`}
 >
-  <div class="container section-page">
+  <div class="section-surface"><div class="container section-page">
     <nav class="breadcrumb" aria-label="Localização">
       <a href={withBase("/")}>Início</a>
       <span aria-hidden="true">/</span>
@@ -33,15 +34,15 @@ const presentCategories = Array.from(new Set(entries.map((e) => e.category)));
     </nav>
 
     <header class="section-hero">
-      <span class="section-kicker">Área {section.order} · {section.subtitle}</span>
+      <div class="section-intro"><span class="section-kicker">{section.subtitle}</span>
       <h1>{section.title}</h1>
-      <p class="section-desc">{section.description}</p>
+      <p class="section-desc">{section.description}</p></div><img src={withBase("/images/"+covers[section.id])} alt="" />
     </header>
 
-    {section.id==="historia" && <TimelineView nodes={getTimelineNodes()}/>}
+    
     <div class="filter-bar card" data-section-filters="true">
       <div class="filter-group" role="group" aria-label="Filtrar por categoria">
-        <span class="filter-label">Categoria:</span>
+        <span class="filter-label">Explorar:</span>
         <button type="button" class="f-btn active" data-cat-filter="all">
           Todas ({entries.length})
         </button>
@@ -54,7 +55,7 @@ const presentCategories = Array.from(new Set(entries.map((e) => e.category)));
         }
       </div>
 
-      <div class="filter-group" role="group" aria-label="Filtrar por estatuto">
+      <div class="filter-group" role="group" aria-label="Filtrar por tipo de relato">
         <span class="filter-label">Relato</span>
         <button type="button" class="f-btn active" data-nat-filter="all">Todos</button>
         <button type="button" class="f-btn" data-nat-filter="fact">Fato</button>
@@ -63,14 +64,15 @@ const presentCategories = Array.from(new Set(entries.map((e) => e.category)));
       </div>
     </div>
 
-    <p id="sectionFilterCount" class="filter-status">
-      Exibindo {entries.length} verbete(s) nesta área.
+    <p id="sectionFilterCount" aria-live="polite" class="filter-status">
+      {entries.length} registros
     </p>
 
     <div class="grid-3" id="sectionEntriesGrid">
       {entries.map((entry) => <EntryCard entry={entry} />)}
     </div>
-  </div>
+    {section.id==="historia" && <div class="timeline-panel"><TimelineView nodes={getTimelineNodes()}/></div>}
+  </div></div>
 </BaseLayout>
 
 <style>
@@ -144,6 +146,8 @@ const presentCategories = Array.from(new Set(entries.map((e) => e.category)));
   #sectionEntriesGrid :global([hidden]) {
     display: none;
   }
+.section-surface{background:#f3efe5;color:#182b35}.section-page{padding:2rem 0 4rem}.section-hero{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;border-color:#c8c2b3;padding-bottom:2rem}.section-hero img{width:100%;aspect-ratio:16/9;object-fit:cover}.section-hero h1{font:500 clamp(2.5rem,5vw,4.5rem)/1.1 "Source Serif 4",Georgia,serif;color:#182b35}.section-desc,.breadcrumb,.filter-status,.filter-label{color:#53616a}.breadcrumb a{color:#80632d}.section-kicker{color:#80632d;letter-spacing:.05em}.filter-bar{background:none;border:0;box-shadow:none;padding:0}.f-btn{background:transparent;color:#182b35;border-color:#bdb6a6}.f-btn.active{background:#182b35;color:white;border-color:#182b35}.timeline-panel{margin-top:3rem;background:#142438;color:#f3efe5;padding:1rem}.section-page :global(.entry-card){--ivory-ink:#182b35;--ivory-soft:#53616a;--ivory-muted:#53616a;--gold-bright:#80632d;--border-subtle:#c8c2b3;background:transparent;border:0;border-bottom:1px solid #c8c2b3;border-radius:0;box-shadow:none}.section-page :global(.entry-art){border-radius:0}
+@media(max-width:700px){.section-hero{grid-template-columns:1fr;gap:1rem}.section-hero img{aspect-ratio:16/8}}
 </style>
 
 <script is:inline>
@@ -167,7 +171,7 @@ const presentCategories = Array.from(new Set(entries.map((e) => e.category)));
         if (show) visible += 1;
       });
       if (status) {
-        status.textContent = `Exibindo ${visible} verbete(s) nesta área.`;
+        status.textContent = `${visible} registros`;
       }
     }
 
