@@ -422,27 +422,26 @@
     "content_mode": "editorial",
     "pilot_draft": false,
     "relations": [],
-    "summary": "Humanos transformados biologicamente e magicamente pela energia ancestral que preservaram inteligência, formaram uma sociedade própria regida pelo Culto Lunar e incluem uma organização empenhada em propagar a Grande Calamidade.",
+    "summary": "Povo anterior à Grande Calamidade, associado a tradições de transformação e transcendência, com sociedades e posições políticas diversas.",
     "era": "Pós-Queda (Ano 137)",
     "taxonomy": {
       "species": [
-        "Eterianos (humanos transformados pela energia ancestral)"
+        "Eterianos"
       ],
       "cultures": [
-        "Sociedade organizada pós-transformação"
+        "Sociedades eterianas"
       ],
       "religions": [
         "Culto Lunar"
       ],
       "ideologies": [
-        "Transcendência e disseminação da Calamidade como evolução necessária"
+        "Transformação e transcendência"
       ]
     },
     "tags": [
       "eterianos",
       "nucleo-ativo",
-      "culto-lunar",
-      "antagonistas"
+      "culto-lunar"
     ],
     "related_ids": [
       "evt-grande-calamidade",
@@ -464,13 +463,15 @@
     "sources": [
       "sources/biblia-do-universo-v0.5.md",
       "docs/biblia-do-universo-v0.6.md",
-      "DEC-003: Eterianos no núcleo narrativo ativo"
+      "DEC-003: Eterianos no núcleo narrativo ativo",
+      "Decisão conjunta de Paulo Vitor e Ricardo, 2026-12-14: moralidade individual; povos anteriores à Calamidade."
     ],
     "open_questions": [
-      "Todos os Eterianos apoiam a disseminação da Grande Calamidade, ou existem dissidências internas pacifistas ou isolacionistas? (DEC-026)"
+      "Desenvolver instituições e correntes políticas eterianas.",
+      "Definir mecanismos de transformação."
     ],
     "updated_at": "2026-12-14",
-    "body": "## Identidade e sociedade\n\nOs **Eterianos** descendem de populações humanas profundamente alteradas pela exposição à **energia ancestral**. Ao contrário de monstros irracionais, conservaram plena consciência e ergueram uma civilização estruturada com leis, ritos e identidade coletiva própria.\n\nGuiados pelo **Culto Lunar**, recusam o rótulo de \"vítimas\" ou \"corrompidos\": interpretam suas mutações como etapa superior de adaptação ao mundo pós-imperial.\n\n## Papel no conflito do universo\n\nUma influente organização eteriana busca ativamente **disseminar a Grande Calamidade** entre as demais civilizações, colocando-os em choque direto com a política de contenção e preservação defendida pelo **Reino Humano**."
+    "body": "## Identidade e sociedade\n\nOs Eterianos já existiam antes da Grande Calamidade. A exploração etérica afetou sua condição material, e a transformação de indivíduos de outros povos em Eterianos é possível. Os mecanismos permanecem em estudo.\n\nO Culto Lunar oferece uma interpretação religiosa da transformação e da transcendência, sem determinar as convicções de todos os indivíduos.\n\n## Diversidade política\n\nUma organização expansionista defende a disseminação da Calamidade, em oposição às políticas de contenção do Reino Humano. Essa posição não representa necessariamente todos os Eterianos. A moralidade de cada indivíduo depende de suas escolhas e ações, não de sua espécie."
   },
   {
     "id": "civ-forjados",
@@ -528,7 +529,7 @@
     "content_mode": "editorial",
     "pilot_draft": false,
     "relations": [],
-    "summary": "Espécie incorporada ao núcleo ativo do universo, com organização predominantemente tribal e comunidades independentes, possivelmente originada de populações élficas alteradas pela energia ancestral e marcada por afinidade noturna.",
+    "summary": "Povo anterior à Grande Calamidade, organizado em comunidades e clãs diversos, com tradições de força, autonomia e lealdade.",
     "era": "Pós-Queda (Ano 137)",
     "taxonomy": {
       "species": [
@@ -548,25 +549,19 @@
       "civ-verdemora-elfos",
       "mag-ressonancia-cosmica"
     ],
-    "perspectives": [
-      {
-        "holder": "Hipótese editorial v0.5 (origem biológica)",
-        "status": "canonico",
-        "visibility": "public",
-        "claim": "Os orcs podem descender de populações élficas transformadas pela exposição à energia ancestral, desenvolvendo vigor físico intensificado em períodos noturnos."
-      }
-    ],
+    "perspectives": [],
     "game_refs": [],
     "sources": [
       "sources/biblia-do-universo-v0.5.md",
-      "DEC-003: Orcs no núcleo narrativo ativo"
+      "DEC-003: Orcs no núcleo narrativo ativo",
+      "Decisão conjunta de Paulo Vitor e Ricardo, 2026-12-14: moralidade individual; povos anteriores à Calamidade."
     ],
     "open_questions": [
-      "Confirmar se os Orcs são de fato descendentes élficos transformados pela Calamidade ou uma espécie autônoma anterior (DEC-020).",
-      "Desenvolver organização política, instituições, economia e cultura próprias (sem malignidade inerente)."
+      "Definir instituições, economia e diversidade cultural.",
+      "Investigar os efeitos biológicos da Calamidade."
     ],
     "updated_at": "2026-12-14",
-    "body": "## Organização social e traços em estudo\n\nNa revisão editorial da **v0.5**, os **Orcs** integram o **núcleo ativo** do universo, sem serem tratados como malignos por natureza. Sua organização tende a comunidades tribais, acampamentos móveis ou territórios independentes fora da órbita direta das antigas capitais imperiais.\n\nPela **Ressonância Cósmica**, estuda-se uma resposta física acentuada à **energia noturna** em certas janelas do ciclo celeste — traço ainda aberto tanto para narrativa quanto para eventual herança mecânica caso venham a ocupar espaço noturno no card game."
+    "body": "## Identidade e sociedade\n\nOs Orcs já existiam antes da Grande Calamidade. Suas comunidades apresentam tradições distintas de organização, autonomia e lealdade. Algumas valorizam a conquista e a pilhagem; outras privilegiam o comércio, a defesa comunitária ou a convivência com outros povos.\n\n## Reputação e diversidade\n\nA reputação guerreira de determinados clãs influencia a percepção estrangeira, mas não determina a moralidade de cada Orc. Indivíduos podem agir com coragem, generosidade, crueldade ou ambição, independentemente de sua origem.\n\nA Calamidade afetou populações órquicas de maneiras ainda estudadas."
   },
   {
     "id": "cre-elementais",
