@@ -412,46 +412,6 @@
     "body": "## Do Primeiro Princípio e da Ordem das Esferas\n\n> *\"Astra te varen — que o olhar não confunda o brilho fugidio com a proporção que o sustenta.\"* — Abertura preservada do Códice I\n\nTudo o que muda sob o céu pressupõe aquilo que permanece. Chamamos **Primeiro Princípio** à fonte imóvel da qual emana a unidade do ser, e **Logos** à medida inteligível que ordena o curso dos astros e impede que a matéria se dissolva em ruído.\n\n## Das Formas, da Potência e do Ato\n\nNenhuma espécie, metal ou corrente vital surge por mero acaso: cada coisa participa de uma **Forma** estável e carrega em si a tensão entre o que já é (**Ato**) e o que pode vir a ser (**Potência**). Onde o artífice ou o mago compreende essa proporção, a técnica harmoniza-se com o mundo; onde força a potência contra a própria essência, abre-se a fissura que os antigos temiam.\n\n## Da Finalidade em Disputa\n\nRegistre-se aos leitores futuros: não há acordo entre as casas e escolas sobre a **causa final** dos entes. Uns veem na preservação da Forma o dever supremo do sábio; outros interpretam a mutação cósmica como passagem necessária a uma ordem mais alta. O Arquivo conserva o argumento sem ocultar a controvérsia."
   },
   {
-    "id": "civ-abissais",
-    "title": "Os Abissais (Hipótese de Expansão)",
-    "category": "civilizacoes",
-    "status": "provisorio",
-    "visibility": "public",
-    "nature": "hypothesis",
-    "editorial_tier": "horizonte-expansao",
-    "content_mode": "editorial",
-    "pilot_draft": false,
-    "relations": [],
-    "summary": "Hipótese em aberto no horizonte de expansão: possível civilização aquática inteligente cuja biologia, cultura e tecnologia estariam ligadas aos oceanos, às marés e à influência lunar.",
-    "era": "Horizonte de expansão",
-    "taxonomy": {
-      "species": [
-        "Abissais (civilização aquática em estudo)"
-      ]
-    },
-    "tags": [
-      "horizonte-expansao",
-      "hipotese",
-      "abissais",
-      "mares"
-    ],
-    "related_ids": [
-      "mag-ressonancia-cosmica",
-      "evt-grande-calamidade"
-    ],
-    "perspectives": [],
-    "game_refs": [],
-    "sources": [
-      "sources/biblia-do-universo-v0.5.md"
-    ],
-    "open_questions": [
-      "Qual é a história de contato dos Abissais com as potências terrestres (Humanos, Elfos e Anões)?",
-      "Como o ciclo das marés e múltiplas luas afetaria sua tecnologia e biologia?"
-    ],
-    "updated_at": "2026-12-13",
-    "body": "## Conceito em aberto (Horizonte de Expansão)\n\nOs **Abissais** registram o interesse dos criadores em incorporar futuramente uma civilização oceânica inteligente, conectada naturalmente às forças gravitacionais, às marés e às variações lunares do **Modelo C — Ressonância Cósmica**.\n\nPermanece em estado puramente conceitual (`hypothesis`) enquanto o desenvolvimento ativo concentra esforços no núcleo continental (`Humanos`, `Elfos`, `Anões`, `Eterianos` e `Orcs`)."
-  },
-  {
     "id": "civ-eterianos",
     "title": "Os Eterianos",
     "category": "civilizacoes",
@@ -867,53 +827,6 @@
     "body": "## Síntese do Tratado Proposto\n\nInspirado em tradições clássicas de metafísica sem copiar a história terrestre, o modelo propõe que a realidade física se apoia em níveis inteligíveis reais:\n\n- **Primeiro Princípio (Uno / Primeiro Motor):** fonte não movida de existência e ordem celeste, mantendo em aberto se possui vontade pessoal ou natureza divina.\n- **Formas e Logos:** padrões inteligíveis e proporção racional que se expressam visivelmente na **Harmonia das Esferas**.\n- **Potência e Ato:** passagem entre possibilidade latente e realização efetiva — chave para compreender magia, transformação e a ação tática no mundo.\n- **Causas Finais, Essência, Matéria, Alma e Consciência:** distinção estrutural entre substrato material, princípio vital animador, essência específica e escolha consciente.\n\nVer detalhamento completo e tensões filosóficas em `docs/tratado-dos-primeiros-principios.md`."
   },
   {
-    "id": "loc-vale-disputado",
-    "title": "O Vale Disputado",
-    "category": "geografia",
-    "status": "provisorio",
-    "visibility": "public",
-    "nature": "fact",
-    "editorial_tier": "nucleo-ativo",
-    "content_mode": "editorial",
-    "pilot_draft": false,
-    "relations": [],
-    "summary": "Território humano de fronteira do Capítulo 2 do RPG onde uma aldeia vive sob tutela condicional entre duas forças conflitantes sem lado inocente, introduzindo o sistema de reputação.",
-    "era": "Marco cronológico do RPG (Capítulo 2 · em alinhamento com DEC-023)",
-    "taxonomy": {
-      "polities": [
-        "Aldeia humana de fronteira em disputa"
-      ]
-    },
-    "tags": [
-      "rpg",
-      "capitulo-2",
-      "reputacao",
-      "adaptacao-dec-001"
-    ],
-    "related_ids": [
-      "civ-velaria-coroa-humana",
-      "civ-eterianos",
-      "civ-orcs",
-      "char-aldric"
-    ],
-    "perspectives": [],
-    "game_refs": [
-      {
-        "game": "rpg",
-        "ref_id": "rpg:vale-disputado",
-        "role": "Cenário do Capítulo 2 da campanha e introdução do sistema de reputação"
-      }
-    ],
-    "sources": [
-      "docs/plano-adaptacao-rpg.md"
-    ],
-    "open_questions": [
-      "Definir o nome próprio geográfico e dos assentamentos do vale."
-    ],
-    "updated_at": "2026-12-14",
-    "body": "## Função dramática e sistêmica no RPG\n\n**O Vale Disputado** é o cenário central do **Capítulo 2** na estrutura da campanha do RPG. Trata-se de uma aldeia humana de fronteira onde os moradores aceitam proteção opressiva de uma força externa em troca de um tributo periódico, enquanto outra força tenta expulsá-la à força, colocando inocentes em risco.\n\nA estrutura exige que o jogador conheça os dois lados antes de escolher — **não há lado inocente** —, inaugurando o **sistema de reputação com os povos** e culminando em combate contra o herói ou liderança da facção rejeitada."
-  },
-  {
     "id": "mag-crise-ontologica",
     "title": "Energia Ancestral e a Hipótese da Crise Ontológica",
     "category": "magia",
@@ -956,7 +869,7 @@
   },
   {
     "id": "mag-ressonancia-cosmica",
-    "title": "Ressonância Cósmica e Astrologia Arcana",
+    "title": "Ressonância Cósmica",
     "category": "magia",
     "status": "provisorio",
     "visibility": "public",
@@ -970,7 +883,6 @@
     "tags": [
       "modelo-c",
       "cosmologia",
-      "astrologia-arcana",
       "relogio-24h"
     ],
     "related_ids": [
@@ -1017,7 +929,7 @@
       "Integrar formalmente na Card Design Bible sem alterar números nem regras atuais do relógio no card game."
     ],
     "updated_at": "2026-12-13",
-    "body": "## O Modelo C — Ressonância Cósmica\n\nNa consolidação provisória da **v0.5**, a **energia ancestral** não é intrinsecamente benigna nem maligna: é uma força natural que permeia o mundo e responde à posição e à interação dos **corpos celestes** com o planeta.\n\nEsse vínculo sustenta a **astrologia arcana**, campo que cruza astronomia, filosofia, prática mágica, religião e observação técnica através de antigos observatórios e mecanismos celestes.\n\n### Leis fundamentais propostas\n\n1. **Universalidade:** a energia ancestral permeia toda a existência.\n2. **Ressonância:** o movimento dos astros (incluindo ciclo solar, ciclo lunar e possíveis múltiplas luas) modifica suas manifestações mágicas, biológicas e ambientais.\n3. **Afinidade:** organismos diferentes interagem com a energia de formas distintas.\n4. **Canalização:** a energia pode ser extraída, armazenada, refinada e manipulada.\n5. **Desequilíbrio:** a exploração excessiva provoca alterações ambientais, biológicas e mágicas — raiz da **Grande Calamidade**.\n\n## Relação com o relógio dos duelos\n\nNo card game, o avanço entre dia (`06h–17h59`) e noite/meia-noite (`18h–05h59`) reflete essas oscilações de ressonância: **humanos** e **elfos** respondem mais intensamente às janelas solares, enquanto povos ou técnicas ligadas à lua e ao período noturno intensificam-se após o crepúsculo."
+    "body": "## O Modelo C — Ressonância Cósmica\n\nNa consolidação provisória da **v0.5**, a **energia ancestral** não é intrinsecamente benigna nem maligna: é uma força natural que permeia o mundo e responde à posição e à interação dos **corpos celestes** com o planeta.\n\nEsse vínculo sustenta a investigação cosmológica, que reúne astronomia, filosofia natural e observação técnica através de antigos observatórios e mecanismos celestes. O estudo das manifestações do éter não pressupõe que os astros determinem o destino ou a personalidade dos indivíduos.\n\n### Leis fundamentais propostas\n\n1. **Universalidade:** a energia ancestral permeia toda a existência.\n2. **Ressonância:** o movimento dos astros (incluindo ciclo solar, ciclo lunar e possíveis múltiplas luas) modifica suas manifestações mágicas, biológicas e ambientais.\n3. **Afinidade:** organismos diferentes interagem com a energia de formas distintas.\n4. **Canalização:** a energia pode ser extraída, armazenada, refinada e manipulada.\n5. **Desequilíbrio:** a exploração excessiva provoca alterações ambientais, biológicas e mágicas — raiz da **Grande Calamidade**.\n\n## Relação com o relógio dos duelos\n\nNo card game, o avanço entre dia (`06h–17h59`) e noite/meia-noite (`18h–05h59`) reflete essas oscilações de ressonância: **humanos** e **elfos** respondem mais intensamente às janelas solares, enquanto povos ou técnicas ligadas à lua e ao período noturno intensificam-se após o crepúsculo."
   },
   {
     "id": "rel-culto-lunar",
