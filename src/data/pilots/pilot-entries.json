@@ -1023,5 +1023,178 @@
     ],
     "updated_at": "2026-12-14",
     "body": "## Doutrina e papel social\n\nNo **Reino Humano**, o **Sol** simboliza vitalidade, continuidade da criação e resistência contra a degeneração causada pela **Grande Calamidade**. Mais do que devoção privada, o culto funciona como cimento cultural e moral que sustenta leis de estabilidade e esforços de defesa.\n\nNa hipótese comparada entre povos, tanto o **Culto Solar** quanto o **Culto Lunar** podem ter se separado de uma mesma tradição astronômica imperial após a eclosão da Calamidade, convertendo leituras cósmicas distintas em projetos políticos opostos."
+  },
+  {
+    "category": "geografia",
+    "status": "provisorio",
+    "visibility": "public",
+    "nature": "fact",
+    "editorial_tier": "nucleo-ativo",
+    "content_mode": "editorial",
+    "pilot_draft": true,
+    "relations": [],
+    "era": "Era Imperial / Pós-Queda",
+    "tags": [
+      "culto-solar",
+      "reino-humano"
+    ],
+    "related_ids": [
+      "rel-culto-solar",
+      "loc-velaria"
+    ],
+    "perspectives": [],
+    "game_refs": [],
+    "sources": [
+      "Proposta de expansão de Paulo Vitor, 2026-12-14"
+    ],
+    "open_questions": [
+      "Localização geográfica e cronologia de fundação em aberto."
+    ],
+    "updated_at": "2026-12-14",
+    "id": "loc-aurelis",
+    "title": "Aurelis",
+    "summary": "Centro de peregrinação e formação religiosa.",
+    "body": "## Identidade e função\n\nSantuários e escolas sacerdotais constituem o núcleo da cidade. A peregrinação sustenta hospedarias, oficinas e comércio de objetos litúrgicos. Sua autoridade religiosa não implica soberania política."
+  },
+  {
+    "category": "geografia",
+    "status": "provisorio",
+    "visibility": "public",
+    "nature": "fact",
+    "editorial_tier": "nucleo-ativo",
+    "content_mode": "editorial",
+    "pilot_draft": true,
+    "relations": [],
+    "era": "Era Imperial / Pós-Queda",
+    "tags": [
+      "culto-solar",
+      "reino-humano"
+    ],
+    "related_ids": [
+      "rel-culto-solar",
+      "loc-velaria"
+    ],
+    "perspectives": [],
+    "game_refs": [],
+    "sources": [
+      "Proposta de expansão de Paulo Vitor, 2026-12-14"
+    ],
+    "open_questions": [
+      "Localização geográfica e cronologia de fundação em aberto."
+    ],
+    "updated_at": "2026-12-14",
+    "id": "loc-heliara",
+    "title": "Heliara",
+    "summary": "Cidade de estudos astronômicos e filosofia natural.",
+    "body": "## Identidade e função\n\nObservatórios e escolas investigam a luz, os ciclos celestes e as manifestações do éter. A observação dos astros não pressupõe previsão de destinos individuais. A relação entre investigação e doutrina religiosa oferece espaço para divergências intelectuais."
+  },
+  {
+    "category": "geografia",
+    "status": "provisorio",
+    "visibility": "public",
+    "nature": "fact",
+    "editorial_tier": "nucleo-ativo",
+    "content_mode": "editorial",
+    "pilot_draft": true,
+    "relations": [],
+    "era": "Era Imperial / Pós-Queda",
+    "tags": [
+      "culto-solar",
+      "reino-humano"
+    ],
+    "related_ids": [
+      "rel-culto-solar",
+      "loc-velaria"
+    ],
+    "perspectives": [],
+    "game_refs": [],
+    "sources": [
+      "Proposta de expansão de Paulo Vitor, 2026-12-14"
+    ],
+    "open_questions": [
+      "Localização geográfica e cronologia de fundação em aberto."
+    ],
+    "updated_at": "2026-12-14",
+    "id": "loc-solaria",
+    "title": "Solária",
+    "summary": "Cidade fortificada de tradição solar.",
+    "body": "## Identidade e função\n\nA defesa das fronteiras e a preservação de comunidades orientam sua identidade. A presença de ordens religiosas militares aproxima dever cívico e devoção, sem estabelecer ainda sua hierarquia ou regras de recrutamento."
+  },
+  {
+    "category": "geografia",
+    "status": "provisorio",
+    "visibility": "public",
+    "nature": "fact",
+    "editorial_tier": "nucleo-ativo",
+    "content_mode": "editorial",
+    "pilot_draft": true,
+    "relations": [],
+    "era": "Era Imperial / Pós-Queda",
+    "tags": [
+      "culto-solar",
+      "reino-humano"
+    ],
+    "related_ids": [
+      "rel-culto-solar",
+      "loc-velaria"
+    ],
+    "perspectives": [],
+    "game_refs": [],
+    "sources": [
+      "Proposta de expansão de Paulo Vitor, 2026-12-14"
+    ],
+    "open_questions": [
+      "Localização geográfica e cronologia de fundação em aberto."
+    ],
+    "updated_at": "2026-12-14",
+    "id": "loc-valdora",
+    "title": "Valdora",
+    "summary": "Centro agrícola de tradição solar.",
+    "body": "## Identidade e função\n\nO calendário agrícola, as colheitas e as celebrações comunitárias estruturam a devoção cotidiana. A cidade representa a dimensão popular do culto, distinta da liturgia monumental e das escolas eruditas."
+  },
+  {
+    "id": "doc-tradicao-solar",
+    "title": "Tradições solares e cidades do Reino Humano",
+    "category": "obras",
+    "status": "provisorio",
+    "visibility": "public",
+    "nature": "perspective",
+    "editorial_tier": "nucleo-ativo",
+    "content_mode": "editorial",
+    "pilot_draft": true,
+    "relations": [],
+    "summary": "Estudo sobre a interpretação solar do princípio primordial e a diversidade territorial da tradição religiosa.",
+    "era": "Pós-Queda (Ano 137)",
+    "taxonomy": {
+      "polities": [
+        "Reino Humano / Velária"
+      ],
+      "religions": [
+        "Culto Solar"
+      ]
+    },
+    "tags": [
+      "religiao",
+      "sol",
+      "preservacao"
+    ],
+    "related_ids": [
+      "rel-culto-solar",
+      "loc-velaria",
+      "loc-aurelis",
+      "loc-heliara",
+      "loc-solaria",
+      "loc-valdora"
+    ],
+    "perspectives": [],
+    "game_refs": [],
+    "sources": [
+      "Proposta de expansão de Paulo Vitor, 2026-12-14"
+    ],
+    "open_questions": [
+      "Definir instituições, cronologia e relação entre sacerdócio e Coroa."
+    ],
+    "updated_at": "2026-12-14",
+    "body": "## O Sol e o princípio primordial\n\nNa interpretação solar aqui estudada, o Sol é uma manifestação sagrada do princípio primordial, não uma entidade necessariamente separada da realidade. A tradição associa sua luz à continuidade da vida e à inteligibilidade do cosmos.\n\n## História e território\n\nA tradição solar antecede a Queda e encontra expressão na cultura humana imperial. A Grande Calamidade fortalece sua preocupação com a preservação da vida. No Reino Humano, a devoção assume formas distintas: cerimonial em Velária, litúrgica em Aurelis, erudita em Heliara, militar em Solária e agrícola em Valdora.\n\n## Conhecimento e devoção\n\nA investigação astronômica observa ciclos e fenômenos naturais; a religião atribui significado a esses fenômenos. Nenhuma dessas práticas exige que os astros determinem destinos individuais."
   }
 ]
