@@ -3,6 +3,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Observatory from "../components/Observatory.astro";
 import { SITE_CONFIG } from "../config/site";
 import { withBase } from "../lib/paths";
+import { ALL_ENTRIES } from "../lib/canon-loader";
+const discoveryPaths = ALL_ENTRIES.filter(e => e.nature === "fact").map(e => withBase(`/verbete/${e.id}`));
 const collections = [
  {path:"mundo", title:"Mundo", description:"Terras, reinos e lugares.", image:"obs-ruinas-asterion.webp"},
  {path:"historia", title:"História", description:"Eras e acontecimentos.", image:"obs-calamidade.webp"},
@@ -28,6 +30,7 @@ const collections = [
         {collections.map(c=><a class="collection" href={withBase("/"+c.path)}><img src={withBase("/images/"+c.image)} alt="" loading="lazy"/><div class="collection-copy"><h3>{c.title}</h3><p>{c.description}</p><span aria-hidden="true">↗</span></div></a>)}
       </div>
     </section>
+    <section class="discovery"><div><h2>Deixe a curiosidade guiar você.</h2><p>Encontre um registro inesperado no acervo.</p></div>{discoveryPaths.length > 0 && <button type="button" class="primary" id="random-discovery" data-paths={JSON.stringify(discoveryPaths)}>Descoberta aleatória <span aria-hidden="true">↗</span></button>}</section>
     <section class="feature">
       <img src={withBase("/images/obs-mapa-estelar.webp")} alt="Ilustração de um mapa celeste" loading="lazy"/>
       <div><p class="eyebrow">Uma experiência interativa</p><h2>Leia as estrelas.</h2><p>Explore as relações entre os astros, a história e a energia ancestral.</p><a class="primary" href={withBase("/observatorio")}>Entrar no observatório <span aria-hidden="true">↗</span></a></div>
@@ -49,4 +52,12 @@ const collections = [
 .editorial-home a:focus-visible{outline:3px solid #a77c31;outline-offset:4px}
 @media(max-width:760px){.opening{grid-template-columns:1fr;gap:1.5rem;padding:1rem 0 2rem}.opening-art img{aspect-ratio:16/10}.collection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}.collection,.collection:nth-child(-n+2){grid-column:span 1}.collection:nth-child(-n+2) img{aspect-ratio:4/3}.collection:last-child{grid-column:1/-1}.collection:last-child img{aspect-ratio:16/7}.collection-copy h3{font-size:1.2rem;overflow-wrap:anywhere}.collection-copy p{font-size:.8rem}.feature{grid-template-columns:1fr;padding:2rem 0}.section-heading{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.collection img{transition:none}}
+.discovery{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;border-top:1px solid #c8c2b3;padding:2rem 0}.discovery h2{font:500 clamp(1.6rem,3vw,2.4rem)/1.15 Georgia,serif;color:var(--ink)}.discovery p{color:var(--muted);margin:.5rem 0}.discovery button{border:0;cursor:pointer;font:inherit;margin:0}
 </style>
+<script>
+const discovery = document.querySelector<HTMLButtonElement>("#random-discovery");
+discovery?.addEventListener("click", () => {
+ const paths: string[] = JSON.parse(discovery.dataset.paths || "[]");
+ if(paths.length) window.location.assign(paths[Math.floor(Math.random()*paths.length)]);
+});
+</script>
