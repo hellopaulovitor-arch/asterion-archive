@@ -25,7 +25,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: hellopaulovitor-arch/cinco-coroas-universe
-          ref: 2851a58165c266ee08adeb52ebc52f67a7e0d88e
+          ref: d7dd7e80fd37c762362738f0383fbac5ab9db71f
           path: .canon-source
           persist-credentials: false
 
