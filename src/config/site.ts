@@ -17,8 +17,8 @@ export interface ArchiveSectionConfig {
 }
 
 export const SITE_CONFIG = {
-  brandName: "Codex de Asterion",
-  shortBrand: "Codex de Asterion",
+  brandName: "Codex de Asterian",
+  shortBrand: "Codex de Asterian",
   motto: "O conhecimento sobrevive",
   greetingAst: "Astra te varen",
   greetingPt: "Que os astros te guiem",
@@ -43,7 +43,7 @@ export const SITE_CONFIG = {
       name: "Crônicas da Arena · RPG",
       role: "Vivenciar histórias e dilemas",
       description:
-        "Campanha por turnos ambientada no Reino Humano e nas fronteiras do mundo pós-imperial, com progressão narrativa protegida contra spoilers.",
+        "Campanha por turnos ambientada no Reino de Solária e nas fronteiras do mundo pós-imperial, com progressão narrativa protegida contra spoilers.",
       provisionalHost: "rpg.<marca>.com (em desenvolvimento)",
       status: "Em desenvolvimento ativo",
     },
