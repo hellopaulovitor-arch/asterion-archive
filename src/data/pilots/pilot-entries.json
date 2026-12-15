@@ -1196,5 +1196,36 @@
     ],
     "updated_at": "2026-12-14",
     "body": "## O Sol e o princípio primordial\n\nNa interpretação solar aqui estudada, o Sol é uma manifestação sagrada do princípio primordial, não uma entidade necessariamente separada da realidade. A tradição associa sua luz à continuidade da vida e à inteligibilidade do cosmos.\n\n## História e território\n\nA tradição solar antecede a Queda e encontra expressão na cultura humana imperial. A Grande Calamidade fortalece sua preocupação com a preservação da vida. No Reino Humano, a devoção assume formas distintas: cerimonial em Velária, litúrgica em Aurelis, erudita em Heliara, militar em Solária e agrícola em Valdora.\n\n## Conhecimento e devoção\n\nA investigação astronômica observa ciclos e fenômenos naturais; a religião atribui significado a esses fenômenos. Nenhuma dessas práticas exige que os astros determinem destinos individuais."
+  },
+  {
+    "id": "rel-convergencia-celeste",
+    "title": "Convergência Celeste e Vigília da Aurora",
+    "category": "religioes",
+    "status": "provisorio",
+    "visibility": "public",
+    "nature": "fact",
+    "editorial_tier": "nucleo-ativo",
+    "content_mode": "editorial",
+    "pilot_draft": true,
+    "summary": "Celebrações do solstício de inverno que expressam a relação entre as ressonâncias solar e lunar, da tradição imperial aos costumes de Solária.",
+    "era": "Era Imperial e Pós-Queda",
+    "tags": [
+      "solsticio",
+      "asterian",
+      "solaria",
+      "eter"
+    ],
+    "related_ids": [
+      "evt-imperio-asterion",
+      "mag-eter-primordial"
+    ],
+    "sources": [
+      "Decisão de Paulo Vitor, 2026-12-15, discussão com Ricardo"
+    ],
+    "open_questions": [
+      "Data exata da Última Convergência."
+    ],
+    "updated_at": "2026-12-15",
+    "body": "## Convergência Celeste\n\nNo solstício de inverno, Asterian celebrava a união das manifestações solar e lunar do éter. Artefatos chamados Lúmens armazenavam energia solar e ascendiam ao firmamento sem combustão; em altitude, sua luminosidade intensificava-se até transformar temporariamente a noite em dia.\n\n## Vigília da Aurora\n\nSolária preservou a celebração com lanternas de fogo, chamadas lanternas solares. O ritual passou a representar a permanência da luz na noite mais longa. Os solarianos reverenciam a Lua e reconhecem suas flutuações etéricas, mas atribuem primazia religiosa ao Sol, que modera parcialmente a energia lunar. Esta é uma interpretação religiosa, não a afirmação de divindades independentes como fato cosmológico.\n\n## Ressonâncias\n\nSolar e lunar são manifestações do mesmo éter. A solar tende à estabilidade, continuidade, contenção e conservação; a lunar à oscilação, transformação, adaptação e transmutação. Asterian celebrava sua complementaridade; Solária enfatiza a preservação.\n\n## A Última Convergência\n\nNos últimos anos imperiais, uma ofensiva eteriana interrompeu a celebração em um contexto de relativa paz e concentração das forças imperiais na ordem interna e proteção da família imperial. O acontecimento tornou-se símbolo de vulnerabilidade e ruptura. Sua data exata e relação com o Ano Zero permanecem abertas; não é a causa única da Queda.\n\n## Correntes eterianas\n\nCoexistencialistas defendem coexistência; transcendentalistas interpretam a transformação como evolução; expansionistas defendem a expansão das Terras Etéreas em nome da sobrevivência e autonomia. A Ordem da Brecha pode representar uma vertente radical expansionista, sem implicar que todos os Eterianos compartilhem suas posições. A origem do conflito remete também à exposição involuntária de populações humanas à exploração imperial. Nenhuma espécie é inerentemente maligna.\n"
   }
 ]
