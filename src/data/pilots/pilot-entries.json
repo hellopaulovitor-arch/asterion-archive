@@ -1196,5 +1196,38 @@
     ],
     "updated_at": "2026-12-14",
     "body": "## O Sol e o princípio primordial\n\nNa interpretação solar aqui estudada, o Sol é uma manifestação sagrada do princípio primordial, não uma entidade necessariamente separada da realidade. A tradição associa sua luz à continuidade da vida e à inteligibilidade do cosmos.\n\n## História e território\n\nA tradição solar antecede a Queda e encontra expressão na cultura humana imperial. A Grande Calamidade fortalece sua preocupação com a preservação da vida. No Reino Humano, a devoção assume formas distintas: cerimonial em Velária, litúrgica em Aurelis, erudita em Heliara, militar em Solária e agrícola em Valdora.\n\n## Conhecimento e devoção\n\nA investigação astronômica observa ciclos e fenômenos naturais; a religião atribui significado a esses fenômenos. Nenhuma dessas práticas exige que os astros determinem destinos individuais."
+  },
+  {
+    "id": "fil-arte-animica-asteriana",
+    "title": "Arte Anímica Asteriana",
+    "category": "filosofias",
+    "status": "provisorio",
+    "visibility": "public",
+    "nature": "fact",
+    "editorial_tier": "nucleo-ativo",
+    "content_mode": "editorial",
+    "pilot_draft": true,
+    "summary": "Tradição estética imperial que busca revelar a harmonia do éter na natureza, nos astros e no planeta por meio de artes vivas e ornamentação delicada.",
+    "era": "Era Imperial",
+    "tags": [
+      "arte",
+      "eter",
+      "arquitetura",
+      "vitrais",
+      "asterian"
+    ],
+    "related_ids": [
+      "fil-cosmognosia",
+      "evt-imperio-asterion",
+      "mag-eter-primordial"
+    ],
+    "sources": [
+      "Proposta de Paulo Vitor, 2026-12-15"
+    ],
+    "open_questions": [
+      "Confirmação conjunta de Ricardo e Paulo Vitor; nomenclatura e evolução histórica."
+    ],
+    "updated_at": "2026-12-15",
+    "body": "## A beleza como manifestação da natureza\n\nNa tradição asteriana, a arte busca revelar a anima — alma ou essência da natureza — através da harmonia dos fluxos contínuos da energia sagrada, chamada éter pelos estudiosos. Beleza e virtude são compreendidas nessa tradição como consonância com a ordem natural, não como prova objetiva da moralidade de um indivíduo.\n\n## Trindade Sagrada\n\nNatureza (vida), astros (ordem celeste) e planeta (matéria e suporte da vida) constituem três dimensões complementares da unidade etérica, não três divindades independentes. A arquitetura ideal procura coexistir com as três: orientação astronômica, integração com vegetação, água e relevo, e respeito aos fluxos naturais.\n\n## Artes e técnicas\n\n- **Vitrais vivos:** materiais sensíveis ao éter animam padrões luminosos e alteram suas cores, especialmente em espaços sagrados.\n- **Cartografia celeste viva:** pigmentos e materiais responsivos representam ciclos, movimentos e registros históricos dos astros.\n- **Escultura anímica:** formas naturais em mármore, porcelana, esmaltes e filigranas delicadas.\n- **Instrumentos de contemplação:** prismas, lentes, caleidoscópios e astrolábios revelam fenômenos naturais.\n- **Ornamentação:** detalhes meticulosos, ouro fino, azul astral, marfim, verdes naturais e opalescência; precisão e reverência acima da ostentação.\n\n## Transformações históricas\n\nUma interpretação proposta distingue a arte clássica, orgânica e contemplativa, da tendência tardia de monumentalidade e controle tecnológico dos fluxos. A contradição entre reverência à natureza e exploração etérica oferece uma chave de leitura da crise imperial, sem reduzir a Queda a uma causa única.\n\nA denominação interna proposta é Arte Anímica Asteriana. A direção artística geral dos jogos permanece Renascimento Arcano Pós-Apocalíptico."
   }
 ]
